@@ -1,0 +1,41 @@
+.hero {
+    border-radius: 20px 20px 0 0;
+    height: 524px;
+    background-image: 
+    url(../img/bg-snow.png),
+    url(../img/bg-ball.png);
+    background-position: 
+    center,
+    center;
+    background-size: 
+    cover,
+    cover;
+    background-repeat: 
+    no-repeat,
+    no-repeat;
+    background-color: $primary-color;
+    &__container {
+        margin: 0 auto;
+        padding: 60px 0px;
+        height: 404px;
+        max-width: 426px;
+    }
+    &__caption {
+        text-align: center;
+        color: $static-white-color;
+        margin-bottom: 12px;
+    }
+    &__title {
+        font-size: 32px;
+        font-weight: 600;
+        line-height: 150%;
+        letter-spacing: 0.18rem;
+        text-transform: uppercase;
+        text-align: center;
+        color: $static-white-color;
+        margin-bottom: 12px;
+    }
+    &__btn {
+        margin-bottom: 12px !important;
+    }
+}
