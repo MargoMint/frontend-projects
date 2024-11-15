@@ -20,6 +20,11 @@ body {
     font-family: 'Montserrat', sans-serif;
     font-weight: 600;
     color: $dark-color;
+    overflow: hidden;
+}
+.container-main {
+    width: 1440px;
+    margin: 0 auto;
 }
 a {
     color: inherit;
@@ -29,6 +34,7 @@ ul {
     list-style-type: none;
 }
 .container {
+    width: 100%;
     max-width: 1276px;
     margin: 0 auto;
 }
