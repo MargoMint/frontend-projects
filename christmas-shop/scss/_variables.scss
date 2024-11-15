@@ -1,0 +1,19 @@
+$primary-color: #ff4646;
+$primary10-color: rgba(255, 70, 70, 0.1);
+$dark-color: #181c29;
+$static-white-color: #fff;
+$static-white40-color: rgba(255, 255, 255, 0.4);
+$static-white20-color: rgba(255, 255, 255, 0.2);
+$tag-purple-color: #4361ff;
+$tag-pink-color: #ff43f7;
+$tag-green-color: #06a44f;
+$content-background-color: #ecf3f8;
+$overlay-color: rgba(24, 28, 41, 0.8);
+
+@mixin background-styles {
+    background-image: url(../img/bg-snow.png);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-color: $primary-color;
+}

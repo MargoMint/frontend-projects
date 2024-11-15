@@ -1,0 +1,81 @@
+.cta {
+    border-radius: 0 0 20px 20px;
+    min-height: 668px;
+    background-image: 
+    url(../img/bg-forest.png),
+    url(../img/bg-snow.png);
+    background-position: 
+    center,
+    center;
+    background-size: 
+    cover,
+    cover;
+    background-repeat: 
+    no-repeat,
+    no-repeat;
+    background-color: $primary-color;
+    &__container {
+        height: 428px;
+        display: grid;
+        justify-self: center;
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(3, auto);
+        row-gap: 20px;
+        padding: 120px 0px;
+        max-width: 426px;
+    }
+    &__title {
+        color: $static-white-color;
+        text-align: center;
+    }
+    &__caption {
+        color: $static-white-color;
+        margin-bottom: 8px;
+        text-align: center;
+    }
+    &__timer {
+        max-width: 344px;
+        padding: 8px 12px 12px 12px;
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        margin: 0 auto;
+        background-color: $static-white40-color;
+        border-radius: 20px;
+        &-item {
+            width: 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            &:not(:last-child)::after {
+                content: '';
+                position: absolute;
+                top: 50%;
+                transform: translateY(-50%);
+                right: 0;
+                height: 20px;
+                width: 1px;
+                background-color: $static-white40-color;
+            }
+            h2 {
+                font-weight: 600;
+                font-size: 24px;
+                line-height: 152%;
+                letter-spacing: 0.16em;
+                text-transform: uppercase;
+                color: $static-white-color;
+            }
+            h4 {
+                font-weight: 600;
+                font-size: 12px;
+                line-height: 130%;
+                letter-spacing: 0.05em;
+                text-transform: uppercase;
+                color: $static-white-color;
+            }
+            
+        }
+    }
+}

@@ -1,0 +1,41 @@
+.about {
+    height: 648px;
+    @include background-styles;
+    &__wrapper {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: 528px;
+        background-color: $static-white-color;
+        border-radius: 20px;
+        &-text {
+            padding-top: 100px;
+            padding-left: 60px;
+        }
+        &-img {
+            img {
+                border-radius: 20px;
+                width: 100%;
+            }
+        }
+    }
+    &__content {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        padding: 60px 0px;
+        height: 328px;
+        max-width: 426px;
+    }
+    &__caption {
+        color: $primary-color;
+    }
+    &__title {
+        color: $dark-color;
+    }
+    &__descr {
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 1.48em;
+        color: $dark-color;
+    }
+}
