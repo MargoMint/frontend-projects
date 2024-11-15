@@ -14,7 +14,7 @@
         row-gap: 12px;
         justify-items: center;
         align-items: center;
-        transition: 0.6s color;
+        transition: 0.5s color;
         &:hover &-main, &:hover &-descr {
             color: $primary-color;
             transition: 0.5s color;
@@ -33,6 +33,7 @@
             letter-spacing: 0.16em;
             text-transform: uppercase;
             color: $dark-color;
+            transition: 0.5s color;
         }
         &-descr {
             font-weight: 600;
@@ -41,7 +42,7 @@
             letter-spacing: 0.08em;
             text-transform: uppercase;
             color: $dark-color;
-            transition: 0.4s color;
+            transition: 0.5s color;
         }
     }
     &__social-container {
