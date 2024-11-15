@@ -48,6 +48,7 @@
         &_active {
             border-radius: 12px;
             background-color: $static-white20-color;
+            cursor: default;
         }
     }
     &__cards {
