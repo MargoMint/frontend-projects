@@ -1,4 +1,4 @@
-const giftsLink = document.getElementById(gift-link);
+const giftsLink = document.getElementById('gift-link');
 if (window.location.pathname.includes('gifts.html')) {
     giftsLink.classList.add('header__item-link_active');
 }
