@@ -34,6 +34,7 @@
     &__tab {
         cursor: pointer;
         padding: 12px 20px;
+        border-radius: 12px;
         font-weight: 600;
         font-size: 12px;
         line-height: 130%;
@@ -42,11 +43,9 @@
         color: $static-white-color;
         transition: 0.4s all;
         &:hover {
-            border-radius: 12px;
             background-color: $static-white20-color;
         }
         &_active {
-            border-radius: 12px;
             background-color: $static-white20-color;
             cursor: default;
         }
@@ -61,4 +60,9 @@
             grid-template-rows: repeat(3, 342px);
         }
     }
+}
+.header__item-link_active {
+    cursor: default;
+    color: $primary-color;
+    background-color: $primary10-color;
 }

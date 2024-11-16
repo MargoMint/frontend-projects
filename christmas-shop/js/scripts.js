@@ -1,3 +1,8 @@
+const giftsLink = document.getElementById(gift-link);
+if (window.location.pathname.includes('gifts.html')) {
+    giftsLink.classList.add('header__item-link_active');
+}
+
 let offset = 0;
 const sliderLine = document.querySelector('.slider__line');
 const sliderRightBtn = document.querySelector('.slider__btn_right');
