@@ -15,27 +15,25 @@
     no-repeat;
     background-color: $primary-color;
     &__container {
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-template-rows: 24px 144px 56px 24px;
+        justify-items: center;
+        row-gap: 12px;
         margin: 0 auto;
         padding: 60px 0px;
-        height: 404px;
         max-width: 426px;
     }
     &__caption {
-        text-align: center;
         color: $static-white-color;
-        margin-bottom: 12px;
     }
     &__title {
         font-size: 32px;
         font-weight: 600;
         line-height: 150%;
-        letter-spacing: 0.18rem;
+        letter-spacing: 0.17em;
         text-transform: uppercase;
         text-align: center;
         color: $static-white-color;
-        margin-bottom: 12px;
-    }
-    &__btn {
-        margin-bottom: 12px !important;
     }
 }
