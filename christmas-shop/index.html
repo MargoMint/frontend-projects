@@ -12,9 +12,9 @@
 </head>
 
 <body>
-    <div class="container-main">
-        <header class="header">
-            <div class="container header__container">
+    <header class="header">
+        <div class="container">
+            <div class="header__container">
                 <a href="#" class="header__logo">
                     <img src="icons/snowflake.svg" alt="snowflake logo" class="header__logo-img">
                     <span class="header__logo-text">the gifts</span>
@@ -28,20 +28,24 @@
                     </ul>
                 </nav>
             </div>
-        </header>
-    
-        <main>
-            <section class="hero">
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="hero">
+            <div class="container">
                 <div class="hero__container">
                     <div class="caption hero__caption">Merry Christmas</div>
                     <h1 class="hero__title">Gift yourself<br>the magic of new possibilities</h1>
                     <button class="btn hero__btn" onclick="window.location.href='gifts.html'">Explore Magical Gifts</button>
                     <div class="caption hero__caption">and Happy New Year</div>
                 </div>
-            </section>
-    
-            <section class="about" id="about">
-                <div class="container">
+            </div>
+        </section>
+
+        <section class="about" id="about">
+            <div class="container">
+                <div class="about__container">
                     <div class="about__wrapper">
                         <div class="about__wrapper-text">
                             <div class="about__content">
@@ -55,15 +59,16 @@
                         </div>
                     </div>
                 </div>
-            </section>
-    
-            <section class="slider">
-                <div class="container slider__container">
+            </div>
+        </section>
+
+        <section class="slider">
+            <div class="container">
+                <div class="slider__container">
                     <div class="slider__header">
                         <div class="caption slider__caption">Become Happier!</div>
                         <h2 class="subtitle slider__title">in the new 2025</h2>
                     </div>
-    
                     <div class="slider__wrapper">
                         <div class="slider__line">
                             <div class="slider__text">Live</div>
@@ -76,7 +81,6 @@
                             <div class="slider__img-container"><img src="img/fairytale-house.png" alt="fairytale house"></div>
                         </div>
                     </div>
-    
                     <div class="slider__buttons">
                         <button class="slider__btn slider__btn_left slider__btn_disabled" disabled>
                             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -90,10 +94,12 @@
                         </button>
                     </div>
                 </div>
-            </section>
-    
-            <section class="best-gifts" id="best">
-                <div class="container best-gifts__container">
+            </div>
+        </section>
+
+        <section class="best-gifts" id="best">
+            <div class="container">
+                <div class="best-gifts__container">
                     <div class="best-gifts__header">
                         <div class="caption best-gifts__caption">Best Gifts</div>
                         <h2 class="subtitle best-gifts__title">especially for you</h2>
@@ -137,42 +143,44 @@
                         </a>
                     </div>
                 </div>
-            </section>
-    
-            <section class="cta">
-                <div class="container">
-                    <div class="cta__container">
-                        <h2 class="subtitle cta__title">Ready to start your journey to a better version of yourself?</h2>
-                        <button class="btn cta__btn" onclick="window.location.href='gifts.html'">Explore Magical Gifts</button>
-                        <div class="cta__wrapper">
-                            <div class="caption cta__caption">The New Year is Coming Soon...</div>
-                            <div class="cta__timer">
-                                <div class="cta__timer-item">
-                                    <h2>47</h2>
-                                    <h4>days</h4>
-                                </div>
-                                <div class="cta__timer-item">
-                                    <h2>5</h2>
-                                    <h4>hours</h4>
-                                </div>
-                                <div class="cta__timer-item">
-                                    <h2>34</h2>
-                                    <h4>minutes</h4>
-                                </div>
-                                <div class="cta__timer-item">
-                                    <h2>12</h2>
-                                    <h4>seconds</h4>
-                                </div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <div class="container">
+                <div class="cta__container">
+                    <h2 class="subtitle cta__title">Ready to start your journey to a better version of yourself?</h2>
+                    <button class="btn cta__btn" onclick="window.location.href='gifts.html'">Explore Magical Gifts</button>
+                    <div class="cta__wrapper">
+                        <div class="caption cta__caption">The New Year is Coming Soon...</div>
+                        <div class="cta__timer">
+                            <div class="cta__timer-item">
+                                <h2>47</h2>
+                                <h4>days</h4>
+                            </div>
+                            <div class="cta__timer-item">
+                                <h2>5</h2>
+                                <h4>hours</h4>
+                            </div>
+                            <div class="cta__timer-item">
+                                <h2>34</h2>
+                                <h4>minutes</h4>
+                            </div>
+                            <div class="cta__timer-item">
+                                <h2>12</h2>
+                                <h4>seconds</h4>
                             </div>
                         </div>
-                        
                     </div>
+                    
                 </div>
-            </section>
-        </main>
-    
-        <footer class="footer" id="footer">
-            <div class="container footer__container">
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer__container">
                 <div class="footer__card-container">
                     <a href="tel:+375291112233" class="footer__card">
                         <img src="icons/santa-claus.svg" alt="santa-claus" class="footer__card-img">
@@ -220,8 +228,8 @@
                     <a href="https://rs.school/" class="caption footer__caption" target="_blank">Made in Rolling Scopes School</a>
                 </div>
             </div>
-        </footer>    
-    </div>
+        </div>
+    </footer>
     <script src="js/scripts.js"></script>
 </body>
 </html>

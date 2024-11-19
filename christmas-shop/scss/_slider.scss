@@ -2,6 +2,7 @@
     @include background-styles;
     overflow: hidden;
     &__container {
+        padding: 0 4.6em;
         display: grid;
         grid-template-columns: 1fr;
         grid-template-rows: 4.5em 12.5em 3.5em;

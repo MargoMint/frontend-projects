@@ -1,5 +1,8 @@
 .best-gifts {
     @include background-styles;
+    &__container {
+        padding: 0 4.6em;
+    }
     &__header {
         height: 4.5em;
         display: flex;
