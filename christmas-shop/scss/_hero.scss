@@ -1,5 +1,5 @@
 .hero {
-    border-radius: 20px 20px 0 0;
+    border-radius: 1.25em 1.25em 0 0;
     background-image: 
     url(../img/bg-snow.png),
     url(../img/bg-ball.png);
@@ -16,18 +16,18 @@
     &__container {
         display: grid;
         grid-template-columns: 1fr;
-        grid-template-rows: 24px 144px 56px 24px;
+        grid-template-rows: 1.5em 9em 3.5em 1.5em;
         justify-items: center;
-        row-gap: 12px;
+        row-gap: 0.75em;
         margin: 0 auto;
-        padding: 60px 0px;
-        max-width: 426px;
+        padding: 3.75em 0;
+        max-width: 26.625em;
     }
     &__caption {
         color: $static-white-color;
     }
     &__title {
-        font-size: 32px;
+        font-size: 2em;
         font-weight: 600;
         line-height: 150%;
         letter-spacing: 0.17em;
