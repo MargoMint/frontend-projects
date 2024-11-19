@@ -1,6 +1,5 @@
 .cta {
     border-radius: 0 0 20px 20px;
-    min-height: 668px;
     background-image: 
     url(../img/bg-forest.png),
     url(../img/bg-snow.png);
@@ -15,7 +14,6 @@
     no-repeat;
     background-color: $primary-color;
     &__container {
-        height: 428px;
         display: grid;
         justify-self: center;
         grid-template-columns: 1fr;
