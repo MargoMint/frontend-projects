@@ -2,10 +2,11 @@
     @include background-styles;
     overflow: hidden;
     &__container {
+        max-width: 100%;
         padding: 0 4.6em;
         display: grid;
         grid-template-columns: 1fr;
-        grid-template-rows: 4.5em 12.5em 3.5em;
+        grid-template-rows: 4.5em auto 3.5em;
         row-gap: 1.25em;
         position: relative;
     }
@@ -16,13 +17,16 @@
         flex-direction: column;
         align-items: center;
         justify-content: space-between;
-        position: relative;
+        text-align: center;
     }
     &__caption, &__title {
         color: $static-white-color;
     }
     &__buttons {
         justify-self: right;
+        position: absolute;
+        bottom: 0;
+        right: 0;
     }
     &__btn {
         cursor: pointer;
@@ -61,10 +65,11 @@
         }
     }
     &__wrapper {
-        height: 12.5em;
         position: relative;
         display: flex;
         align-items: center;
+        overflow: visible;
+        max-width: calc(100vw - 16px);
     }
     &__line {
         display: flex;

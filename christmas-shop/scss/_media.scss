@@ -47,6 +47,11 @@
             }
         }
     }
+    .slider {
+        &__container {
+            padding: 0 1.6em;
+        }
+    }
 }
 
 @media (max-width: 795px) {
@@ -87,6 +92,11 @@
             &-text {
                 padding-right: 3.5em;
             }
+        }
+    }
+    .slider {
+        &__container {
+            padding: 0;
         }
     }
 }
@@ -150,6 +160,11 @@
             &-text {
                 padding: 0 1.25em;
             }
+        }
+    }
+    .slider {
+        &__header {
+            width: 100%;
         }
     }
 }
