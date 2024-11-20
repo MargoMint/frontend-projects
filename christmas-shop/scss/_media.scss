@@ -1,3 +1,14 @@
+@media (max-width: 1306px) {
+    .gifts {
+        &__cards {
+            &_large {
+                grid-template-columns: repeat(3, 310px);
+                grid-template-rows: repeat(4, 342px);
+            }
+        }
+    }
+}
+
 @media (min-width: 375px) and (max-width: 1187px){
     .footer {
         &__container {
@@ -29,12 +40,26 @@
             }
         }
     }
+    .gifts {
+        &__cards {
+            &_large {
+                grid-template-columns: repeat(2, 310px);
+            }
+        }
+    }
 }
 
 @media (max-width: 795px) {
     .best-gifts {
         &__container {
             padding: 0;
+        }
+    }
+    .gifts {
+        &__cards {
+            &_large {
+                grid-template-columns: repeat(2, 310px);
+            }
         }
     }
 }
@@ -66,11 +91,28 @@
     }
 }
 
-@media (max-width: 612px) {
+@media (max-width: 640px) {
     .about {
         &__wrapper {
             grid-template-columns: 1fr;
-            grid-template-rows: 18em 32em;
+            grid-template-rows: 23em 28em;
+        }
+    }
+    .gifts {
+        &__cards {
+            &_large {
+                grid-template-columns: 310px;
+            }
+        }
+        &__container {
+            padding: 0;
+            gap: 1.45em;
+        }
+        &__tabs {
+            gap: 0.25em;
+        }
+        &__tab {
+            padding: 0.75em 0.5em;
         }
     }
 }
