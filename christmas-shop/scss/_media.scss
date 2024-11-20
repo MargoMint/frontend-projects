@@ -1,3 +1,18 @@
+@media (min-width: 375px) and (max-width: 1187px){
+    .footer {
+        &__container {
+            padding: 0;
+        }
+        &__card {
+            &-container {
+                grid-template-columns: 1fr;
+                column-gap: 0;
+                row-gap: 12px;
+            }
+        }
+    }
+}
+
 @media (min-width: 768px) and (max-width: 1024px){
     .header {
         &__container {
@@ -32,4 +47,5 @@
             padding: .75em 0.5em;
         }
     }
+    
 }
