@@ -52,10 +52,11 @@
     }
     &__cards {
         display: grid;
+        justify-content: center;
         gap: 0.75em;
         grid-template-rows: 342px;
         grid-auto-rows: 342px;
-        grid-template-columns: repeat(4,310px);
+        grid-template-columns: repeat(auto-fit, 310px);
         &_large {
             grid-template-rows: repeat(3, 342px);
         }
