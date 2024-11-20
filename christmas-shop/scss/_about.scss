@@ -10,7 +10,8 @@
         background-color: $static-white-color;
         border-radius: 1.25em;
         &-text {
-            padding-top: 6.25em;
+            display: flex;
+            align-items: center;
             padding-left: 3.75em;
             padding-right: 9.5em;
         }

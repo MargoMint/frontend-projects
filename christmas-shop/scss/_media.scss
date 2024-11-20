@@ -13,10 +13,20 @@
     }
 }
 
-@media (min-width: 768px) and (max-width: 1024px){
+@media (min-width: 769px) and (max-width: 1024px){
     .header {
         &__container {
             padding: .75em 3.125em;
+        }
+    }
+    .about {
+        &__container {
+            padding: 0 1.6em;
+        }
+        &__wrapper {
+            &-text {
+                padding-right: 3.5em;
+            }
         }
     }
 }
@@ -34,6 +44,25 @@
         }
         &__container {
             padding: .75em 0.5em;
+        }
+    }
+    .about {
+        &__container {
+            padding: 0;
+        }
+        &__wrapper {
+            &-text {
+                padding-right: 3.5em;
+            }
+        }
+    }
+}
+
+@media (max-width: 612px) {
+    .about {
+        &__wrapper {
+            grid-template-columns: 1fr;
+            grid-template-rows: 18em 32em;
         }
     }
 }
@@ -55,6 +84,17 @@
     .header {
         &__container {
             padding: .75em 0.5em;
+        }
+    }
+    .about {
+        &__container {
+            padding: 0;
+        }
+        &__wrapper {
+            grid-template-rows: 22em 33em;
+            &-text {
+                padding: 0 1.25em;
+            }
         }
     }
 }
