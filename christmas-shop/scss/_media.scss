@@ -1,0 +1,35 @@
+@media (min-width: 768px) and (max-width: 1024px){
+    .header {
+        &__container {
+            padding: .75em 3.125em;
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        max-width: 752px;
+    }
+    .header {
+        &__items {
+            display: none;
+        }
+        &__burger {
+            display: block;
+        }
+        &__container {
+            padding: .75em 0.5em;
+        }
+    }
+}
+
+@media (max-width: 380px) {
+    .container {
+        width: 100%;
+    }
+    .header {
+        &__container {
+            padding: .75em 0.5em;
+        }
+    }
+}

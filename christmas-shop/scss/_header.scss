@@ -47,4 +47,28 @@
             }
         }
     }
+    &__burger {
+        display: none;
+        position: relative;
+        height: 2.5em;
+        width: 2.5em;
+        padding: 1em 0.625em;
+        cursor: pointer;
+        ::before {
+            position: absolute;
+            content: '';
+            top: 0.5em;
+            width: 1.3em;
+            height: 0.15em;
+            border-radius: 1.25em;
+            background-color: $dark-color;
+        }
+        span {
+            position: absolute;
+            width: 1.3em;
+            height: 0.15em;
+            border-radius: 1.25em;
+            background-color: $dark-color;
+        }
+    }
 }
