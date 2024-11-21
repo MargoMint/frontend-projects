@@ -168,3 +168,47 @@
         }
     }
 }
+
+@media (hover: none) {
+    .btn:hover {
+        background-color: $dark-color;
+        color: $static-white-color;
+    }
+    .header__item_link:hover {
+        color: $dark-color;
+        background-color: transparent;
+    }
+    .best-gifts__card h3:hover {
+        color: $dark-color;
+    }
+    .slider__btn {
+        &:hover {
+            background-color: transparent;
+        }
+        &:hover svg {
+            color: $static-white-color;
+        }
+        &_disabled {
+            &:hover {
+                cursor: default;
+                background-color: transparent;
+            }
+            &:hover svg {
+                color: $static-white40-color;
+            }
+        }
+    }
+    .footer__link:hover {
+        color: $dark-color;
+    }
+    .footer__caption:hover {
+        color: $dark-color;
+    }
+    .footer__card-main:hover,
+    .footer__card-descr:hover {
+        color: $dark-color;
+    }
+    .gifts__tab:hover {
+        background-color: transparent;
+    }
+}
