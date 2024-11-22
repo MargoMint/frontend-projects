@@ -28,14 +28,36 @@ const sliderLine = document.querySelector('.slider__line');
 const sliderRightBtn = document.querySelector('.slider__btn_right');
 const sliderLeftBtn = document.querySelector('.slider__btn_left');
 
-const visibleArea = 1276;
 const totalWidth = 1993;
+let visibleArea = 1276;
 let clicks = 3;
-const step = (totalWidth - visibleArea) / clicks;
+let step = calculateStep();
 
-if (window.innerWidth < 768) {
-    clicks = 6;
+function calculateStep() {
+    return (totalWidth - visibleArea) / clicks;
 }
+
+function updateClicks() {
+    if (window.innerWidth == 1440) {
+        visibleArea = 1276;
+        clicks = 3;
+    } else if (window.innerWidth < 1440 && window.innerWidth > 1024) {
+        visibleArea = window.innerWidth - 160;
+        clicks = 3;
+    } else if (window.innerWidth <= 1024 && window.innerWidth > 768) {
+        visibleArea = window.innerWidth - 69;
+        clicks = 3;
+    } else if (window.innerWidth <= 768) {
+        visibleArea = window.innerWidth - 17;
+        clicks = 6;
+    }
+    step = calculateStep();
+}
+updateClicks();
+
+window.addEventListener('resize', () => {
+    updateClicks();
+});
 
 sliderRightBtn.addEventListener('click', () => {
     if (offset < totalWidth - visibleArea) {
