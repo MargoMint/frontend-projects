@@ -1,30 +1,35 @@
 .about {
-    height: 648px;
     @include background-styles;
+    &__container {
+        padding: 0 4.6em;
+    }
     &__wrapper {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
-        grid-template-rows: 528px;
+        grid-template-rows: 33em;
         background-color: $static-white-color;
-        border-radius: 20px;
+        border-radius: 1.25em;
         &-text {
-            padding-top: 100px;
-            padding-left: 60px;
+            display: flex;
+            align-items: center;
+            padding-left: 3.75em;
+            padding-right: 9.5em;
         }
         &-img {
+            height: 100%;
             img {
                 border-radius: 20px;
                 width: 100%;
+                height: 100%;
+                object-fit: cover;
             }
         }
     }
     &__content {
         display: flex;
         flex-direction: column;
-        gap: 20px;
-        padding: 60px 0px;
-        height: 328px;
-        max-width: 426px;
+        gap: 1.25em;
+        padding: 3.75em 0;
     }
     &__caption {
         color: $primary-color;
@@ -34,7 +39,7 @@
     }
     &__descr {
         font-weight: 400;
-        font-size: 16px;
+        font-size: 1em;
         line-height: 1.48em;
         color: $dark-color;
     }

@@ -1,0 +1,214 @@
+@media (max-width: 1306px) {
+    .gifts {
+        &__cards {
+            &_large {
+                grid-template-columns: repeat(3, 310px);
+                grid-template-rows: repeat(4, 342px);
+            }
+        }
+    }
+}
+
+@media (min-width: 375px) and (max-width: 1187px){
+    .footer {
+        &__container {
+            padding: 0;
+        }
+        &__card {
+            &-container {
+                grid-template-columns: 1fr;
+                column-gap: 0;
+                row-gap: 12px;
+            }
+        }
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px){
+    .header {
+        &__container {
+            padding: .75em 3.125em;
+        }
+    }
+    .about {
+        &__container {
+            padding: 0 1.6em;
+        }
+        &__wrapper {
+            &-text {
+                padding-right: 3.5em;
+            }
+        }
+    }
+    .gifts {
+        &__cards {
+            &_large {
+                grid-template-columns: repeat(2, 310px);
+            }
+        }
+    }
+    .slider {
+        &__container {
+            padding: 0 1.6em;
+        }
+    }
+}
+
+@media (max-width: 795px) {
+    .best-gifts {
+        &__container {
+            padding: 0;
+        }
+    }
+    .gifts {
+        &__cards {
+            &_large {
+                grid-template-columns: repeat(2, 310px);
+            }
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        max-width: 752px;
+    }
+    .header {
+        &__items {
+            display: none;
+        }
+        &__burger {
+            display: block;
+        }
+        &__container {
+            padding: .75em 0.5em;
+        }
+    }
+    .about {
+        &__container {
+            padding: 0;
+        }
+        &__wrapper {
+            &-text {
+                padding-right: 3.5em;
+            }
+        }
+    }
+    .slider {
+        &__container {
+            padding: 0;
+        }
+    }
+}
+
+@media (max-width: 640px) {
+    .about {
+        &__wrapper {
+            grid-template-columns: 1fr;
+            grid-template-rows: 23em 28em;
+        }
+    }
+    .gifts {
+        &__cards {
+            &_large {
+                grid-template-columns: 310px;
+            }
+        }
+        &__container {
+            padding: 0;
+            gap: 1.45em;
+        }
+        &__tabs {
+            gap: 0.25em;
+        }
+        &__tab {
+            padding: 0.75em 0.5em;
+        }
+    }
+}
+
+@media (max-width: 436px) {
+    .container {
+        width: 100%;
+    }
+    .hero {
+        &__container {
+            width: 100%;
+            grid-template-columns: 1fr;
+            grid-template-rows: 1.5em 12em 3.5em 1.5em;
+        }
+    }
+    .cta {
+        &__container {
+            width: 100%;
+        }
+    }
+}
+
+@media (max-width: 380px) {
+    .header {
+        &__container {
+            padding: .75em 0.5em;
+        }
+    }
+    .about {
+        &__container {
+            padding: 0;
+        }
+        &__wrapper {
+            grid-template-rows: 22em 33em;
+            &-text {
+                padding: 0 1.25em;
+            }
+        }
+    }
+    .slider {
+        &__header {
+            width: 100%;
+        }
+    }
+}
+
+@media (hover: none) {
+    .btn:hover {
+        background-color: $dark-color;
+        color: $static-white-color;
+    }
+    .header__item_link:hover {
+        color: $dark-color;
+        background-color: transparent;
+    }
+    .best-gifts__card h3:hover {
+        color: $dark-color;
+    }
+    .slider__btn {
+        &:hover {
+            background-color: transparent;
+        }
+        &:hover svg {
+            color: $static-white-color;
+        }
+        &_disabled {
+            &:hover {
+                cursor: default;
+                background-color: transparent;
+            }
+            &:hover svg {
+                color: $static-white40-color;
+            }
+        }
+    }
+    .footer__link:hover {
+        color: $dark-color;
+    }
+    .footer__caption:hover {
+        color: $dark-color;
+    }
+    .footer__card-main:hover,
+    .footer__card-descr:hover {
+        color: $dark-color;
+    }
+    .gifts__tab:hover {
+        background-color: transparent;
+    }
+}
