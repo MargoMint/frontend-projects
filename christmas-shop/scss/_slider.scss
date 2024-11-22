@@ -4,10 +4,9 @@
     &__container {
         max-width: 100%;
         padding: 0 4.6em;
-        display: grid;
-        grid-template-columns: 1fr;
-        grid-template-rows: 4.5em auto 3.5em;
-        row-gap: 1.25em;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
         position: relative;
     }
     &__header {
@@ -16,14 +15,16 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        justify-content: space-between;
+        gap: 12px;
         text-align: center;
     }
     &__caption, &__title {
         color: $static-white-color;
     }
     &__buttons {
-        justify-self: right;
+        display: flex;
+        justify-content: flex-end;
+        gap: 20px;
     }
     &__btn {
         cursor: pointer;
@@ -45,7 +46,6 @@
         }
         &_left {
             transform: rotate(180deg);
-            margin-right: 1.25em;
         }
         &_disabled {
             border: 0.0625em solid $static-white40-color;
