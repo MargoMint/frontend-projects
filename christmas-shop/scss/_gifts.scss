@@ -70,3 +70,27 @@
     color: $primary-color;
     background-color: $primary10-color;
 }
+
+.scroll-top {
+    display: flex;
+    border: 1px solid $primary-color;
+    background-color: $static-white-color;
+    border-radius: 50%;
+    width: 56px;
+    height: 56px;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    bottom: 8px;
+    right: 8px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.5s;
+    svg {
+        color: $primary-color;
+    }
+}
+.scroll-top.active {
+    pointer-events: auto;
+    opacity: 1;
+}
