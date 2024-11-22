@@ -1,22 +1,3 @@
-const giftsLink = document.getElementById('gift-link');
-if (window.location.pathname.includes('gifts.html')) {
-    giftsLink.classList.add('header__item-link_active');
-}
-
-const scrollToTop = document.querySelector('.scroll-top');
-function checkScreenAndScroll() {
-    const screenWidthCheck = window.innerWidth <= 768;
-    const scrollCheck = window.scrollY > 300;
-    if (screenWidthCheck && scrollCheck) {
-        scrollToTop.classList.add('active');
-    } else {
-        scrollToTop.classList.remove('active');
-    }
-}
-window.addEventListener('resize', checkScreenAndScroll);
-window.addEventListener('scroll', checkScreenAndScroll);
-checkScreenAndScroll();
-
 const burger = document.querySelector('.header__burger');
 const mobileMenu = document.querySelector('.mobile-menu');
 const menuItems = document.querySelectorAll('.mobile-menu__item a');
@@ -80,7 +61,6 @@ sliderRightBtn.addEventListener('click', () => {
     }
     updateButtons();
 });
-
 sliderLeftBtn.addEventListener('click', () => {
     if (offset > 0) {
         offset -= step;
@@ -97,7 +77,6 @@ function updateButtons() {
         sliderLeftBtn.classList.remove('slider__btn_disabled');
         sliderLeftBtn.disabled = false;
     }
-
     if (offset >= totalWidth - visibleArea) {
         sliderRightBtn.classList.add('slider__btn_disabled');
         sliderRightBtn.disabled = true;
@@ -107,3 +86,32 @@ function updateButtons() {
     }
 }
 updateButtons();
+
+
+const timer = document.querySelector('.cta__timer');
+const timerItems = document.querySelectorAll('.cta__timer-item > h2');
+const finishDate = new Date(Date.UTC(2025, 0, 1, 0, 0, 0)).getTime();
+function calculateRemainingTime() {
+    const nowDate = new Date().getTime();
+    const distance = finishDate - nowDate;
+    const oneDay = 24 * 60 *60 * 1000;
+    const oneHour = 60 * 60 * 1000;
+    const oneMinute = 60 * 1000;
+    let days = Math.floor(distance / oneDay);
+    let hours = Math.floor((distance % oneDay) / oneHour);
+    let minutes = Math.floor((distance % oneHour) / oneMinute);
+    let seconds = Math.floor((distance % oneMinute) / 1000);
+    const resultDate = [days, hours, minutes, seconds];
+    timerItems.forEach((item, i) => {
+        item.innerText = resultDate[i];
+    });
+    if (distance <= 0) {
+        clearInterval(countdown);
+        timerItems.forEach((item) => {
+            item.innerText = '0';
+        });
+        return;
+    }
+}
+let countdown = setInterval(calculateRemainingTime, 1000);
+calculateRemainingTime();
