@@ -1,26 +1,30 @@
 .best-gifts {
     @include background-styles;
-    height: 554px;
+    &__container {
+        padding: 0 4.6em;
+    }
     &__header {
-        height: 72px;
+        height: 4.5em;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 0.75em;
     }
     &__caption {
-        text-align: center;
         color: $static-white-color;
-        margin-bottom: 12px;
     }
     &__title {
-        text-align: center;
         color: $static-white-color;
     }
     &__wrapper {
-        margin-top: 20px;
+        margin-top: 1.25em;
     }
     &__card {
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        border-radius: 20px;
+        border-radius: 1.25em;
         background-color: $content-background-color;
         transition: 0.5s color;
         &:hover h3{
@@ -28,24 +32,24 @@
             transition: 0.5s color;
         }
         &-container {
-            width: 310px;
-            height: 230px;
+            width: 19.375em;
+            height: 14.375em;
             img {
                 height: 100%;
             }
         }
         &-content {
-            height: 112px;
-            border-radius: 20px;
-            padding: 20px;
+            height: 7em;
+            border-radius: 1.25em;
+            padding: 1.25em;
             background-color: $static-white-color;
             .title-h4 {
                 font-weight: 600;
-                font-size: 12px;
+                font-size: 0.75em;
                 line-height: 130%;
                 letter-spacing: 0.05em;
                 text-transform: uppercase;
-                margin-bottom: 8px;
+                margin-bottom: 0.8em;
                 &_purple {
                     color: $tag-purple-color;
                 }
@@ -58,7 +62,7 @@
             }
             h3 {
                 font-weight: 600;
-                font-size: 16px;
+                font-size: 1em;
                 line-height: 152%;
                 letter-spacing: 0.08em;
                 text-transform: uppercase;

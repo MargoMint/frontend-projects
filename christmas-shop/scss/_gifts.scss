@@ -1,22 +1,23 @@
 .gifts {
-    border-radius: 20px;
+    border-radius: 1.25em;
     background-image: url('../img/bg-garland.png');
     background-position: top center;
     background-size: contain;
     background-repeat: no-repeat;
     background-color: $primary-color;
     &__container {
+        padding: 0 4.6em;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
         align-items: center;
-        gap: 20px;
+        gap: 1.25em;
     }
     &__title {
-        max-width: 426px;
+        max-width: 26.625em;
         h1 {
             font-weight: 600;
-            font-size: 32px;
+            font-size: 2em;
             line-height: 150%;
             letter-spacing: 0.18em;
             text-transform: uppercase;
@@ -25,18 +26,17 @@
         }
     }
     &__tabs {
-        width: 474px;
-        display: grid;
-        grid-template-columns: repeat(4, auto);
-        grid-template-rows: 40px;
-        column-gap: 8px;
+        display: inline-flex;
+        justify-content: center;
+        gap: 0.5em;
+        text-align: center;
     }
     &__tab {
         cursor: pointer;
-        padding: 12px 20px;
-        border-radius: 12px;
+        padding: 1em 1.67em;
+        border-radius: 0.75em;
         font-weight: 600;
-        font-size: 12px;
+        font-size: 0.75em;
         line-height: 130%;
         letter-spacing: 0.05em;
         text-transform: uppercase;
@@ -52,12 +52,16 @@
     }
     &__cards {
         display: grid;
-        gap: 12px;
+        justify-content: center;
+        gap: 0.75em;
         grid-template-rows: 342px;
         grid-auto-rows: 342px;
-        grid-template-columns: repeat(4,310px);
+        grid-template-columns: repeat(auto-fit, 310px);
         &_large {
+            display: grid;
+            grid-template-columns: repeat(4, 310px);
             grid-template-rows: repeat(3, 342px);
+            grid-auto-rows: 342px;
         }
     }
 }
