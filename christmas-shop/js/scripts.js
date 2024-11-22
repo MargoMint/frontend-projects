@@ -3,6 +3,26 @@ if (window.location.pathname.includes('gifts.html')) {
     giftsLink.classList.add('header__item-link_active');
 }
 
+const burger = document.querySelector('.header__burger');
+const mobileMenu = document.querySelector('.mobile-menu');
+const menuItems = document.querySelectorAll('.mobile-menu__item a');
+burger.addEventListener('click', () => {
+    burger.classList.toggle('active');
+    mobileMenu.classList.toggle('open');
+});
+window.addEventListener('resize', () => {
+    if (window.innerWidth > 768) {
+        burger.classList.remove('active');
+        mobileMenu.classList.remove('open');
+    }
+});
+menuItems.forEach((item) => {
+    item.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        burger.classList.remove('active');
+    });
+});
+
 let offset = 0;
 const sliderLine = document.querySelector('.slider__line');
 const sliderRightBtn = document.querySelector('.slider__btn_right');

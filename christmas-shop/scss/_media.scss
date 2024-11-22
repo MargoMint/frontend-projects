@@ -78,7 +78,7 @@
             display: none;
         }
         &__burger {
-            display: block;
+            display: flex;
         }
         &__container {
             padding: .75em 0.5em;
@@ -165,6 +165,12 @@
     .slider {
         &__header {
             width: 100%;
+        }
+    }
+    .mobile-menu {
+        align-items: normal;
+        &__items {
+            padding-top: 15.2em;
         }
     }
 }
