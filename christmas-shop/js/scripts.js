@@ -115,3 +115,65 @@ function calculateRemainingTime() {
 }
 let countdown = setInterval(calculateRemainingTime, 1000);
 calculateRemainingTime();
+
+
+function getImagePath(category) {
+    const images = {
+        "For Work": "img/gift-for-work.png",
+        "For Health": "img/gift-for-health.png",
+        "For Harmony": "img/gift-for-harmony.png",
+    };
+    return images[category];
+}
+function getCategoryClass(category) {
+    const classes = {
+        "For Work": "title-h4_purple",
+        "For Health": "title-h4_green",
+        "For Harmony": "title-h4_pink",
+    };
+    return classes[category];
+}
+function getRandomCards(cards, count) {
+    const result = [];
+    while(result.length < count) {
+        const randomCardIndex = Math.floor(Math.random() * cards.length);
+        result.push(cards[randomCardIndex]);
+    }
+    return result;
+}
+
+function renderCards(cards) {
+    const cardContainer = document.querySelector('.gifts__cards');
+    cards.forEach((card) => {
+        const cardElement = document.createElement('a');
+        cardElement.classList.add('best-gifts__card');
+        cardElement.href = '#';
+        
+        const imagePath = getImagePath(card.category);
+        const classCategory = getCategoryClass(card.category);
+
+        cardElement.innerHTML = `
+            <div class="best-gifts__card-container">
+                <img src="${imagePath}" alt="${card.category}">
+            </div>
+            <div class="best-gifts__card-content">
+                <h4 class="title-h4 ${classCategory}">${card.category}</h4>
+                <h3>${card.name}</h3>
+            </div>
+        `;
+
+        cardElement.addEventListener('click', (event) => {
+            event.preventDefault();
+            openModal(card);
+        });
+        cardContainer.appendChild(cardElement);
+    });
+}
+fetch('gifts.json')
+    .then(response => response.json())
+    .then(data => {
+        const randomCards = getRandomCards(data, 4);
+        renderCards(randomCards);
+    })
+    .catch(error => console.error('JSON loading error', error));
+
