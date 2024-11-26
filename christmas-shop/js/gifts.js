@@ -17,23 +17,6 @@ window.addEventListener('resize', checkScreenAndScroll);
 window.addEventListener('scroll', checkScreenAndScroll);
 checkScreenAndScroll();
 
-function getImagePath(category) {
-    const images = {
-        "For Work": "img/gift-for-work.png",
-        "For Health": "img/gift-for-health.png",
-        "For Harmony": "img/gift-for-harmony.png",
-    };
-    return images[category];
-}
-function getCategoryClass(category) {
-    const classes = {
-        "For Work": "title-h4_purple",
-        "For Health": "title-h4_green",
-        "For Harmony": "title-h4_pink",
-    };
-    return classes[category];
-}
-
 function shuffleCards(cards) {
     return cards.sort(() => Math.random() - 0.5);
 }

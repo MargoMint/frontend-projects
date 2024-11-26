@@ -143,6 +143,9 @@
             width: 100%;
         }
     }
+    .modal {
+        grid-template-columns: minmax(364px, 400px);
+    }
 }
 
 @media (max-width: 380px) {
