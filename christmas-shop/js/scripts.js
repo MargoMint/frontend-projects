@@ -56,8 +56,15 @@ function updateClicks() {
 }
 updateClicks();
 
+function resetSliderPosition() {
+    offset = 0;
+    sliderLine.style.left = '0';
+    updateButtons();
+}
+
 window.addEventListener('resize', () => {
     updateClicks();
+    resetSliderPosition();
 });
 
 sliderRightBtn.addEventListener('click', () => {
