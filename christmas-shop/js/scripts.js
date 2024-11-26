@@ -4,6 +4,12 @@ const menuItems = document.querySelectorAll('.mobile-menu__item a');
 burger.addEventListener('click', () => {
     burger.classList.toggle('active');
     mobileMenu.classList.toggle('open');
+
+    if(mobileMenu.classList.contains('open')) {
+        document.body.style.overflow = 'hidden';
+    } else {
+        document.body.style.overflow = '';
+    }
 });
 window.addEventListener('resize', () => {
     if (window.innerWidth > 768) {
