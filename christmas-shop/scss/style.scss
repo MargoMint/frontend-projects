@@ -75,8 +75,4 @@ main {
     text-align: center;
     color: $static-white-color;
     transition: 0.8s background-color, 0.8s color;
-    &:hover {
-        background-color: $static-white-color;
-        color: $dark-color;
-    }
 }

@@ -42,9 +42,6 @@
         text-transform: uppercase;
         color: $static-white-color;
         transition: 0.4s all;
-        &:hover {
-            background-color: $static-white20-color;
-        }
         &_active {
             background-color: $static-white20-color;
             cursor: default;
