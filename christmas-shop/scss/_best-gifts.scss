@@ -27,10 +27,6 @@
         border-radius: 1.25em;
         background-color: $content-background-color;
         transition: 0.5s color;
-        &:hover h3{
-            color: $primary-color;
-            transition: 0.5s color;
-        }
         &-container {
             width: 19.375em;
             height: 14.375em;
