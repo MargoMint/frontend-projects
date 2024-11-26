@@ -100,11 +100,11 @@ $overlay-color: rgba(24, 28, 41, 0.8);
         display: flex;
         flex-direction: column;
         gap: 9px;
-        margin-bottom: 20px;
+        margin-bottom: 1.25em;
     }
     &__category {
         font-weight: 600;
-        font-size: 12px;
+        font-size: 0.75em;
         line-height: 130%;
         letter-spacing: 0.05em;
         text-transform: uppercase;
@@ -120,7 +120,7 @@ $overlay-color: rgba(24, 28, 41, 0.8);
     }
     &__name {
         font-weight: 600;
-        font-size: 16px;
+        font-size: 1em;
         line-height: 152%;
         letter-spacing: 0.08em;
         text-transform: uppercase;
@@ -128,7 +128,7 @@ $overlay-color: rgba(24, 28, 41, 0.8);
     }
     &__descr {
         font-weight: 400;
-        font-size: 16px;
+        font-size: 1em;
         line-height: 148%;
         color: $dark-color;
     }
@@ -139,7 +139,7 @@ $overlay-color: rgba(24, 28, 41, 0.8);
     }
     &__subtitle {
         font-weight: 600;
-        font-size: 12px;
+        font-size: 0.75em;
         line-height: 130%;
         letter-spacing: 0.05em;
         text-transform: uppercase;
@@ -163,14 +163,14 @@ $overlay-color: rgba(24, 28, 41, 0.8);
 .superpower{
     &__text {
         font-weight: 400;
-        font-size: 16px;
+        font-size: 1em;
         line-height: 148%;
         color: $dark-color;
         width: 184px;
     }
     &__num {
         font-weight: 400;
-        font-size: 16px;
+        font-size: 1em;
         line-height: 148%;
         color: $dark-color;
         width: 40px;
