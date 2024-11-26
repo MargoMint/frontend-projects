@@ -17,10 +17,6 @@
         gap: 0.75em;
         color: $dark-color;
         transition: 0.5s color;
-        &:hover &-main, &:hover &-descr {
-            color: $primary-color;
-            transition: 0.5s color;
-        }
         &-container {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -66,9 +62,6 @@
         display: grid;
         place-items: center;
         transition: 0.5s color;
-        &:hover {
-            color: $primary-color;
-        }
     }
     &__copyright {
         font-weight: 400;
@@ -76,7 +69,6 @@
         line-height: 148%;
         color: $dark-color;
         transition: 0.5s color;
-        
     }
     &__caption {
         cursor: pointer;
@@ -86,8 +78,5 @@
         letter-spacing: 0.05em;
         color: $dark-color;
         transition: 0.5s color;
-        &:hover {
-            color: $primary-color;
-        }
     }
 }

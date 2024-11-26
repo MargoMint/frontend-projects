@@ -38,12 +38,6 @@
         svg {
             color: $static-white-color;
         }
-        &:hover {
-            background-color: $static-white-color;
-        }
-        &:hover svg{
-            color: $primary-color;
-        }
         &_left {
             transform: rotate(180deg);
         }
@@ -52,10 +46,10 @@
             svg {
                 color: $static-white40-color;
             }
-            &:hover {
+            /* &:hover {
                 cursor: default;
                 background-color: transparent;
-            }
+            } */
             &:hover svg {
                 color: $static-white40-color;
             }
