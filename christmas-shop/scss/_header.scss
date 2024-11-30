@@ -49,22 +49,34 @@
         height: 2.5em;
         width: 2.5em;
         padding: 1em 0.625em;
-        cursor: pointer;
-        ::before {
-            position: absolute;
-            content: '';
-            top: 0.5em;
-            width: 1.3em;
-            height: 0.09em;
-            border-radius: 1em;
-            background-color: $dark-color;
-        }
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
         span {
             position: absolute;
             width: 1.3em;
-            height: 0.09em;
-            border-radius: 1em;
+            border: 0.5px solid $dark-color;
+            border-radius: 2px;
             background-color: $dark-color;
+            transition: transform 0.3s ease, top 0.3s ease, bottom 0.3s ease;
+            &:first-child {
+                top: 0.9em;
+            }
+            &:last-child {
+                bottom: 1em;
+            }
+        }
+    }
+}
+.header__burger.active {
+    span {
+        &:first-child {
+            top: 50%;
+            transform: rotate(45deg) translate(0, -50%);
+        }
+        &:last-child {
+            bottom: 50%;
+            transform: rotate(-45deg) translate(0, 50%);
         }
     }
 }

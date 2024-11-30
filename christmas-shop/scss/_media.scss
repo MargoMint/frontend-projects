@@ -78,7 +78,7 @@
             display: none;
         }
         &__burger {
-            display: block;
+            display: flex;
         }
         &__container {
             padding: .75em 0.5em;
@@ -143,6 +143,9 @@
             width: 100%;
         }
     }
+    .modal {
+        grid-template-columns: minmax(364px, 400px);
+    }
 }
 
 @media (max-width: 380px) {
@@ -165,6 +168,12 @@
     .slider {
         &__header {
             width: 100%;
+        }
+    }
+    .mobile-menu {
+        align-items: normal;
+        &__items {
+            padding-top: 15.2em;
         }
     }
 }
