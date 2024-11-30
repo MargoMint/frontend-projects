@@ -21,6 +21,7 @@ menuItems.forEach((item) => {
     item.addEventListener('click', () => {
         mobileMenu.classList.remove('open');
         burger.classList.remove('active');
+        document.body.style.overflow = '';
     });
 });
 
@@ -158,7 +159,10 @@ function getRandomCards(cards, count) {
     const result = [];
     while(result.length < count) {
         const randomCardIndex = Math.floor(Math.random() * cards.length);
-        result.push(cards[randomCardIndex]);
+        const randomCard = cards[randomCardIndex];
+        if (!result.includes(randomCard)) {
+            result.push(randomCard);
+        }
     }
     return result;
 }
