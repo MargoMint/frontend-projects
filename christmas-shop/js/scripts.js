@@ -36,7 +36,7 @@ let clicks = 3;
 let step = calculateStep();
 
 function calculateStep() {
-    return (totalWidth - visibleArea) / clicks;
+    return Math.ceil((totalWidth - visibleArea) / clicks);
 }
 
 function updateClicks() {
@@ -54,6 +54,7 @@ function updateClicks() {
         clicks = 6;
     }
     step = calculateStep();
+    console.log(`step = ${step} clicks = ${clicks} visibleArea = ${visibleArea}`);
 }
 updateClicks();
 
@@ -271,6 +272,7 @@ function getBrightCount(points) {
 overlay.addEventListener('click', () => {
     document.querySelector('.modal').classList.remove('open');
     overlay.classList.remove('open');
+    document.body.style.overflow = '';
 });
 
 fetch('gifts.json')
