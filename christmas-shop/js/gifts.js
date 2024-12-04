@@ -185,6 +185,7 @@ function getBrightCount(points) {
 overlay.addEventListener('click', () => {
     document.querySelector('.modal').classList.remove('open');
     overlay.classList.remove('open');
+    document.body.style.overflow = '';
 });
 
 function setupTabs(cards) {
