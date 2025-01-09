@@ -12,6 +12,14 @@ function createElement(options) {
   return element;
 }
 
+const mainImg = createElement({
+  tag: 'img',
+  parent: document.body,
+  classes: ['main-img'],
+});
+mainImg.setAttribute('src', 'img/main-img.png');
+mainImg.setAttribute('alt', 'Simon Says logo');
+
 function createHeader({levels, onLevelClick, roundsCounter}) {
   const header = createElement({
     tag: 'header',
