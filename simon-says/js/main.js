@@ -81,7 +81,7 @@ const header = createHeader({
   levels: ['Easy', 'Medium', 'Hard'],
   onLevelClick: (level, btn) => {
     document.querySelectorAll('.header__button').forEach((btn) => btn.classList.remove('header__button--active'));
-    button.classList.add('header__button--active');
+    btn.classList.add('header__button--active');
   },
   roundsCounter: 0,
 });
