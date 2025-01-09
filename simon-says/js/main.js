@@ -82,6 +82,19 @@ const header = createHeader({
   onLevelClick: (level, btn) => {
     document.querySelectorAll('.header__button').forEach((btn) => btn.classList.remove('header__button--active'));
     btn.classList.add('header__button--active');
+
+    const keyboardNumbers = document.querySelector('.keyboard__numbers');
+    const keyboardLetters = document.querySelector('.keyboard__letters');
+
+    const keyboardSettings = {
+      Easy: {numbers: false, letters: true},
+      Medium: {numbers: true, letters: false},
+      Hard: {numbers: false, letters: false},
+    }
+    if (keyboardSettings[level]) {
+      keyboardNumbers.classList.toggle('hidden', keyboardSettings[level].numbers);
+      keyboardLetters.classList.toggle('hidden', keyboardSettings[level].letters);
+    }
   },
   roundsCounter: 0,
 });
