@@ -1,21 +1,51 @@
+function createElement(options) {
+  const { tag = 'div', text = '', parent, classes = [] } = options;
+  const element = document.createElement(tag);
+  element.textContent = text;
+
+  if (classes.length > 0) {
+    element.classList.add(...classes);
+  }
+  if (parent !== null) {
+    parent.append(element);
+  }
+  return element;
+}
+
 function createHeader({levels, onLevelClick, roundsCounter}) {
-  const header = document.createElement('header');
-  header.classList.add('header');
+  const header = createElement({
+    tag: 'header',
+    parent: document.body,
+    classes: ['header'],
+  });
   
-  const container = document.createElement('div');
-  container.classList.add('container');
+  const container = createElement({
+    tag: 'div',
+    parent: header,
+    classes: ['container'],
+  });
   
-  const headerTitle = document.createElement('div');
-  headerTitle.classList.add('header__title');
-  headerTitle.textContent = 'Select your level and test your skills!';
+  const headerTitle = createElement({
+    tag: 'div',
+    text: 'Select your level and test your skills!',
+    parent: container,
+    classes: ['header__title'],
+  });
   
-  const headerBtnsContainer = document.createElement('div');
-  headerBtnsContainer.classList.add('header__buttons');
+  const headerBtnsContainer = createElement({
+    tag: 'div',
+    parent: container,
+    classes: ['header__buttons'],
+  });
   
   levels.forEach((level, i) => {
-    const difficultyBtn = document.createElement('button');
-    difficultyBtn.classList.add('btn', 'header__button');
-    difficultyBtn.textContent = level;
+    const difficultyBtn = createElement({
+      tag: 'button',
+      text: level,
+      parent: headerBtnsContainer,
+      classes: ['btn', 'header__button'],
+    });
+    
     if (i === 0) {
       difficultyBtn.classList.add('header__button--active');
     }
@@ -23,20 +53,18 @@ function createHeader({levels, onLevelClick, roundsCounter}) {
       difficultyBtn.addEventListener('click', () => onLevelClick(level, difficultyBtn));
     }
     
-    headerBtnsContainer.append(difficultyBtn);
   });
   
-  const headerRounds = document.createElement('div');
-  headerRounds.classList.add('header__rounds');
-  headerRounds.textContent = `Round: ${roundsCounter}`;
+  const headerRounds = createElement({
+    tag: 'div',
+    text: `Round: ${roundsCounter}`,
+    parent: container,
+    classes: ['header__rounds'],
+  });
 
   header.updateRounds = function (newRounds) {
     headerRounds.textContent = `Round: ${newRounds}`;
   }
-  
-  document.body.append(header);
-  header.append(container);
-  container.append(headerTitle, headerBtnsContainer, headerRounds);
 
   return header;
 }
