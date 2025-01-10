@@ -1,7 +1,7 @@
 import { createElement } from "./utils.js";
 import { createHeader } from "./header.js";
 
-let isGameStarted = false;
+export let isGameStarted = false;
 
 export function createMain({ onGameStart }) {
   const main = createElement({
@@ -96,6 +96,10 @@ export function createMain({ onGameStart }) {
     if (isGameStarted) return;
 
     isGameStarted = true;
+
+    const difficultyBtns = document.querySelectorAll('.header__button');
+    difficultyBtns.forEach((btn) => btn.setAttribute('disabled', 'true'));
+
     managementButtons[0].classList.add('hidden');
     managementButtons[1].classList.remove('hidden');
     managementButtons[2].classList.remove('hidden');

@@ -1,6 +1,8 @@
 import { createElement } from "./utils.js";
+import { isGameStarted } from "./main.js";
 
 export let roundsState  = {roundsCounter: 0};
+
 export function createHeader({levels, onLevelClick}) {
   const header = createElement({
     tag: 'header',
@@ -38,10 +40,12 @@ export function createHeader({levels, onLevelClick}) {
     if (i === 0) {
       difficultyBtn.classList.add('header__button--active');
     }
-    if (typeof(onLevelClick) === 'function') {
+    if (isGameStarted) {
+      difficultyBtn.setAttribute('disabled', 'true');
+    }
+    if (typeof(onLevelClick) === 'function' && !isGameStarted) {
       difficultyBtn.addEventListener('click', () => onLevelClick(level, difficultyBtn));
     }
-    
   });
   
   const headerRounds = createElement({
