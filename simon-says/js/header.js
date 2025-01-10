@@ -1,6 +1,7 @@
 import { createElement } from "./utils.js";
 
-export function createHeader({levels, onLevelClick, roundsCounter}) {
+export let roundsState  = {roundsCounter: 0};
+export function createHeader({levels, onLevelClick}) {
   const header = createElement({
     tag: 'header',
     parent: document.body,
@@ -45,7 +46,7 @@ export function createHeader({levels, onLevelClick, roundsCounter}) {
   
   const headerRounds = createElement({
     tag: 'div',
-    text: `Round: ${roundsCounter}`,
+    text: `Round: ${roundsState.roundsCounter}`,
     parent: container,
     classes: ['header__rounds'],
   });

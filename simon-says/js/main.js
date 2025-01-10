@@ -1,6 +1,9 @@
 import { createElement } from "./utils.js";
+import { createHeader } from "./header.js";
 
-export function createMain() {
+let isGameStarted = false;
+
+export function createMain({ onGameStart }) {
   const main = createElement({
     tag: 'main',
     parent: document.body,
@@ -73,18 +76,33 @@ export function createMain() {
     parent: managementSection,
     classes: ['management__buttons'],
   });
-  const managementButtons = [
+  const managementButtonsConfig = [
     {text: 'Start', classes: ['management__button-main']},
     {text: 'Repeat the sequence', classes: ['hidden']},
     {text: 'New game', classes: ['hidden']},
   ];
-  managementButtons.forEach(({text, classes}) => {
-    createElement({
+  const managementButtons = [];
+  managementButtonsConfig.forEach(({text, classes}) => {
+    const managementButton = createElement({
       tag: 'button',
       text,
       parent: managementButtonsContainer,
       classes: ['btn', 'management__button', ...classes],
     });
+    managementButtons.push(managementButton);
+  });
+
+  managementButtons[0].addEventListener('click', () => {
+    if (isGameStarted) return;
+
+    isGameStarted = true;
+    managementButtons[0].classList.add('hidden');
+    managementButtons[1].classList.remove('hidden');
+    managementButtons[2].classList.remove('hidden');
+
+    if (typeof(onGameStart) === 'function') {
+      onGameStart();
+    }
   });
 
   return main;

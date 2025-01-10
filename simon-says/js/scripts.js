@@ -1,5 +1,5 @@
 import { createElement } from "./utils.js";
-import { createHeader } from './header.js';
+import { roundsState, createHeader } from './header.js';
 import { createMain } from './main.js';
 
 const mainImg = createElement({
@@ -29,7 +29,11 @@ const header = createHeader({
       keyboardLetters.classList.toggle('hidden', keyboardSettings[level].letters);
     }
   },
-  roundsCounter: 0,
 });
 
-createMain();
+createMain({
+  onGameStart: () => {
+    roundsState.roundsCounter++;
+    header.updateRounds(roundsState.roundsCounter);
+  }
+});
