@@ -96,12 +96,12 @@
       background-color: #fd4e8b;
       width: 60px;
       height: 60px;
-      &--active {
-        width: 60px;
-        height: 60px;
-        background-color: #4bb9ca;
-      }
     }
+  }
+  &__button--active {
+    width: 60px;
+    height: 60px;
+    background-color: #4bb9ca;
   }
 }
 

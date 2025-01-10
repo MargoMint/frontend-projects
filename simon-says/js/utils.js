@@ -6,7 +6,7 @@ export function createElement(options) {
   if (classes.length > 0) {
     element.classList.add(...classes);
   }
-  if (parent !== null) {
+  if (parent) {
     parent.append(element);
   }
   return element;

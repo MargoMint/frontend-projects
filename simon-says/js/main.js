@@ -1,7 +1,9 @@
 import { createElement } from "./utils.js";
-import { createHeader } from "./header.js";
+import { createHeader, roundsState } from "./header.js";
+import { createRandomSequence, showSequence } from "./random-sequence.js";
 
 export let isGameStarted = false;
+let currentSequence = '';
 
 export function createMain({ onGameStart }) {
   const main = createElement({
@@ -97,8 +99,21 @@ export function createMain({ onGameStart }) {
 
     isGameStarted = true;
 
+    const activeBtn = document.querySelector('.header__button--active');
+    const level = activeBtn.textContent;
+    currentSequence = createRandomSequence(level);
+    console.log(currentSequence);
+
+    showSequence(currentSequence);
+    
     const difficultyBtns = document.querySelectorAll('.header__button');
-    difficultyBtns.forEach((btn) => btn.setAttribute('disabled', 'true'));
+    difficultyBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (isGameStarted) return;
+        difficultyBtns.forEach((button) => button.classList.remove('header__button--active'));
+        btn.classList.add('header__button--active');
+      });
+    });
 
     managementButtons[0].classList.add('hidden');
     managementButtons[1].classList.remove('hidden');
