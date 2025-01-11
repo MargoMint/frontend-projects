@@ -1,6 +1,6 @@
 import { createElement } from "./utils.js";
 import { roundsState, createHeader } from './header.js';
-import { isGameStarted, createMain } from './main.js';
+import { gameState, createMain } from './main.js';
 
 const mainImg = createElement({
   tag: 'img',
@@ -13,7 +13,8 @@ mainImg.setAttribute('alt', 'Simon Says logo');
 const header = createHeader({
   levels: ['Easy', 'Medium', 'Hard'],
   onLevelClick: (level, btn) => {
-    if (isGameStarted) return;
+    if (gameState.isGameStarted) return;
+
     document.querySelectorAll('.header__button').forEach((btn) => btn.classList.remove('header__button--active'));
     btn.classList.add('header__button--active');
 

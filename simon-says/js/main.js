@@ -1,10 +1,12 @@
 import { createElement } from "./utils.js";
-import { createHeader, roundsState } from "./header.js";
 import { createRandomSequence, showSequence } from "./random-sequence.js";
 import { setupInputHandlers } from './input-handler.js';
+import { setupGameController } from "./game-controller.js";
 
-export let isGameStarted = false;
-let currentSequence = '';
+export let gameState = {
+  isGameStarted: false,
+  /* isRoundStarted: false, */
+};
 
 export function createMain({ onGameStart }) {
   const main = createElement({
@@ -98,21 +100,14 @@ export function createMain({ onGameStart }) {
   });
 
   managementButtons[0].addEventListener('click', () => {
-    if (isGameStarted) return;
+    if (gameState.isGameStarted) return;
 
-    isGameStarted = true;
+    gameState.isGameStarted = true;
 
-    const activeBtn = document.querySelector('.header__button--active');
-    const level = activeBtn.textContent;
-    currentSequence = createRandomSequence(level);
-    console.log(currentSequence);
-
-    showSequence(currentSequence);
-    
     const difficultyBtns = document.querySelectorAll('.header__button');
     difficultyBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        if (isGameStarted) return;
+        if (gameState.isGameStarted) return;
         difficultyBtns.forEach((button) => button.classList.remove('header__button--active'));
         btn.classList.add('header__button--active');
       });
@@ -125,6 +120,13 @@ export function createMain({ onGameStart }) {
     if (typeof(onGameStart) === 'function') {
       onGameStart();
     }
+
+    setupGameController({
+      separatorOutput: separatorOutput,
+      keyboardNumbersBtn: keyboardNumbersBtn,
+      keyboardLettersBtn: keyboardLettersBtn,
+      gameState,
+    });
   });
 
   return main;

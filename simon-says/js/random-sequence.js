@@ -1,12 +1,5 @@
-import { createElement } from "./utils.js";
-import { roundsState, createHeader } from "./header.js";
-import { findButton, activateButton, highlightButton } from "./input-handler.js";
-
-const levels = {
-  Easy: '0123456789',
-  Medium: 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ',
-  Hard: '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ',
-}
+import { roundsState } from "./header.js";
+import { findButton, activateButton } from "./input-handler.js";
 
 export function createRandomSequence(level) {
   let characters = '';
@@ -20,7 +13,7 @@ export function createRandomSequence(level) {
   }
 
   let sequence = '';
-  const length = 2 + (roundsState.roundsCounter * 2);
+  const length = 2 + ((roundsState.roundsCounter - 1) * 2);
 
   for (let i = 0; i < length; i++) {
     const randomIndex = Math.floor(Math.random() * characters.length);

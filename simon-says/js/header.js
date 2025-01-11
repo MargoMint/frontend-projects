@@ -1,5 +1,5 @@
 import { createElement } from "./utils.js";
-import { isGameStarted } from "./main.js";
+import { gameState } from "./main.js";
 
 export let roundsState = {roundsCounter: 0};
 
@@ -42,7 +42,7 @@ export function createHeader({levels, onLevelClick}) {
     }
     if (typeof(onLevelClick) === 'function') {
       difficultyBtn.addEventListener('click', () => {
-        if (isGameStarted) return;
+        if (gameState.isGameStarted) return;
         onLevelClick(level, difficultyBtn);
       });
     }
