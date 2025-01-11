@@ -1,5 +1,4 @@
 import { createElement } from "./utils.js";
-import { createRandomSequence, showSequence } from "./random-sequence.js";
 import { setupInputHandlers } from './input-handler.js';
 import { setupGameController } from "./game-controller.js";
 
