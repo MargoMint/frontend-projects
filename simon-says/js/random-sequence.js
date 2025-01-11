@@ -1,5 +1,6 @@
 import { createElement } from "./utils.js";
 import { roundsState, createHeader } from "./header.js";
+import { findButton, activateButton, highlightButton } from "./input-handler.js";
 
 const levels = {
   Easy: '0123456789',
@@ -35,14 +36,8 @@ export function showSequence(sequence) {
   setTimeout(() => {
     sequence.split('').forEach((char, i) => {
       setTimeout(() => {
-        const button = Array.from(document.querySelectorAll('.keyboard__numbers-button, .keyboard__letters-button'))
-        .find((btn) => btn.textContent === char);
-        if (button) {
-          button.classList.add('keyboard__button--active');
-          setTimeout(() => {
-            button.classList.remove('keyboard__button--active');
-          }, delay);
-        }
+        const button = findButton(char);
+        activateButton(button);
       }, i * delay);
     });
   }, delay);

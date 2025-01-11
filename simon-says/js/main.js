@@ -1,6 +1,7 @@
 import { createElement } from "./utils.js";
 import { createHeader, roundsState } from "./header.js";
 import { createRandomSequence, showSequence } from "./random-sequence.js";
+import { setupInputHandlers } from './input-handler.js';
 
 export let isGameStarted = false;
 let currentSequence = '';
@@ -67,6 +68,8 @@ export function createMain({ onGameStart }) {
     });
     keyboardLettersBtn.push(button);
   });
+
+  setupInputHandlers(keyboardNumbersBtn, keyboardLettersBtn);
 
   const managementSection = createElement({
     tag: 'section',
