@@ -20,7 +20,6 @@ export function setupGameController({
   showSequence(currentSequence, gameState);
   
   gameState.isRoundStarted = true;
-
   separatorOutput.textContent = '';
 
   setupRepeatBtn({

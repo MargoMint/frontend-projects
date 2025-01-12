@@ -7,12 +7,11 @@ export function setupRepeatBtn({
 }) {
   repeatBtn.addEventListener('click', () => {
     if (!gameState.isGameStarted || !gameState.isRoundStarted || gameState.isRepeatUsed) return;
-    repeatBtn.disabled = true;
+    
     separatorOutput.textContent = '';
     gameState.userInput = '';
-    gameState.attempts++;
 
-    onSequenceRepeat(currentSequence);
+    onSequenceRepeat(currentSequence, gameState);
 
     gameState.isRepeatUsed = true;
   });
