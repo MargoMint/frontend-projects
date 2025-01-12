@@ -20,17 +20,20 @@ export function highlightButton(char) {
 export function setupInputHandlers(keyboardNumbersBtn, keyboardLettersBtn) {
   keyboardNumbersBtn.forEach((button) => {
     button.addEventListener('click', () => {
+      if (!gameState.isGameStarted) return;
       highlightButton(button.textContent);
     });
   });
 
   keyboardLettersBtn.forEach((button) => {
     button.addEventListener('click', () => {
+      if (!gameState.isGameStarted) return;
       highlightButton(button.textContent);
     });
   });
 
   document.addEventListener('keydown', (e) => {
+    if (!gameState.isGameStarted) return;
     const char = e.key.toLowerCase();
     if (/[a-z0-9]/.test(char)) {
       highlightButton(char);
