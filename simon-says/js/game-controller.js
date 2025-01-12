@@ -44,13 +44,35 @@ export function setupGameController({
     separatorOutput.textContent = gameState.userInput.toUpperCase();
 
     let onRoundEnd = (success) => {
-      createFeedbackMessage(success);
+    let gameStatus = '';
+
       const headerMargin = document.querySelector('.header');
       headerMargin.style.marginTop = '0px';
-      if (success && gameState.roundsCounter < 5 && gameState.attempts < 2) {
+
+      if (!success && gameState.attempts === 0) {
+        gameStatus = 'loseAttempt';
+
+        gameState.attempts++;
+        
+        console.log(`You have 1 attempt!`);
+        
+      } else if (success && gameState.roundsCounter < 5) {
+        gameStatus = 'winRound';
+
         repeatBtn.classList.add('hidden');
         nextBtn.classList.remove('hidden');
+        console.log(`You win this round!`);
+      } else if (success && gameState.roundsCounter === 5) {
+        gameStatus = 'winGame';
+
+        console.log(`You win this game!`);
+      } else {
+        gameStatus = 'loseGame';
+
+        console.log(`You lose this game...`);
       }
+      createFeedbackMessage(gameStatus);
+
       gameState.isRoundStarted = false;
       gameState.userInput = '';
       gameState.isInputDisabled = true;
