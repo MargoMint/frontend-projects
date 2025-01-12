@@ -1,34 +1,46 @@
 import { createRandomSequence, showSequence } from "./random-sequence.js";
 import { highlightButton } from "./input-handler.js";
+import { setupRepeatBtn } from "./repeat-sequence.js";
 
 export function setupGameController({ 
   separatorOutput, 
   keyboardNumbersBtn, 
   keyboardLettersBtn,
-  gameState}) {
+  gameState,
+  repeatBtn,
+  }) {
   
   let currentSequence = '';
   const activeBtn = document.querySelector('.header__button--active');
   const level = activeBtn.textContent;
+
   currentSequence = createRandomSequence(level);
   console.log(currentSequence);
 
   showSequence(currentSequence);
   
-    let userInput = '';
+  gameState.isRoundStarted = true;
 
   separatorOutput.textContent = '';
+
+  setupRepeatBtn({
+    repeatBtn,
+    separatorOutput,
+    currentSequence,
+    gameState,
+    onSequenceRepeat: (sequence) => showSequence(sequence),
+  });
 
   let handleKeyboardInput = (char) => {
     console.log(`Key ${char} is pressed`);
     
     if (!gameState.isGameStarted) return;
 
-    userInput += char;
-    separatorOutput.textContent = userInput;
+    gameState.userInput += char;
+    separatorOutput.textContent = gameState.userInput;
 
     let onGameEnd = (success) => {
-      /* gameState.isGameStarted = false; */
+      /* gameState.isRoundStarted = false; */
       if (success) {
         alert('you win');
       } else {
@@ -36,20 +48,18 @@ export function setupGameController({
       }
     }
 
-    const isValidInput = currentSequence.startsWith(userInput);
+    const isValidInput = currentSequence.startsWith(gameState.userInput);
     setTimeout(() => {
       if (!isValidInput) {
-        /* gameState.isGameStarted = false; */
         onGameEnd(false);
         return;
       }
-      if (userInput === currentSequence) {
-        /* gameState.isGameStarted = false; */
+      if (gameState.userInput === currentSequence) {
         onGameEnd(true);
       }
     }, 520);
   };
-
+  
   [...keyboardNumbersBtn, ...keyboardLettersBtn].forEach((btn) => {
     btn.addEventListener('click', () => {
       highlightButton(btn.textContent);
@@ -65,5 +75,4 @@ export function setupGameController({
       handleKeyboardInput(char);
     }
   });
-  
 }

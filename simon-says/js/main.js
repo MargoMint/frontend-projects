@@ -4,7 +4,10 @@ import { setupGameController } from "./game-controller.js";
 
 export let gameState = {
   isGameStarted: false,
-  /* isRoundStarted: false, */
+  isRoundStarted: false,
+  isRepeatUsed: false,
+  attempts: 0,
+  userInput: '',
 };
 
 export function createMain({ onGameStart }) {
@@ -125,6 +128,7 @@ export function createMain({ onGameStart }) {
       keyboardNumbersBtn: keyboardNumbersBtn,
       keyboardLettersBtn: keyboardLettersBtn,
       gameState,
+      repeatBtn: managementButtons[1],
     });
   });
 
