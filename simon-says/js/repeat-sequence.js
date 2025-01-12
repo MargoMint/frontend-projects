@@ -14,5 +14,6 @@ export function setupRepeatBtn({
     onSequenceRepeat(currentSequence, gameState);
 
     gameState.isRepeatUsed = true;
+    repeatBtn.style.backgroundColor = 'gray';
   });
 }

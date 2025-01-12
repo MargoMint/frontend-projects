@@ -9,6 +9,7 @@ export let gameState = {
   attempts: 0,
   userInput: '',
   isInputDisabled: false,
+  roundsCounter: 0,
 };
 
 export function createMain({ onGameStart }) {
@@ -89,6 +90,7 @@ export function createMain({ onGameStart }) {
   const managementButtonsConfig = [
     {text: 'Start', classes: ['management__button-main']},
     {text: 'Repeat the sequence', classes: ['hidden']},
+    {text: 'Next', classes: ['hidden']},
     {text: 'New game', classes: ['hidden']},
   ];
   const managementButtons = [];
@@ -101,6 +103,7 @@ export function createMain({ onGameStart }) {
     });
     managementButtons.push(managementButton);
   });
+  console.log(managementButtons);
 
   managementButtons[0].addEventListener('click', () => {
     if (gameState.isGameStarted) return;
@@ -118,7 +121,7 @@ export function createMain({ onGameStart }) {
 
     managementButtons[0].classList.add('hidden');
     managementButtons[1].classList.remove('hidden');
-    managementButtons[2].classList.remove('hidden');
+    managementButtons[3].classList.remove('hidden');
 
     if (typeof(onGameStart) === 'function') {
       onGameStart();
@@ -130,6 +133,7 @@ export function createMain({ onGameStart }) {
       keyboardLettersBtn: keyboardLettersBtn,
       gameState,
       repeatBtn: managementButtons[1],
+      nextBtn: managementButtons[2],
     });
   });
 

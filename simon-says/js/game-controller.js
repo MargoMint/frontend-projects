@@ -9,13 +9,14 @@ export function setupGameController({
   keyboardLettersBtn,
   gameState,
   repeatBtn,
+  nextBtn,
   }) {
   
   let currentSequence = '';
   const activeBtn = document.querySelector('.header__button--active');
   const level = activeBtn.textContent;
 
-  currentSequence = createRandomSequence(level);
+  currentSequence = createRandomSequence(level, gameState);
   console.log(currentSequence);
 
   showSequence(currentSequence, gameState);
@@ -43,11 +44,10 @@ export function setupGameController({
       createFeedbackMessage(success);
       const headerMargin = document.querySelector('.header');
       headerMargin.style.marginTop = '0px';
-      /* if (success) {
-        alert('you win');
-      } else {
-        alert('you lost');
-      } */
+      if (success && gameState.roundsCounter < 5 && gameState.attempts < 2) {
+        repeatBtn.classList.add('hidden');
+        nextBtn.classList.remove('hidden');
+      }
       gameState.isRoundStarted = false;
       gameState.userInput = '';
       gameState.isInputDisabled = true;

@@ -1,5 +1,5 @@
 import { createElement } from "./utils.js";
-import { roundsState, createHeader } from './header.js';
+import { createHeader } from './header.js';
 import { gameState, createMain } from './main.js';
 /* import { setupRepeatBtn } from "./repeat-sequence.js"; */
 
@@ -36,7 +36,7 @@ const header = createHeader({
 
 createMain({
   onGameStart: () => {
-    roundsState.roundsCounter++;
-    header.updateRounds(roundsState.roundsCounter);
+    gameState.roundsCounter++;
+    header.updateRounds(gameState.roundsCounter);
   }
 });

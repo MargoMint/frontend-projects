@@ -1,7 +1,6 @@
-import { roundsState } from "./header.js";
 import { findButton, activateButton } from "./input-handler.js";
 
-export function createRandomSequence(level) {
+export function createRandomSequence(level, gameState) {
   let characters = '';
 
   if (level === 'Easy') {
@@ -13,7 +12,7 @@ export function createRandomSequence(level) {
   }
 
   let sequence = '';
-  const length = 2 + ((roundsState.roundsCounter - 1) * 2);
+  const length = 2 + ((gameState.roundsCounter - 1) * 2);
 
   for (let i = 0; i < length; i++) {
     const randomIndex = Math.floor(Math.random() * characters.length);
