@@ -22,10 +22,16 @@ export function createRandomSequence(level, gameState) {
 };
 
 
-export function showSequence(sequence, gameState) {
+export function showSequence(sequence, gameState, newGameBtn, repeatBtn) {
   const delay = 500;
 
   gameState.isInputDisabled = true;
+
+  newGameBtn.style.backgroundColor = 'gray';
+  newGameBtn.disabled = true;
+
+  repeatBtn.style.backgroundColor = 'gray';
+  repeatBtn.disabled = true;
 
   setTimeout(() => {
     sequence.split('').forEach((char, i) => {
@@ -35,6 +41,14 @@ export function showSequence(sequence, gameState) {
         if (i === sequence.length - 1) {
           setTimeout(() => {
             gameState.isInputDisabled = false;
+
+            newGameBtn.style.backgroundColor = 'transparent';
+            newGameBtn.disabled = false;
+
+            if(!gameState.isRepeatUsed) {
+              repeatBtn.style.backgroundColor = 'transparent';
+              repeatBtn.disabled = false;
+            }
           }, delay);
         }
       }, i * delay);

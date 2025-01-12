@@ -103,7 +103,6 @@ export function createMain({ onGameStart }) {
     });
     managementButtons.push(managementButton);
   });
-  console.log(managementButtons);
 
   managementButtons[0].addEventListener('click', () => {
     if (gameState.isGameStarted) return;
@@ -134,6 +133,7 @@ export function createMain({ onGameStart }) {
       gameState,
       repeatBtn: managementButtons[1],
       nextBtn: managementButtons[2],
+      newGameBtn: managementButtons[3],
     });
   });
 

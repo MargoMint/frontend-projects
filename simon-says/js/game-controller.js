@@ -10,6 +10,7 @@ export function setupGameController({
   gameState,
   repeatBtn,
   nextBtn,
+  newGameBtn,
   }) {
   
   let currentSequence = '';
@@ -19,7 +20,7 @@ export function setupGameController({
   currentSequence = createRandomSequence(level, gameState);
   console.log(currentSequence);
 
-  showSequence(currentSequence, gameState);
+  showSequence(currentSequence, gameState, newGameBtn, repeatBtn);
   
   gameState.isRoundStarted = true;
   separatorOutput.textContent = '';
@@ -29,7 +30,8 @@ export function setupGameController({
     separatorOutput,
     currentSequence,
     gameState,
-    onSequenceRepeat: (sequence, gameState) => showSequence(sequence, gameState),
+    newGameBtn,
+    onSequenceRepeat: (sequence, gameState, newGameBtn, repeatBtn) => showSequence(sequence, gameState, newGameBtn, repeatBtn),
   });
 
   let handleKeyboardInput = (char) => {

@@ -3,6 +3,7 @@ export function setupRepeatBtn({
   separatorOutput,
   currentSequence,
   gameState,
+  newGameBtn,
   onSequenceRepeat,
 }) {
   repeatBtn.addEventListener('click', () => {
@@ -11,7 +12,7 @@ export function setupRepeatBtn({
     separatorOutput.textContent = '';
     gameState.userInput = '';
 
-    onSequenceRepeat(currentSequence, gameState);
+    onSequenceRepeat(currentSequence, gameState, newGameBtn, repeatBtn);
 
     gameState.isRepeatUsed = true;
     repeatBtn.style.backgroundColor = 'gray';
