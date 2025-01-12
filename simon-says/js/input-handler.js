@@ -18,7 +18,7 @@ export function highlightButton(char, gameState) {
   activateButton(button);
 }
 
-export function setupInputHandlers(keyboardNumbersBtn, keyboardLettersBtn, gameState) {
+/* export function setupInputHandlers(keyboardNumbersBtn, keyboardLettersBtn, gameState) {
   keyboardNumbersBtn.forEach((button) => {
     button.addEventListener('click', () => {
       if (!gameState.isGameStarted || gameState.isInputDisabled) return;
@@ -40,4 +40,4 @@ export function setupInputHandlers(keyboardNumbersBtn, keyboardLettersBtn, gameS
       highlightButton(char, gameState);
     }
   });
-};
+}; */

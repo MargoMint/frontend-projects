@@ -11,3 +11,15 @@ export function createElement(options) {
   }
   return element;
 }
+
+export function getAllowChartersByLevel(level) {
+  let characters = '';
+  if (level === 'Easy') {
+    characters = '0123456789';
+  } else if (level === 'Medium') {
+    characters = 'abcdefghijklmnopqrstuvwxyz';
+  } else if (level === 'Hard') {
+    characters = '0123456789abcdefghijklmnopqrstuvwxyz';
+  }
+  return characters;
+}

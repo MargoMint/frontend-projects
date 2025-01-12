@@ -2,6 +2,7 @@ import { createRandomSequence, showSequence } from "./random-sequence.js";
 import { highlightButton } from "./input-handler.js";
 import { setupRepeatBtn } from "./repeat-sequence.js";
 import { createFeedbackMessage } from "./feedback-message.js";
+import { getAllowChartersByLevel } from "./utils.js";
 
 export function setupGameController({ 
   separatorOutput, 
@@ -36,11 +37,11 @@ export function setupGameController({
 
   let handleKeyboardInput = (char) => {
     console.log(`Key ${char} is pressed`);
-    
+
     if (!gameState.isGameStarted || gameState.isInputDisabled) return;
 
     gameState.userInput += char;
-    separatorOutput.textContent = gameState.userInput;
+    separatorOutput.textContent = gameState.userInput.toUpperCase();
 
     let onRoundEnd = (success) => {
       createFeedbackMessage(success);
@@ -77,7 +78,7 @@ export function setupGameController({
   document.addEventListener('keydown', (e) => {
     const char = e.key.toLowerCase();
     console.log(`Key ${char} is pressed`);
-    if (/[a-z0-9]/.test(char) && currentSequence.includes(char)) {
+    if (/[a-z0-9]/.test(char) && getAllowChartersByLevel(level).includes(char)) {
       highlightButton(char, gameState);
       handleKeyboardInput(char);
     }

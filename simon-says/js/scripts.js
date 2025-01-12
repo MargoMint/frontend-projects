@@ -16,7 +16,9 @@ const header = createHeader({
   onLevelClick: (level, btn) => {
     if (gameState.isGameStarted) return;
 
-    document.querySelectorAll('.header__button').forEach((btn) => btn.classList.remove('header__button--active'));
+    document.querySelectorAll('.header__button').forEach((btn) => {
+      btn.classList.remove('header__button--active');
+    });
     btn.classList.add('header__button--active');
 
     const keyboardNumbers = document.querySelector('.keyboard__numbers');

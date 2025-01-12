@@ -1,5 +1,4 @@
 import { createElement } from "./utils.js";
-import { setupInputHandlers } from './input-handler.js';
 import { setupGameController } from "./game-controller.js";
 
 export let gameState = {
@@ -75,7 +74,7 @@ export function createMain({ onGameStart }) {
     keyboardLettersBtn.push(button);
   });
 
-  setupInputHandlers(keyboardNumbersBtn, keyboardLettersBtn, gameState);
+  /* setupInputHandlers(keyboardNumbersBtn, keyboardLettersBtn, gameState); */
 
   const managementSection = createElement({
     tag: 'section',
@@ -109,19 +108,15 @@ export function createMain({ onGameStart }) {
 
     gameState.isGameStarted = true;
 
-    const difficultyBtns = document.querySelectorAll('.header__button');
-    difficultyBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        if (gameState.isGameStarted) return;
-        difficultyBtns.forEach((button) => button.classList.remove('header__button--active'));
-        btn.classList.add('header__button--active');
-      });
-    });
-
     managementButtons[0].classList.add('hidden');
     managementButtons[1].classList.remove('hidden');
     managementButtons[3].classList.remove('hidden');
 
+    document.querySelectorAll('.header__button').forEach((btn) => {
+      if (!btn.classList.contains('header__button--active')) {
+        btn.style.backgroundColor = 'gray';
+      }
+    });
     if (typeof(onGameStart) === 'function') {
       onGameStart();
     }
