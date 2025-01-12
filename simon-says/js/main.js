@@ -8,6 +8,7 @@ export let gameState = {
   isRepeatUsed: false,
   attempts: 0,
   userInput: '',
+  isInputDisabled: false,
 };
 
 export function createMain({ onGameStart }) {

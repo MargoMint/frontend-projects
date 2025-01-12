@@ -17,7 +17,7 @@ export function setupGameController({
   currentSequence = createRandomSequence(level);
   console.log(currentSequence);
 
-  showSequence(currentSequence);
+  showSequence(currentSequence, gameState);
   
   gameState.isRoundStarted = true;
 
@@ -28,13 +28,13 @@ export function setupGameController({
     separatorOutput,
     currentSequence,
     gameState,
-    onSequenceRepeat: (sequence) => showSequence(sequence),
+    onSequenceRepeat: (sequence, gameState) => showSequence(sequence, gameState),
   });
 
   let handleKeyboardInput = (char) => {
     console.log(`Key ${char} is pressed`);
     
-    if (!gameState.isGameStarted) return;
+    if (!gameState.isGameStarted || gameState.isInputDisabled) return;
 
     gameState.userInput += char;
     separatorOutput.textContent = gameState.userInput;
@@ -62,7 +62,7 @@ export function setupGameController({
   
   [...keyboardNumbersBtn, ...keyboardLettersBtn].forEach((btn) => {
     btn.addEventListener('click', () => {
-      highlightButton(btn.textContent);
+      highlightButton(btn.textContent, gameState);
       handleKeyboardInput(btn.textContent);
     });
   });
@@ -71,7 +71,7 @@ export function setupGameController({
     const char = e.key.toLowerCase();
     console.log(`Key ${char} is pressed`);
     if (/[a-z0-9]/.test(char) && currentSequence.includes(char)) {
-      highlightButton(char);
+      highlightButton(char, gameState);
       handleKeyboardInput(char);
     }
   });

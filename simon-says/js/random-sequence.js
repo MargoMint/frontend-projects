@@ -23,15 +23,23 @@ export function createRandomSequence(level) {
 };
 
 
-export function showSequence(sequence) {
+export function showSequence(sequence, gameState) {
   const delay = 500;
+
+  gameState.isInputDisabled = true;
 
   setTimeout(() => {
     sequence.split('').forEach((char, i) => {
       setTimeout(() => {
         const button = findButton(char);
         activateButton(button);
+        if (i === sequence.length - 1) {
+          setTimeout(() => {
+            gameState.isInputDisabled = false;
+          }, delay);
+        }
       }, i * delay);
     });
+
   }, delay);
 }

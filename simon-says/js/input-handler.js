@@ -12,7 +12,8 @@ export function activateButton(button) {
   }
 }
 
-export function highlightButton(char) {
+export function highlightButton(char, gameState) {
+  if (gameState.isInputDisabled) return;
   const button = findButton(char);
   activateButton(button);
 }
@@ -20,23 +21,23 @@ export function highlightButton(char) {
 export function setupInputHandlers(keyboardNumbersBtn, keyboardLettersBtn, gameState) {
   keyboardNumbersBtn.forEach((button) => {
     button.addEventListener('click', () => {
-      if (!gameState.isGameStarted) return;
-      highlightButton(button.textContent);
+      if (!gameState.isGameStarted || gameState.isInputDisabled) return;
+      highlightButton(button.textContent, gameState);
     });
   });
 
   keyboardLettersBtn.forEach((button) => {
     button.addEventListener('click', () => {
-      if (!gameState.isGameStarted) return;
-      highlightButton(button.textContent);
+      if (!gameState.isGameStarted || gameState.isInputDisabled) return;
+      highlightButton(button.textContent, gameState);
     });
   });
 
   document.addEventListener('keydown', (e) => {
-    if (!gameState.isGameStarted) return;
+    if (!gameState.isGameStarted || gameState.isInputDisabled) return;
     const char = e.key.toLowerCase();
     if (/[a-z0-9]/.test(char)) {
-      highlightButton(char);
+      highlightButton(char, gameState);
     }
   });
 };
