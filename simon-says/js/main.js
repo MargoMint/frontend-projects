@@ -73,7 +73,7 @@ export function createMain({ onGameStart }) {
     keyboardLettersBtn.push(button);
   });
 
-  setupInputHandlers(keyboardNumbersBtn, keyboardLettersBtn);
+  setupInputHandlers(keyboardNumbersBtn, keyboardLettersBtn, gameState);
 
   const managementSection = createElement({
     tag: 'section',

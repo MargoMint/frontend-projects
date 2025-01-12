@@ -17,7 +17,7 @@ export function highlightButton(char) {
   activateButton(button);
 }
 
-export function setupInputHandlers(keyboardNumbersBtn, keyboardLettersBtn) {
+export function setupInputHandlers(keyboardNumbersBtn, keyboardLettersBtn, gameState) {
   keyboardNumbersBtn.forEach((button) => {
     button.addEventListener('click', () => {
       if (!gameState.isGameStarted) return;
