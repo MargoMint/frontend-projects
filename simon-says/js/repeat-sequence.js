@@ -1,7 +1,8 @@
+import { prepareForNextRound } from './utils.js';
+
 export function setupRepeatBtn({
   repeatBtn,
   separatorOutput,
-  currentSequence,
   gameState,
   newGameBtn,
   onSequenceRepeat,
@@ -12,13 +13,9 @@ export function setupRepeatBtn({
     separatorOutput.textContent = '';
     gameState.userInput = '';
 
-    const feedbackImg = document.querySelector('.feedback-img');
-    feedbackImg.style.display = 'none';
+    prepareForNextRound(separatorOutput, gameState);
 
-    const headerMargin = document.querySelector('.header');
-    headerMargin.style.marginTop = '70px';
-
-    onSequenceRepeat(currentSequence, gameState, newGameBtn, repeatBtn);
+    onSequenceRepeat(gameState, newGameBtn, repeatBtn);
 
     gameState.isRepeatUsed = true;
     repeatBtn.style.backgroundColor = 'gray';

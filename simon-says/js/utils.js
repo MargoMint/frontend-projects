@@ -23,3 +23,20 @@ export function getAllowChartersByLevel(level) {
   }
   return characters;
 }
+
+export function prepareForNextRound(separatorOutput, gameState) {
+  separatorOutput.textContent = '';
+  gameState.userInput = '';
+  
+  const feedbackImg = document.querySelector('.feedback-img');
+  if (!feedbackImg) {
+    return;
+  }
+  feedbackImg.style.display = 'none';
+
+  const headerMargin = document.querySelector('.header');
+  if (!headerMargin) {
+    return;
+  }
+  headerMargin.style.marginTop = '70px';
+}

@@ -3,6 +3,7 @@ import { highlightButton } from "./input-handler.js";
 import { setupRepeatBtn } from "./repeat-sequence.js";
 import { createFeedbackMessage } from "./feedback-message.js";
 import { getAllowChartersByLevel } from "./utils.js";
+import { startNextRound } from "./next-round.js";
 
 export function setupGameController({ 
   separatorOutput, 
@@ -12,16 +13,16 @@ export function setupGameController({
   repeatBtn,
   nextBtn,
   newGameBtn,
+  onRoundStart,
   }) {
   
-  let currentSequence = '';
   const activeBtn = document.querySelector('.header__button--active');
   const level = activeBtn.textContent;
 
-  currentSequence = createRandomSequence(level, gameState);
-  console.log(currentSequence);
+  gameState.currentSequence = createRandomSequence(level, gameState);
+  console.log(gameState.currentSequence);
 
-  showSequence(currentSequence, gameState, newGameBtn, repeatBtn);
+  showSequence(gameState, newGameBtn, repeatBtn);
   
   gameState.isRoundStarted = true;
   separatorOutput.textContent = '';
@@ -29,10 +30,9 @@ export function setupGameController({
   setupRepeatBtn({
     repeatBtn,
     separatorOutput,
-    currentSequence,
     gameState,
     newGameBtn,
-    onSequenceRepeat: (sequence, gameState, newGameBtn, repeatBtn) => showSequence(sequence, gameState, newGameBtn, repeatBtn),
+    onSequenceRepeat: (gameState, newGameBtn, repeatBtn) => showSequence(gameState, newGameBtn, repeatBtn),
   });
 
   let handleKeyboardInput = (char) => {
@@ -77,14 +77,15 @@ export function setupGameController({
       gameState.userInput = '';
       gameState.isInputDisabled = true;
     }
-
-    const isValidInput = currentSequence.startsWith(gameState.userInput);
+    console.log(`iserInput ${gameState.userInput}`);
+    console.log(`current ${gameState.currentSequence}`);
+    const isValidInput = gameState.currentSequence.startsWith(gameState.userInput);
     setTimeout(() => {
       if (!isValidInput) {
         onRoundEnd(false);
         return;
       }
-      if (gameState.userInput === currentSequence) {
+      if (gameState.userInput === gameState.currentSequence) {
         onRoundEnd(true);
       }
     }, 520);
@@ -104,5 +105,9 @@ export function setupGameController({
       highlightButton(char, gameState);
       handleKeyboardInput(char);
     }
+  });
+
+  nextBtn.addEventListener('click', () => {
+    startNextRound(gameState, separatorOutput, newGameBtn, repeatBtn, nextBtn, level, onRoundStart);
   });
 }

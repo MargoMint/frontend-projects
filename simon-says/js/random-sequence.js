@@ -15,7 +15,7 @@ export function createRandomSequence(level, gameState) {
 };
 
 
-export function showSequence(sequence, gameState, newGameBtn, repeatBtn) {
+export function showSequence(gameState, newGameBtn, repeatBtn) {
   const delay = 500;
 
   gameState.isInputDisabled = true;
@@ -27,11 +27,11 @@ export function showSequence(sequence, gameState, newGameBtn, repeatBtn) {
   repeatBtn.disabled = true;
 
   setTimeout(() => {
-    sequence.split('').forEach((char, i) => {
+    gameState.currentSequence.split('').forEach((char, i) => {
       setTimeout(() => {
         const button = findButton(char);
         activateButton(button);
-        if (i === sequence.length - 1) {
+        if (i === gameState.currentSequence.length - 1) {
           setTimeout(() => {
             gameState.isInputDisabled = false;
 

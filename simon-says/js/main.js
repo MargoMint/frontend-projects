@@ -9,9 +9,10 @@ export let gameState = {
   userInput: '',
   isInputDisabled: false,
   roundsCounter: 0,
+  currentSequence: '',
 };
 
-export function createMain({ onGameStart }) {
+export function createMain({ onRoundStart }) {
   const main = createElement({
     tag: 'main',
     parent: document.body,
@@ -117,8 +118,8 @@ export function createMain({ onGameStart }) {
         btn.style.backgroundColor = 'gray';
       }
     });
-    if (typeof(onGameStart) === 'function') {
-      onGameStart();
+    if (typeof(onRoundStart) === 'function') {
+      onRoundStart();
     }
 
     setupGameController({
@@ -129,6 +130,7 @@ export function createMain({ onGameStart }) {
       repeatBtn: managementButtons[1],
       nextBtn: managementButtons[2],
       newGameBtn: managementButtons[3],
+      onRoundStart,
     });
   });
 

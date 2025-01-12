@@ -37,7 +37,7 @@ const header = createHeader({
 });
 
 createMain({
-  onGameStart: () => {
+  onRoundStart: () => {
     gameState.roundsCounter++;
     header.updateRounds(gameState.roundsCounter);
   }
