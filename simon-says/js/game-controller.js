@@ -1,6 +1,7 @@
 import { createRandomSequence, showSequence } from "./random-sequence.js";
 import { highlightButton } from "./input-handler.js";
 import { setupRepeatBtn } from "./repeat-sequence.js";
+import { createFeedbackMessage } from "./feedback-message.js";
 
 export function setupGameController({ 
   separatorOutput, 
@@ -38,23 +39,28 @@ export function setupGameController({
     gameState.userInput += char;
     separatorOutput.textContent = gameState.userInput;
 
-    let onGameEnd = (success) => {
-      /* gameState.isRoundStarted = false; */
-      if (success) {
+    let onRoundEnd = (success) => {
+      createFeedbackMessage(success);
+      const headerMargin = document.querySelector('.header');
+      headerMargin.style.marginTop = '0px';
+      /* if (success) {
         alert('you win');
       } else {
         alert('you lost');
-      }
+      } */
+      gameState.isRoundStarted = false;
+      gameState.userInput = '';
+      gameState.isInputDisabled = true;
     }
 
     const isValidInput = currentSequence.startsWith(gameState.userInput);
     setTimeout(() => {
       if (!isValidInput) {
-        onGameEnd(false);
+        onRoundEnd(false);
         return;
       }
       if (gameState.userInput === currentSequence) {
-        onGameEnd(true);
+        onRoundEnd(true);
       }
     }, 520);
   };
