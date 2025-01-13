@@ -10,9 +10,11 @@ export let gameState = {
   isInputDisabled: false,
   roundsCounter: 0,
   currentSequence: '',
+  isControllerInitialized: false,
+  gameLevel: 'Easy',
 };
 
-export function createMain({ onRoundStart }) {
+export function createMain({ header, onRoundStart }) {
   const main = createElement({
     tag: 'main',
     parent: document.body,
@@ -127,9 +129,11 @@ export function createMain({ onRoundStart }) {
       keyboardNumbersBtn: keyboardNumbersBtn,
       keyboardLettersBtn: keyboardLettersBtn,
       gameState,
+      startBtn: managementButtons[0],
       repeatBtn: managementButtons[1],
       nextBtn: managementButtons[2],
       newGameBtn: managementButtons[3],
+      header,
       onRoundStart,
     });
   });

@@ -1,8 +1,8 @@
 import { findButton, activateButton } from "./input-handler.js";
 import { getAllowChartersByLevel } from "./utils.js";
 
-export function createRandomSequence(level, gameState) {
-  let characters = getAllowChartersByLevel(level);
+export function createRandomSequence(gameState) {
+  let characters = getAllowChartersByLevel(gameState.gameLevel);
 
   let sequence = '';
   const length = 2 + ((gameState.roundsCounter - 1) * 2);

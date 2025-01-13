@@ -16,6 +16,8 @@ const header = createHeader({
   onLevelClick: (level, btn) => {
     if (gameState.isGameStarted) return;
 
+    gameState.gameLevel = level;
+
     document.querySelectorAll('.header__button').forEach((btn) => {
       btn.classList.remove('header__button--active');
     });
@@ -37,6 +39,7 @@ const header = createHeader({
 });
 
 createMain({
+  header,
   onRoundStart: () => {
     gameState.roundsCounter++;
     header.updateRounds(gameState.roundsCounter);
