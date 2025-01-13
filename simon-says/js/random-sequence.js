@@ -11,12 +11,15 @@ export function createRandomSequence(gameState) {
     const randomIndex = Math.floor(Math.random() * characters.length);
     sequence += characters[randomIndex];
   }
+
+  console.log(`Sequence: ${sequence}`);
+
   return sequence;
 };
 
 
 export function showSequence(gameState, newGameBtn, repeatBtn) {
-  const delay = 500;
+  const delay = 750;
 
   gameState.isInputDisabled = true;
 
@@ -28,10 +31,12 @@ export function showSequence(gameState, newGameBtn, repeatBtn) {
 
   setTimeout(() => {
     gameState.currentSequence.split('').forEach((char, i) => {
+
       setTimeout(() => {
         const button = findButton(char);
         activateButton(button);
         if (i === gameState.currentSequence.length - 1) {
+
           setTimeout(() => {
             gameState.isInputDisabled = false;
 
@@ -44,7 +49,9 @@ export function showSequence(gameState, newGameBtn, repeatBtn) {
             }
           }, delay);
         }
+
       }, i * delay);
+
     });
 
   }, delay);

@@ -18,12 +18,8 @@ export function setupGameController({
   header,
   onRoundStart,
   }) {
-  
-  const activeBtn = document.querySelector('.header__button--active');
-  /* const level = activeBtn.textContent; */
 
   gameState.currentSequence = createRandomSequence(gameState);
-  console.log(gameState.currentSequence);
 
   showSequence(gameState, newGameBtn, repeatBtn);
   
@@ -47,6 +43,8 @@ export function setupGameController({
     });
   
     document.addEventListener('keydown', (e) => {
+      if (e.repeat) return;
+      
       const char = e.key.toLowerCase();
       console.log(`Key ${char} is pressed`);
       if (/[a-z0-9]/.test(char) && getAllowChartersByLevel(gameState.gameLevel).includes(char)) {
@@ -73,23 +71,17 @@ function handleKeyboardInput(char, gameState, separatorOutput, repeatBtn, nextBt
 
   if (!gameState.isGameStarted || gameState.isInputDisabled) return;
 
-  console.log(`test 1 ${JSON.stringify(gameState, null, 2)}`);
-
   gameState.userInput += char;
   separatorOutput.textContent = gameState.userInput.toUpperCase();
 
-  console.log(`iserInput ${gameState.userInput}`);
-  console.log(`current ${gameState.currentSequence}`);
   const isValidInput = gameState.currentSequence.startsWith(gameState.userInput);
-  setTimeout(() => {
-    if (!isValidInput) {
-      onRoundEnd(false, gameState, repeatBtn, nextBtn);
-      return;
-    }
-    if (gameState.userInput === gameState.currentSequence) {
-      onRoundEnd(true, gameState, repeatBtn, nextBtn);
-    }
-  }, 520);
+  if (!isValidInput) {
+    onRoundEnd(false, gameState, repeatBtn, nextBtn);
+    return;
+  }
+  if (gameState.userInput === gameState.currentSequence) {
+    onRoundEnd(true, gameState, repeatBtn, nextBtn);
+  }
 };
 
 function onRoundEnd(success, gameState, repeatBtn, nextBtn) {
@@ -113,7 +105,8 @@ function onRoundEnd(success, gameState, repeatBtn, nextBtn) {
       console.log(`You win this round!`);
     } else if (success && gameState.roundsCounter === 5) {
       gameStatus = 'winGame';
-
+      repeatBtn.style.backgroundColor = 'gray';
+      repeatBtn.disabled = true;
       console.log(`You win this game!`);
     } else {
       gameStatus = 'loseGame';

@@ -17,27 +17,3 @@ export function highlightButton(char, gameState) {
   const button = findButton(char);
   activateButton(button);
 }
-
-/* export function setupInputHandlers(keyboardNumbersBtn, keyboardLettersBtn, gameState) {
-  keyboardNumbersBtn.forEach((button) => {
-    button.addEventListener('click', () => {
-      if (!gameState.isGameStarted || gameState.isInputDisabled) return;
-      highlightButton(button.textContent, gameState);
-    });
-  });
-
-  keyboardLettersBtn.forEach((button) => {
-    button.addEventListener('click', () => {
-      if (!gameState.isGameStarted || gameState.isInputDisabled) return;
-      highlightButton(button.textContent, gameState);
-    });
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (!gameState.isGameStarted || gameState.isInputDisabled) return;
-    const char = e.key.toLowerCase();
-    if (/[a-z0-9]/.test(char)) {
-      highlightButton(char, gameState);
-    }
-  });
-}; */
