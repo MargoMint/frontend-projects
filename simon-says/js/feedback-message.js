@@ -14,11 +14,13 @@ export function createFeedbackMessage(gameStatus) {
       break;
     case 'winRound':
       console.log(`Show winRound img`);
-      feedbackMessageImg.setAttribute('src', 'img/won-img.png');
-      feedbackMessageImg.setAttribute('alt', 'You win');
+      feedbackMessageImg.setAttribute('src', 'img/wonRound-img.png');
+      feedbackMessageImg.setAttribute('alt', 'You win round');
       break;
     case 'winGame':
       console.log(`Show winGame img`);
+      feedbackMessageImg.setAttribute('src', 'img/wonGame-img.png');
+      feedbackMessageImg.setAttribute('alt', 'You win Game!');
       break;
     case 'loseGame':
       console.log(`Show loseGame img`);
@@ -29,7 +31,7 @@ export function createFeedbackMessage(gameStatus) {
       console.log('img not found');
   }
   /* if (success) {
-    feedbackMessageImg.setAttribute('src', 'img/won-img.png');
+    feedbackMessageImg.setAttribute('src', 'img/wonRound-img.png');
     feedbackMessageImg.setAttribute('alt', 'You win');
   } else if (!success) {
     feedbackMessageImg.setAttribute('src', 'img/lost-img.png');
