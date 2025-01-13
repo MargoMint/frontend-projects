@@ -43,10 +43,7 @@ export function setupGameController({
     });
   
     document.addEventListener('keydown', (e) => {
-      if (e.repeat) return;
-      
       const char = e.key.toLowerCase();
-      console.log(`Key ${char} is pressed`);
       if (/[a-z0-9]/.test(char) && getAllowChartersByLevel(gameState.gameLevel).includes(char)) {
         highlightButton(char, gameState);
         handleKeyboardInput(char, gameState, separatorOutput, repeatBtn, nextBtn);
@@ -67,8 +64,6 @@ export function setupGameController({
 
 
 function handleKeyboardInput(char, gameState, separatorOutput, repeatBtn, nextBtn) {
-  console.log(`Key ${char} is pressed`);
-
   if (!gameState.isGameStarted || gameState.isInputDisabled) return;
 
   gameState.userInput += char;
@@ -92,27 +87,19 @@ function onRoundEnd(success, gameState, repeatBtn, nextBtn) {
 
     if (!success && gameState.attempts === 0) {
       gameStatus = 'loseAttempt';
-
       gameState.attempts++;
-      
-      console.log(`You have 1 attempt!`);
-      
     } else if (success && gameState.roundsCounter < 5) {
       gameStatus = 'winRound';
-
       repeatBtn.classList.add('hidden');
       nextBtn.classList.remove('hidden');
-      console.log(`You win this round!`);
     } else if (success && gameState.roundsCounter === 5) {
       gameStatus = 'winGame';
       repeatBtn.style.backgroundColor = 'gray';
       repeatBtn.disabled = true;
-      console.log(`You win this game!`);
     } else {
       gameStatus = 'loseGame';
-
-      console.log(`You lose this game...`);
     }
+
     createFeedbackMessage(gameStatus);
 
     gameState.isRoundStarted = false;
