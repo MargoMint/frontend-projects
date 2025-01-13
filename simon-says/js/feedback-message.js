@@ -1,4 +1,4 @@
-import { createElement } from "./utils.js";
+import { createElement } from './utils.js';
 
 export function createFeedbackMessage(gameStatus) {
   const feedbackMessageImg = createElement({
@@ -6,7 +6,7 @@ export function createFeedbackMessage(gameStatus) {
     classes: ['feedback-img'],
   });
   document.body.prepend(feedbackMessageImg);
-  switch(gameStatus) {
+  switch (gameStatus) {
     case 'loseAttempt':
       feedbackMessageImg.setAttribute('src', 'img/again-img.png');
       feedbackMessageImg.setAttribute('alt', 'Try again');

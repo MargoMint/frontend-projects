@@ -1,4 +1,4 @@
-import { createElement } from "./utils.js";
+import { createElement } from './utils.js';
 import { createHeader } from './header.js';
 import { gameState, createMain } from './main.js';
 
@@ -26,13 +26,19 @@ const header = createHeader({
     const keyboardLetters = document.querySelector('.keyboard__letters');
 
     const keyboardSettings = {
-      Easy: {numbers: false, letters: true},
-      Medium: {numbers: true, letters: false},
-      Hard: {numbers: false, letters: false},
-    }
+      Easy: { numbers: false, letters: true },
+      Medium: { numbers: true, letters: false },
+      Hard: { numbers: false, letters: false },
+    };
     if (keyboardSettings[level]) {
-      keyboardNumbers.classList.toggle('hidden', keyboardSettings[level].numbers);
-      keyboardLetters.classList.toggle('hidden', keyboardSettings[level].letters);
+      keyboardNumbers.classList.toggle(
+        'hidden',
+        keyboardSettings[level].numbers
+      );
+      keyboardLetters.classList.toggle(
+        'hidden',
+        keyboardSettings[level].letters
+      );
     }
   },
 });
@@ -42,5 +48,5 @@ createMain({
   onRoundStart: () => {
     gameState.roundsCounter++;
     header.updateRounds(gameState.roundsCounter);
-  }
+  },
 });

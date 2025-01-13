@@ -1,5 +1,5 @@
-import { createElement } from "./utils.js";
-import { setupGameController } from "./game-controller.js";
+import { createElement } from './utils.js';
+import { setupGameController } from './game-controller.js';
 
 export let gameState = {
   isGameStarted: false,
@@ -46,7 +46,7 @@ export function createMain({ header, onRoundStart }) {
     parent: keyboard,
     classes: ['keyboard__numbers'],
   });
-  const keyboardNumbersBtn = []; 
+  const keyboardNumbersBtn = [];
   for (let i = 0; i <= 9; i++) {
     const button = createElement({
       tag: 'button',
@@ -63,9 +63,32 @@ export function createMain({ header, onRoundStart }) {
   });
   const keyboardLettersBtn = [];
   const letters = [
-    'q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p',
-    'a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l', 'z', 
-    'x', 'c', 'v', 'b', 'n', 'm',
+    'q',
+    'w',
+    'e',
+    'r',
+    't',
+    'y',
+    'u',
+    'i',
+    'o',
+    'p',
+    'a',
+    's',
+    'd',
+    'f',
+    'g',
+    'h',
+    'j',
+    'k',
+    'l',
+    'z',
+    'x',
+    'c',
+    'v',
+    'b',
+    'n',
+    'm',
   ];
   letters.forEach((letter) => {
     const button = createElement({
@@ -88,13 +111,13 @@ export function createMain({ header, onRoundStart }) {
     classes: ['management__buttons'],
   });
   const managementButtonsConfig = [
-    {text: 'Start', classes: ['management__button-main']},
-    {text: 'Repeat the sequence', classes: ['hidden']},
-    {text: 'Next', classes: ['hidden']},
-    {text: 'New game', classes: ['hidden']},
+    { text: 'Start', classes: ['management__button-main'] },
+    { text: 'Repeat the sequence', classes: ['hidden'] },
+    { text: 'Next', classes: ['hidden'] },
+    { text: 'New game', classes: ['hidden'] },
   ];
   const managementButtons = [];
-  managementButtonsConfig.forEach(({text, classes}) => {
+  managementButtonsConfig.forEach(({ text, classes }) => {
     const managementButton = createElement({
       tag: 'button',
       text,
@@ -118,7 +141,8 @@ export function createMain({ header, onRoundStart }) {
         btn.style.backgroundColor = 'gray';
       }
     });
-    if (typeof(onRoundStart) === 'function') {
+
+    if (typeof onRoundStart === 'function') {
       onRoundStart();
     }
 

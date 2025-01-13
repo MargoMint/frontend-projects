@@ -1,6 +1,14 @@
 import { prepareForNextRound } from './utils.js';
 
-export function newGame(gameState, startBtn, repeatBtn, nextBtn, newGameBtn, header, separatorOutput) {
+export function newGame(
+  gameState,
+  startBtn,
+  repeatBtn,
+  nextBtn,
+  newGameBtn,
+  header,
+  separatorOutput
+) {
   gameState.isGameStarted = false;
   gameState.isRoundStarted = false;
   gameState.isRepeatUsed = false;

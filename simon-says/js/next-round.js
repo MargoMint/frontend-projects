@@ -1,11 +1,18 @@
 import { prepareForNextRound } from './utils.js';
-import { createRandomSequence, showSequence } from "./random-sequence.js";
+import { createRandomSequence, showSequence } from './random-sequence.js';
 
-export function startNextRound(gameState, separatorOutput, newGameBtn, repeatBtn, nextBtn, onRoundStart) {
+export function startNextRound(
+  gameState,
+  separatorOutput,
+  newGameBtn,
+  repeatBtn,
+  nextBtn,
+  onRoundStart
+) {
   gameState.attempts = 0;
   gameState.isRepeatUsed = false;
 
-  if (typeof(onRoundStart) === 'function') {
+  if (typeof onRoundStart === 'function') {
     onRoundStart();
   }
   prepareForNextRound(separatorOutput, gameState);

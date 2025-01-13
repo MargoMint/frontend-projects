@@ -1,11 +1,11 @@
-import { findButton, activateButton } from "./input-handler.js";
-import { getAllowChartersByLevel } from "./utils.js";
+import { findButton, activateButton } from './input-handler.js';
+import { getAllowChartersByLevel } from './utils.js';
 
 export function createRandomSequence(gameState) {
   let characters = getAllowChartersByLevel(gameState.gameLevel);
 
   let sequence = '';
-  const length = 2 + ((gameState.roundsCounter - 1) * 2);
+  const length = 2 + (gameState.roundsCounter - 1) * 2;
 
   for (let i = 0; i < length; i++) {
     const randomIndex = Math.floor(Math.random() * characters.length);
@@ -15,8 +15,7 @@ export function createRandomSequence(gameState) {
   console.log(`Sequence: ${sequence}`);
 
   return sequence;
-};
-
+}
 
 export function showSequence(gameState, newGameBtn, repeatBtn) {
   const delay = 750;
@@ -31,28 +30,23 @@ export function showSequence(gameState, newGameBtn, repeatBtn) {
 
   setTimeout(() => {
     gameState.currentSequence.split('').forEach((char, i) => {
-
       setTimeout(() => {
         const button = findButton(char);
         activateButton(button);
         if (i === gameState.currentSequence.length - 1) {
-
           setTimeout(() => {
             gameState.isInputDisabled = false;
 
             newGameBtn.style.backgroundColor = 'transparent';
             newGameBtn.disabled = false;
 
-            if(!gameState.isRepeatUsed) {
+            if (!gameState.isRepeatUsed) {
               repeatBtn.style.backgroundColor = 'transparent';
               repeatBtn.disabled = false;
             }
           }, delay);
         }
-
       }, i * delay);
-
     });
-
   }, delay);
 }

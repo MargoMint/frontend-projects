@@ -1,6 +1,9 @@
 export function findButton(char) {
-  return Array.from(document.querySelectorAll('.keyboard__numbers-button, .keyboard__letters-button'))
-  .find((btn) => btn.textContent === char);
+  return Array.from(
+    document.querySelectorAll(
+      '.keyboard__numbers-button, .keyboard__letters-button'
+    )
+  ).find((btn) => btn.textContent === char);
 }
 
 export function activateButton(button) {
