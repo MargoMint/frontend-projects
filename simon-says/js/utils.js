@@ -38,5 +38,5 @@ export function prepareForNextRound(separatorOutput, gameState) {
   if (!headerMargin) {
     return;
   }
-  headerMargin.style.marginTop = '70px';
+  headerMargin.style.marginTop = '229px';
 }
