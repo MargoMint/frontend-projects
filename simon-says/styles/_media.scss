@@ -16,7 +16,7 @@
     display: none;
   }
   .feedback-img {
-    margin-left: 45% !important;
+    margin-left: 15% !important;
   }
 }
 @media (max-width: 768px) {
@@ -35,13 +35,5 @@
   }
   .separator {
     margin-top: 40px !important;
-  }
-  .feedback-img {
-    margin: 10% !important;
-  }
-}
-@media (min-width: 360px) and (max-width: 575px) {
-  .feedback-img {
-    margin: 0 0 0 10% !important;
   }
 }
