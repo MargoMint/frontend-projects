@@ -23,6 +23,7 @@ export function setupRepeatBtn({
     onSequenceRepeat(gameState, newGameBtn, repeatBtn);
 
     gameState.isRepeatUsed = true;
+    gameState.isRoundStarted = true;
     repeatBtn.style.backgroundColor = 'gray';
   });
 }

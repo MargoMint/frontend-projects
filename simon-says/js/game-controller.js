@@ -66,7 +66,9 @@ export function setupGameController({
       }
     });
     document.addEventListener('keyup', (e) => {
+      if (gameState.isRoundStarted && gameState.isGameStarted && !gameState.isShowSequenceActive) {
         gameState.isInputDisabled = false;
+      }
       }
     );
 

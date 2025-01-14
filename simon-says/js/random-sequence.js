@@ -21,6 +21,7 @@ export function showSequence(gameState, newGameBtn, repeatBtn) {
   const delay = 750;
 
   gameState.isInputDisabled = true;
+  gameState.isShowSequenceActive = true;
 
   newGameBtn.style.backgroundColor = 'gray';
   newGameBtn.disabled = true;
@@ -36,6 +37,7 @@ export function showSequence(gameState, newGameBtn, repeatBtn) {
         if (i === gameState.currentSequence.length - 1) {
           setTimeout(() => {
             gameState.isInputDisabled = false;
+            gameState.isShowSequenceActive = false;
 
             newGameBtn.style.backgroundColor = 'transparent';
             newGameBtn.disabled = false;
