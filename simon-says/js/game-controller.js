@@ -62,8 +62,13 @@ export function setupGameController({
           repeatBtn,
           nextBtn
         );
+        gameState.isInputDisabled = true;
       }
     });
+    document.addEventListener('keyup', (e) => {
+        gameState.isInputDisabled = false;
+      }
+    );
 
     nextBtn.addEventListener('click', () => {
       startNextRound(
