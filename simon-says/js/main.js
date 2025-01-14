@@ -11,6 +11,7 @@ export let gameState = {
   roundsCounter: 0,
   currentSequence: '',
   isControllerInitialized: false,
+  isShowSequenceActive: false,
   gameLevel: 'Easy',
 };
 
