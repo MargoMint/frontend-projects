@@ -1,0 +1,17 @@
+@media (max-width: 465px) {
+  .game {
+    padding: 70px 20px 0 !important;
+    &__controls,
+    &__settings {
+      flex-direction: column;
+      margin-bottom: 20px !important;
+    }
+    &__high-scores {
+      min-width: 300px !important;
+    }
+    &__theme-switch {
+      top: 10px !important;
+      left: 15px !important;
+    }
+  }
+}
