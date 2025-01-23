@@ -1,3 +1,5 @@
+import { showScores } from './show-scores.js';
+
 export function createElement(options) {
   const { tag = 'div', text = '', parent, classes = [] } = options;
   const element = document.createElement(tag);
@@ -173,13 +175,20 @@ export function createPage() {
     classes: ['game__high-scores-toggle'],
   });
 
+  const highScoresBody = createElement({
+    tag: 'div',
+    parent: highScoresContainer,
+    classes: ['game__high-scores-body', 'hidden'],
+  });
+
   createHighScoresRow('Example 1', 'Easy', '04:32');
+  showScores();
 }
 
 function createHighScoresRow(puzzleName, difficulty, time) {
   const highScoresRow = createElement({
     tag: 'div',
-    parent: document.querySelector('.game__high-scores'),
+    parent: document.querySelector('.game__high-scores-body'),
     classes: ['game__high-scores-row'],
   });
   
