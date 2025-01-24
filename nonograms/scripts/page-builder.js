@@ -1,4 +1,5 @@
 import { showScores } from './show-scores.js';
+import { gameFieldBuilder } from './game-field-builder.js';
 
 export function createElement(options) {
   const { tag = 'div', text = '', parent, classes = [] } = options;
@@ -14,7 +15,7 @@ export function createElement(options) {
   return element;
 }
 
-export function createPage() {
+export function createPage(gameState) {
   const gameContainer = createElement({
     tag: 'div',
     parent: document.body,
@@ -108,6 +109,8 @@ export function createPage() {
     classes: ['game__timer'],
   });
 
+  gameFieldBuilder(gameState);
+
   const controlsContainer = createElement({
     tag: 'div',
     parent: gameContainer,
@@ -130,8 +133,6 @@ export function createPage() {
     });
     controlsButtons.push(controlsButton);
   });
-
-
 
   const highScoresContainer = createElement({
     tag: 'div',

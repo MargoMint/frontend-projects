@@ -1,5 +1,11 @@
 import { createPage } from './page-builder.js';
 import { changeTheme } from './theme-change.js';
 
-createPage();
+export let gameState = {
+  patternName: 'Castle',
+  gameLevel: 'easy',
+};
+
+
+createPage(gameState);
 changeTheme();
