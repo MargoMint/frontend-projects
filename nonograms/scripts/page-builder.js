@@ -1,5 +1,6 @@
 import { showScores } from './show-scores.js';
-import { gameFieldBuilder } from './game-field-builder.js';
+import { getPatternNames, gameFieldBuilder } from './game-field-builder.js';
+
 
 export function createElement(options) {
   const { tag = 'div', text = '', parent, classes = [] } = options;
@@ -64,13 +65,14 @@ export function createPage(gameState) {
     classes: ['game__template'],
   });
 
-  const templatesForEasyLvl = ['Castle', 'Camel', 'Lodge', 'Flower', 'Skull'];
-  templatesForEasyLvl.forEach((text, i) => {
+  const templatesForLvl = getPatternNames(gameState);
+  
+  templatesForLvl.forEach((text, i) => {
     createElement({
       tag: 'option',
       text,
       parent: templateSelector,
-    }).value = ['castle', 'camel', 'lodge', 'flower', 'skull'][i];
+    }).value = templatesForLvl[i];
   });
 
   const randomGameButton = createElement({
@@ -110,6 +112,28 @@ export function createPage(gameState) {
   });
 
   gameFieldBuilder(gameState);
+
+  difficultyDropdown.addEventListener('change', (event) => {
+    gameState.gameLevel = event.target.value;
+    const templatesForLvl = getPatternNames(gameState);
+    templateSelector.innerHTML = '';
+    templatesForLvl.forEach((text, i) => {
+      createElement({
+        tag: 'option',
+        text,
+        parent: templateSelector,
+      }).value = templatesForLvl[i];
+    });
+
+    gameState.patternName = templatesForLvl[0];
+    gameFieldBuilder(gameState);
+  });
+
+  templateSelector.addEventListener('change', (event) => {
+    gameState.patternName = event.target.value;
+    
+    gameFieldBuilder(gameState);
+  });
 
   const controlsContainer = createElement({
     tag: 'div',

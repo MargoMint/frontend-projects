@@ -2,7 +2,8 @@ import { createPage } from './page-builder.js';
 import { changeTheme } from './theme-change.js';
 
 export let gameState = {
-  patternName: 'Castle',
+  isGameStarted: false,
+  patternName: 'castle',
   gameLevel: 'easy',
 };
 
