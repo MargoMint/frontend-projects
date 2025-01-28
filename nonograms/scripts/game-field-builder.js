@@ -134,6 +134,9 @@ export function gameFieldBuilder(gameState) {
       classes: ['game__field'],
     });
   } else {
+    gameField.className = '';
+    gameField.classList.add('game__field', 'game__field_' + gameState.gameLevel);
+
     while (gameField.firstChild) {
       gameField.removeChild(gameField.firstChild);
     }
@@ -145,9 +148,13 @@ export function gameFieldBuilder(gameState) {
     classes: ['game__field-empty-corner'],
   });
 
+  const { topHints, leftHints } = fillGameHint(gameState);
+  console.log(leftHints);
+
   for (let x = 0; x < patternLenght; x++) {
     const gameHintTop = createElement({
       tag: 'div',
+      text: topHints[x].join('\n'),
       parent: gameField,
       classes: ['game__hint', 'game__hint-top'],
     });
@@ -158,6 +165,7 @@ export function gameFieldBuilder(gameState) {
       if (x === 0) {
         const gameHintLeft = createElement({
           tag: 'div',
+          text: leftHints[y].join(' '),
           parent: gameField,
           classes: ['game__hint', 'game__hint-left'],
         });
@@ -165,13 +173,58 @@ export function gameFieldBuilder(gameState) {
           const gameCell = createElement({
             tag: 'div',
             parent: gameField,
-            classes: ['game__cell'],
+            classes: ['game__cell', 'game__cell_' + gameState.gameLevel],
           });
-          if (easyLvlPatterns[y][i] === 1) {
+          if (easyLvlPatterns[y][i] === 1 && gameState.isSolutionShown) {
             gameCell.classList.add('game__cell--active');
           }
         }
       }
     }
   }
+  fillGameHint(gameState);
 }
+
+function fillGameHint(gameState) {
+  const patternArr = getPatternArr(gameState);
+  const patternArrLength = patternArr.length;
+
+  const topHints = Array.from({ length: patternArrLength }, () => []);
+  const leftHints = [];
+
+  for (let x = 0; x < patternArrLength; x++) {
+    let counter = 0;
+    const rowHints = [];
+    for (let y = 0; y < patternArrLength; y++) {
+      if (patternArr[x][y] === 1) {
+        counter++;
+      } else if (counter > 0) {
+        rowHints.push(counter);
+        counter = 0;
+      }
+    }
+    if (counter > 0) {
+      rowHints.push(counter);
+    }
+    leftHints.push(rowHints);
+  }
+
+  for (let y = 0; y < patternArrLength; y++) {
+    let counter = 0;
+    for (let x = 0; x < patternArrLength; x++) {
+      if (patternArr[x][y] === 1) {
+        counter++;
+      } else if (counter > 0) {
+        topHints[y].push(counter);
+        counter = 0;
+      }
+    }
+    if (counter > 0) {
+      topHints[y].push(counter);
+    }
+  }
+  console.log(topHints);
+
+  return { topHints, leftHints };
+}
+

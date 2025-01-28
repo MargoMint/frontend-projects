@@ -41,6 +41,14 @@
     grid-template-columns: minmax(40px, auto) repeat(5, 40px);
     grid-template-rows: minmax(40px, auto) repeat(5, 40px);
     justify-content: center;
+    &_medium {
+      grid-template-columns: minmax(30px, auto) repeat(5, 30px);
+      grid-template-rows: minmax(30px, auto) repeat(5, 30px);
+    }
+    &_hard {
+      grid-template-columns: minmax(25px, auto) repeat(5, 25px);
+      grid-template-rows: minmax(25px, auto) repeat(5, 25px);
+    }
     &-empty-corner {
       grid-column: 1;
       grid-row: 1;
@@ -80,6 +88,7 @@
       border-bottom: 1px solid;
       padding-bottom: 5px;
       border-radius: 8px 8px 0 0;
+      white-space: pre-line;
     }
     &-left {
       grid-column: 1;
@@ -98,6 +107,14 @@
     cursor: pointer;
     &--active {
       background-color: $light-text-color;
+    }
+    &_medium {
+      width: 30px;
+      height: 30px;
+    }
+    &_hard {
+      width: 25px;
+      height: 25px;
     }
   }
   &__controls {
