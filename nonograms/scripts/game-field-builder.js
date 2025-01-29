@@ -1,4 +1,5 @@
 import { createElement } from "./page-builder.js";
+import { handleClick } from './game-field-handler.js';
 
 export function getAllPattern() {
   const allPatterns = {
@@ -117,7 +118,7 @@ export function getPatternNames(gameState) {
   return Object.keys(lvlPatterns[gameState.gameLevel]);
 }
 
-function getPatternArr(gameState) {
+export function getPatternArr(gameState) {
   const lvlPattern = getAllPattern();
   return lvlPattern[gameState.gameLevel][gameState.patternName];
 }
@@ -125,7 +126,7 @@ function getPatternArr(gameState) {
 export function gameFieldBuilder(gameState) {
   let gameField = document.querySelector('.game__field');
   const easyLvlPatterns = getPatternArr(gameState);
-  const patternLenght = easyLvlPatterns.length;
+  const patternLength = easyLvlPatterns.length;
 
   if (!gameField) {
     gameField = createElement({
@@ -141,7 +142,11 @@ export function gameFieldBuilder(gameState) {
       gameField.removeChild(gameField.firstChild);
     }
   }
-  
+
+  gameState.clickedFieldPoints = Array.from({ length: easyLvlPatterns.length },
+    () => Array(easyLvlPatterns[0].length).fill(0)
+  );
+
   const emptyCorner = createElement({
     tag: 'div',
     parent: gameField,
@@ -150,7 +155,7 @@ export function gameFieldBuilder(gameState) {
 
   const { topHints, leftHints } = fillGameHint(gameState);
 
-  for (let x = 0; x < patternLenght; x++) {
+  for (let x = 0; x < patternLength; x++) {
     const gameHintTop = createElement({
       tag: 'div',
       text: topHints[x].join('\n'),
@@ -159,8 +164,8 @@ export function gameFieldBuilder(gameState) {
     });
   }
 
-  for (let x = 0; x < patternLenght; x++) {
-    for (let y = 0; y < patternLenght; y++) {
+  for (let x = 0; x < patternLength; x++) {
+    for (let y = 0; y < patternLength; y++) {
       if (x === 0) {
         const gameHintLeft = createElement({
           tag: 'div',
@@ -168,12 +173,18 @@ export function gameFieldBuilder(gameState) {
           parent: gameField,
           classes: ['game__hint', 'game__hint-left'],
         });
-        for (let i = 0; i < patternLenght; i++) {
+        for (let i = 0; i < patternLength; i++) {
           const gameCell = createElement({
             tag: 'div',
             parent: gameField,
             classes: ['game__cell', 'game__cell_' + gameState.gameLevel],
           });
+
+          gameCell.addEventListener('click', (cell) => {
+            cell.target.classList.toggle('game__cell--active');
+            handleClick(gameState, i, y);
+          });
+
           if (easyLvlPatterns[y][i] === 1 && gameState.isSolutionShown) {
             gameCell.classList.add('game__cell--active');
           }
@@ -182,7 +193,7 @@ export function gameFieldBuilder(gameState) {
     }
   }
   fillGameHint(gameState);
-  
+  gameState.playfieldWidth = patternLength;
 }
 
 function fillGameHint(gameState) {

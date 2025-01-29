@@ -1,0 +1,64 @@
+import { getPatternArr }  from "./game-field-builder.js";
+import { createElement } from "./page-builder.js";
+
+export function handleClick(gameState, x, y) {
+  const currentPattern = getPatternArr(gameState);
+  const length = gameState.clickedFieldPoints.length;
+
+  console.log(`currentPattern ${currentPattern}`);
+  console.log(`gameState.clickedFieldPoints ${gameState.clickedFieldPoints}`);
+
+  if (x >= 0 && y >= 0 && x < length && y < length) {
+      if (gameState.clickedFieldPoints[x][y] === 0) {
+        gameState.clickedFieldPoints[x][y] = 1;
+      } else {
+        gameState.clickedFieldPoints[x][y] = 0;
+      }
+  }
+
+  const rotatedClickedFieldPoints = rotateMatrixRight(gameState.clickedFieldPoints);
+
+  if (arraysAreEqual(rotatedClickedFieldPoints, currentPattern)) {
+    showCongratMessage();
+  }
+}
+
+function arraysAreEqual(arr1, arr2) {
+  if (arr1.length !== arr2.length) return false;
+  for (let i = 0; i < arr1.length; i++) {
+    if (arr1[i].length !== arr2[i].length) return false;
+    for (let j = 0; j < arr1[i].length; j++) {
+      if (arr1[i][j] !== arr2[i][j]) return false;
+    }
+  }
+  return true;
+}
+
+function rotateMatrixRight(matrix) {
+  const rows = matrix.length;
+  const cols = matrix[0].length;
+  const rotated = Array.from({ length: rows }, () => Array(cols).fill(0));
+  for (let y = 0; y < rows; y++) {
+    for (let x = 0; x < cols; x++) {
+      rotated[x][rows - 1 - y] = matrix[y][x];
+    }
+  }
+  return rotated;
+}
+
+function showCongratMessage() {
+  const gameField = document.querySelector('.game__field');
+  const congratContainer = createElement({
+  tag: 'div',
+  classes: ['game__congrat'],
+});
+
+  gameField.before(congratContainer);
+
+  const congratMessage = createElement({
+    tag: 'p',
+    text: 'You have solved the nonogram in ## seconds!',
+    parent: congratContainer,
+    classes: ['game__congrat-message'],
+  });
+}
