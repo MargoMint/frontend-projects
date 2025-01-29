@@ -1,5 +1,6 @@
 import { createPage } from './page-builder.js';
 import { changeTheme } from './theme-change.js';
+import { randomGame } from "./random-game.js";
 
 export let gameState = {
   isGameStarted: false,
@@ -11,3 +12,4 @@ export let gameState = {
 
 createPage(gameState);
 changeTheme();
+randomGame(gameState);

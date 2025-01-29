@@ -1,6 +1,6 @@
 import { createElement } from "./page-builder.js";
 
-function getAllPattern() {
+export function getAllPattern() {
   const allPatterns = {
     easy: {
       castle: [
@@ -149,7 +149,6 @@ export function gameFieldBuilder(gameState) {
   });
 
   const { topHints, leftHints } = fillGameHint(gameState);
-  console.log(leftHints);
 
   for (let x = 0; x < patternLenght; x++) {
     const gameHintTop = createElement({
@@ -183,6 +182,7 @@ export function gameFieldBuilder(gameState) {
     }
   }
   fillGameHint(gameState);
+  
 }
 
 function fillGameHint(gameState) {
@@ -223,7 +223,6 @@ function fillGameHint(gameState) {
       topHints[y].push(counter);
     }
   }
-  console.log(topHints);
 
   return { topHints, leftHints };
 }
