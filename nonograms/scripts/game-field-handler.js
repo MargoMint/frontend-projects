@@ -1,5 +1,6 @@
 import { getPatternArr }  from "./game-field-builder.js";
 import { createElement } from "./page-builder.js";
+import { createTimer, stopTimer } from "./timer.js";
 
 export function handleClick(gameState, x, y) {
   const currentPattern = getPatternArr(gameState);
@@ -7,6 +8,12 @@ export function handleClick(gameState, x, y) {
 
   console.log(`currentPattern ${currentPattern}`);
   console.log(`gameState.clickedFieldPoints ${gameState.clickedFieldPoints}`);
+
+  if (!gameState.isGameStarted && gameState.isFieldEnable) {
+    gameState.isGameStarted = true;
+    createTimer(gameState);
+  }
+
 
   if (x >= 0 && y >= 0 && x < length && y < length) {
       if (gameState.clickedFieldPoints[x][y] === 0) {
@@ -17,9 +24,13 @@ export function handleClick(gameState, x, y) {
   }
 
   const rotatedClickedFieldPoints = rotateMatrixRight(gameState.clickedFieldPoints);
-
   if (arraysAreEqual(rotatedClickedFieldPoints, currentPattern)) {
-    showCongratMessage();
+    gameState.isGameStarted = false;
+    gameState.isFieldEnable = false;
+    
+    stopTimer(gameState);
+
+    showCongratMessage(gameState);
   }
 }
 
@@ -46,7 +57,7 @@ function rotateMatrixRight(matrix) {
   return rotated;
 }
 
-function showCongratMessage() {
+function showCongratMessage(gameState) {
   const gameField = document.querySelector('.game__field');
   const congratContainer = createElement({
   tag: 'div',
@@ -55,10 +66,12 @@ function showCongratMessage() {
 
   gameField.before(congratContainer);
 
+  console.log(`rita ${gameState.timerFinishedTime}`);
+
   const congratMessage = createElement({
     tag: 'p',
-    text: 'You have solved the nonogram in ## seconds!',
     parent: congratContainer,
     classes: ['game__congrat-message'],
   });
+  congratMessage.textContent = `You have solved the nonogram in ${gameState.timerFinishedTime} seconds!`;
 }

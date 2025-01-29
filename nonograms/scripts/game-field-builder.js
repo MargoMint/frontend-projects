@@ -181,8 +181,11 @@ export function gameFieldBuilder(gameState) {
           });
 
           gameCell.addEventListener('click', (cell) => {
-            cell.target.classList.toggle('game__cell--active');
-            handleClick(gameState, i, y);
+            if(gameState.isFieldEnable){
+              cell.target.classList.toggle('game__cell--active');
+            }
+            
+            handleClick(gameState, i, y);         
           });
 
           if (easyLvlPatterns[y][i] === 1 && gameState.isSolutionShown) {

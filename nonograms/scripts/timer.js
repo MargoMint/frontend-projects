@@ -1,0 +1,24 @@
+import { createElement } from "./page-builder.js";
+
+
+export function createTimer(gameState) {
+  let seconds = 0;
+
+  const gameSettings = document.querySelector('.game__settings');
+  const timerDisplay = document.querySelector('.game__timer');
+
+  gameSettings.after(timerDisplay);
+ 
+  gameState.timer = setInterval(() => {
+    seconds++;
+    const minutes = Math.floor(seconds / 60);
+    const displaySeconds = seconds % 60;
+    timerDisplay.textContent = `${String(minutes).padStart(2, '0')}:${String(displaySeconds).padStart(2, '0')}`;
+  }, 1000);
+}
+
+export function stopTimer(gameState) {
+  const timerDisplay = document.querySelector('.game__timer');
+  gameState.timerFinishedTime = timerDisplay.textContent;
+  clearInterval(gameState.timer);
+}

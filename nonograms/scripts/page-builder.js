@@ -90,20 +90,6 @@ export function createPage(gameState) {
   soundSwitcher.setAttribute('src', 'img/light-sound-on.png');
   soundSwitcher.setAttribute('alt', 'sound-switch');
 
-  /* const congratContainer = createElement({
-    tag: 'div',
-    parent: gameContainer,
-    classes: ['game__congrat'],
-  });
-
-  const congratMessage = createElement({
-    tag: 'p',
-    text: 'You have solved the nonogram in ## seconds!',
-    parent: congratContainer,
-    classes: ['game__congrat-message'],
-  }); */
-
-
   const timerDisplay = createElement({
     tag: 'div',
     text: '00:00',
