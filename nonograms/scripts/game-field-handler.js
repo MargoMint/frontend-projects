@@ -27,7 +27,7 @@ export function handleClick(gameState, x, y) {
   if (arraysAreEqual(rotatedClickedFieldPoints, currentPattern)) {
     gameState.isGameStarted = false;
     gameState.isFieldEnable = false;
-    
+
     stopTimer(gameState);
 
     showCongratMessage(gameState);
@@ -58,20 +58,20 @@ function rotateMatrixRight(matrix) {
 }
 
 function showCongratMessage(gameState) {
-  const gameField = document.querySelector('.game__field');
-  const congratContainer = createElement({
-  tag: 'div',
-  classes: ['game__congrat'],
-});
-
-  gameField.before(congratContainer);
-
-  console.log(`rita ${gameState.timerFinishedTime}`);
-
   const congratMessage = createElement({
     tag: 'p',
-    parent: congratContainer,
+    text: `You have solved the nonogram in ${gameState.timerFinishedTime} seconds!`,
+    parent: document.querySelector('.game__congrat'),
     classes: ['game__congrat-message'],
   });
-  congratMessage.textContent = `You have solved the nonogram in ${gameState.timerFinishedTime} seconds!`;
+
+  requestAnimationFrame(() => {
+    congratMessage.classList.add('game__congrat-message--visible');
+  });
+  setTimeout(() => {
+    congratMessage.classList.remove('game__congrat-message--visible');
+  }, 5000);
+  setTimeout(() => {
+    congratMessage.remove();
+  }, 5500);
 }

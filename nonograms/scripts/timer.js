@@ -1,6 +1,3 @@
-import { createElement } from "./page-builder.js";
-
-
 export function createTimer(gameState) {
   let seconds = 0;
 
@@ -8,7 +5,7 @@ export function createTimer(gameState) {
   const timerDisplay = document.querySelector('.game__timer');
 
   gameSettings.after(timerDisplay);
- 
+
   gameState.timer = setInterval(() => {
     seconds++;
     const minutes = Math.floor(seconds / 60);
@@ -21,4 +18,5 @@ export function stopTimer(gameState) {
   const timerDisplay = document.querySelector('.game__timer');
   gameState.timerFinishedTime = timerDisplay.textContent;
   clearInterval(gameState.timer);
+  timerDisplay.textContent = '00:00';
 }

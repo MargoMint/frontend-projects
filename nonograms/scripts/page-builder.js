@@ -97,6 +97,12 @@ export function createPage(gameState) {
     classes: ['game__timer'],
   });
 
+  const congratContainer = createElement({
+  tag: 'div',
+  parent: gameContainer,
+  classes: ['game__congrat'],
+});
+
   gameFieldBuilder(gameState);
 
   difficultyDropdown.addEventListener('change', (event) => {
