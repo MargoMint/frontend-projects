@@ -3,7 +3,7 @@ import { createElement } from "./page-builder.js";
 import { createTimer, stopTimer } from "./timer.js";
 
 export function handleClick(gameState, x, y) {
-  const currentPattern = getPatternArr(gameState);
+  let currentPattern = getPatternArr(gameState);
   const length = gameState.clickedFieldPoints.length;
 
   console.log(`currentPattern ${currentPattern}`);
@@ -47,7 +47,7 @@ function arraysAreEqual(arr1, arr2) {
 
 function rotateMatrixRight(matrix) {
   const rows = matrix.length;
-  const cols = matrix[0].length;
+  const cols = matrix.length;
   const rotated = Array.from({ length: rows }, () => Array(cols).fill(0));
   for (let y = 0; y < rows; y++) {
     for (let x = 0; x < cols; x++) {
@@ -57,7 +57,7 @@ function rotateMatrixRight(matrix) {
   return rotated;
 }
 
-function showCongratMessage(gameState) {
+export function showCongratMessage(gameState) {
   const congratMessage = createElement({
     tag: 'p',
     text: `You have solved the nonogram in ${gameState.timerFinishedTime} seconds!`,

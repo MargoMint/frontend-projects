@@ -1,5 +1,6 @@
 import { showScores } from './show-scores.js';
 import { getPatternNames, gameFieldBuilder } from './game-field-builder.js';
+import { stopTimer } from './timer.js';
 
 
 export function createElement(options) {
@@ -118,13 +119,22 @@ export function createPage(gameState) {
     });
 
     gameState.patternName = templatesForLvl[0];
+    stopTimer(gameState);
     gameFieldBuilder(gameState);
+
+    const congratMessage = document.querySelector('.game__congrat-message');
+    congratMessage.classList.remove('game__congrat-message--visible');
   });
 
   templateSelector.addEventListener('change', (event) => {
     gameState.patternName = event.target.value;
-    
+    gameState.isFieldEnable = true;
+    gameState.isGameStarted = false;
+    stopTimer(gameState);
     gameFieldBuilder(gameState);
+    
+    const congratMessage = document.querySelector('.game__congrat-message');
+    congratMessage.classList.remove('game__congrat-message--visible');
   });
 
   const controlsContainer = createElement({

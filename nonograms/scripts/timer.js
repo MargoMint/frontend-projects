@@ -19,4 +19,5 @@ export function stopTimer(gameState) {
   gameState.timerFinishedTime = timerDisplay.textContent;
   clearInterval(gameState.timer);
   timerDisplay.textContent = '00:00';
+  gameState.clickedFieldPoints = [];
 }
