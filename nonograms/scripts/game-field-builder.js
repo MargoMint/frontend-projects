@@ -180,11 +180,18 @@ export function gameFieldBuilder(gameState) {
             classes: ['game__cell', 'game__cell_' + gameState.gameLevel],
           });
 
+          if ((i + 1) % 5 === 0) {
+            gameCell.style.borderRight = '1.5px solid #1a1a1a';
+          }
+          if ((y + 1) % 5 === 0) {
+            gameCell.style.borderBottom = '1.5px solid #1a1a1a';
+          }
+
           gameCell.addEventListener('click', (cell) => {
             if(gameState.isFieldEnable){
               cell.target.classList.toggle('game__cell--active');
             }
-            
+
             handleClick(gameState, i, y);         
           });
 
