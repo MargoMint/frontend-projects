@@ -1,6 +1,7 @@
 import { showScores } from './show-scores.js';
 import { getPatternNames, gameFieldBuilder } from './game-field-builder.js';
 import { stopTimer } from './timer.js';
+import { toggleSolution } from './show-solution.js';
 
 
 export function createElement(options) {
@@ -108,6 +109,7 @@ export function createPage(gameState) {
 
   difficultyDropdown.addEventListener('change', (event) => {
     gameState.gameLevel = event.target.value;
+    gameState.isSolutionShown = false;
     const templatesForLvl = getPatternNames(gameState);
     templateSelector.innerHTML = '';
     templatesForLvl.forEach((text, i) => {
@@ -130,6 +132,7 @@ export function createPage(gameState) {
     gameState.patternName = event.target.value;
     gameState.isFieldEnable = true;
     gameState.isGameStarted = false;
+    gameState.isSolutionShown = false;
     stopTimer(gameState);
     gameFieldBuilder(gameState);
     
@@ -158,6 +161,10 @@ export function createPage(gameState) {
       classes: ['game__btn', ...classes],
     });
     controlsButtons.push(controlsButton);
+  });
+
+  controlsButtons[3].addEventListener('click', () => {
+    toggleSolution(gameState);
   });
 
   const highScoresContainer = createElement({
