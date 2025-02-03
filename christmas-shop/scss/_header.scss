@@ -1,0 +1,82 @@
+.header {
+    &__container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.75em 5.125em;
+    }
+    &__logo {
+        padding: 0.5em 1.25em;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        &-text {
+            font-size: 0.75em;
+            font-weight: 600;
+            text-transform: uppercase;
+            line-height: 130%;
+            letter-spacing: 0.05em;
+            margin-left: 0.6em;
+        }
+    }
+    nav {
+        display: block;
+    }
+    &__items {
+        display: flex;
+        gap: 8px;
+        width: 23.5em;
+        justify-content: space-around;
+    }
+    &__item {
+        display: flex;
+        align-items: center;
+        &-link {
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.75em;
+            line-height: 130%;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            border-radius: 0.75em;
+            padding: 0.75em 1.25em;
+            transition: 0.4s all;
+        }
+    }
+    &__burger {
+        display: none;
+        position: relative;
+        height: 2.5em;
+        width: 2.5em;
+        padding: 1em 0.625em;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        span {
+            position: absolute;
+            width: 1.3em;
+            border: 0.5px solid $dark-color;
+            border-radius: 2px;
+            background-color: $dark-color;
+            transition: transform 0.3s ease, top 0.3s ease, bottom 0.3s ease;
+            &:first-child {
+                top: 0.9em;
+            }
+            &:last-child {
+                bottom: 1em;
+            }
+        }
+    }
+}
+.header__burger.active {
+    span {
+        &:first-child {
+            top: 50%;
+            transform: rotate(45deg) translate(0, -50%);
+        }
+        &:last-child {
+            bottom: 50%;
+            transform: rotate(-45deg) translate(0, 50%);
+        }
+    }
+}
