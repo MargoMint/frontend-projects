@@ -15,7 +15,5 @@ export function saveHighScore(gameState) {
 
   const topScores = highScores.slice(0, 5);
 
-  console.log('test 3' + JSON.stringify(topScores, null, 2));
-
   localStorage.setItem('highScores', JSON.stringify(topScores));
 }

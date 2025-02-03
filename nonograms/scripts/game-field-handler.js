@@ -8,24 +8,32 @@ export function handleClick(gameState, x, y, i) {
   let currentPattern = getPatternArr(gameState);
   const length = gameState.clickedFieldPoints.length;
 
-  console.log(`currentPattern ${currentPattern}`);
-  console.log(`gameState.clickedFieldPoints ${gameState.clickedFieldPoints}`);
-
   if (!gameState.isGameStarted && gameState.isFieldEnable) {
     gameState.isGameStarted = true;
     updateTimer(gameState);
   }
 
-
   if (x >= 0 && y >= 0 && x < length && y < length) {
-      if (gameState.clickedFieldPoints[y][i] === 0) {
-        gameState.clickedFieldPoints[y][i] = 1;
-      } else {
-        gameState.clickedFieldPoints[y][i] = 0;
-      }
+    if (gameState.clickedFieldPoints[y][i] === 0) {
+      gameState.clickedFieldPoints[y][i] = 1;
+    } else {
+      gameState.clickedFieldPoints[y][i] = 0;
+    }
   }
 
   if (arraysAreEqual(gameState.clickedFieldPoints, currentPattern)) {
+    
+    for (let j = 0; j < gameState.clickedFieldPoints.length; j++) {
+      for (let k = 0; k < gameState.clickedFieldPoints.length; k++) {
+        if (gameState.clickedFieldPoints[j][k] === 0) {
+          const gameCell = document.querySelectorAll('.game__cell');
+          gameCell.forEach((cell) => {
+            cell.classList.add('game__cell--cross');
+          });
+        }
+      }
+    }
+    
     gameState.isGameStarted = false;
     gameState.isFieldEnable = false;
 
@@ -37,6 +45,9 @@ export function handleClick(gameState, x, y, i) {
 
     createHighScoresRow();
   }
+  
+  console.log(`currentPattern ${currentPattern}`);
+  console.log(`gameState.clickedFieldPoints ${gameState.clickedFieldPoints}`);
 }
 
 function arraysAreEqual(arr1, arr2) {

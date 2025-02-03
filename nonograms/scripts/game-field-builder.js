@@ -193,11 +193,26 @@ export function gameFieldBuilder(gameState) {
           gameCell.addEventListener('click', (cell) => {
             clickSound(gameState);
             
-            if(gameState.isFieldEnable){
-              cell.target.classList.toggle('game__cell--active');
+            if(gameState.isFieldEnable) {
+              if (gameCell.classList.contains('game__cell--cross')) {
+                gameCell.classList.remove('game__cell--cross');
+                cell.target.classList.toggle('game__cell--active');
+              } else {
+                cell.target.classList.toggle('game__cell--active');
+              }
             }
+            handleClick(gameState, x, y, i);
+          });
 
-            handleClick(gameState, x, y, i);         
+          gameCell.addEventListener('contextmenu', (event) => {
+            clickSound(gameState);
+            event.preventDefault();
+
+            if(gameState.isFieldEnable) {
+              if (!gameCell.classList.contains('game__cell--active')) {
+                gameCell.classList.toggle('game__cell--cross');
+              }
+            }
           });
 
           if (easyLvlPatterns[y][i] === 1 && gameState.isSolutionShown) {
