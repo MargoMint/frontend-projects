@@ -111,8 +111,13 @@ export function createPage(gameState) {
   gameFieldBuilder(gameState);
 
   difficultyDropdown.addEventListener('change', (event) => {
+    
+    gameState.isFieldEnable = true;
+    gameState.isGameStarted = false;
+    gameState.timerFinishedTime = 0;
     gameState.gameLevel = event.target.value;
     gameState.isSolutionShown = false;
+    gameState.clickedFieldPoints = [];
     const templatesForLvl = getPatternNames(gameState);
     templateSelector.innerHTML = '';
     templatesForLvl.forEach((text, i) => {
@@ -124,6 +129,7 @@ export function createPage(gameState) {
     });
 
     gameState.patternName = templatesForLvl[0];
+
     stopTimer(gameState);
     gameFieldBuilder(gameState);
 
@@ -138,6 +144,8 @@ export function createPage(gameState) {
     gameState.isFieldEnable = true;
     gameState.isGameStarted = false;
     gameState.isSolutionShown = false;
+    gameState.timerFinishedTime = 0;
+    gameState.clickedFieldPoints = [];
     stopTimer(gameState);
     gameFieldBuilder(gameState);
     

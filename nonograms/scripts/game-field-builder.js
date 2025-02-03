@@ -212,6 +212,12 @@ export function gameFieldBuilder(gameState) {
               if (!gameCell.classList.contains('game__cell--active')) {
                 gameCell.classList.toggle('game__cell--cross');
               }
+
+              if (gameState.clickedFieldPoints[y][i] === 2) {
+                gameState.clickedFieldPoints[y][i] = 0;
+              } else {
+                gameState.clickedFieldPoints[y][i] = 2;
+              }
             }
           });
 
@@ -222,6 +228,10 @@ export function gameFieldBuilder(gameState) {
           if (gameState.clickedFieldPoints && gameState.clickedFieldPoints[y][i] === 1) {
 
             gameCell.classList.add('game__cell--active');
+          }
+          if (gameState.clickedFieldPoints && gameState.clickedFieldPoints[y][i] === 2) {
+
+            gameCell.classList.add('game__cell--cross');
           }
         }
       }

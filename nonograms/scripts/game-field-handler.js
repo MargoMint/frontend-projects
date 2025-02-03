@@ -14,7 +14,7 @@ export function handleClick(gameState, x, y, i) {
   }
 
   if (x >= 0 && y >= 0 && x < length && y < length) {
-    if (gameState.clickedFieldPoints[y][i] === 0) {
+    if (gameState.clickedFieldPoints[y][i] === 0 || gameState.clickedFieldPoints[y][i] === 2) {
       gameState.clickedFieldPoints[y][i] = 1;
     } else {
       gameState.clickedFieldPoints[y][i] = 0;
@@ -22,13 +22,14 @@ export function handleClick(gameState, x, y, i) {
   }
 
   if (arraysAreEqual(gameState.clickedFieldPoints, currentPattern)) {
-    
     for (let j = 0; j < gameState.clickedFieldPoints.length; j++) {
       for (let k = 0; k < gameState.clickedFieldPoints.length; k++) {
         if (gameState.clickedFieldPoints[j][k] === 0) {
           const gameCell = document.querySelectorAll('.game__cell');
           gameCell.forEach((cell) => {
-            cell.classList.add('game__cell--cross');
+            if (!cell.classList.contains('game__cell--active')) {
+              cell.classList.add('game__cell--cross');
+            }
           });
         }
       }
@@ -55,7 +56,15 @@ function arraysAreEqual(arr1, arr2) {
   for (let i = 0; i < arr1.length; i++) {
     if (arr1[i].length !== arr2[i].length) return false;
     for (let j = 0; j < arr1[i].length; j++) {
-      if (arr1[i][j] !== arr2[i][j]) return false;
+      if (arr2[i][j] === 1 && arr1[i][j] !== 1) return false; // В `arr2` есть 1, но в `arr1` нет
+      if (arr2[i][j] === 0 && arr1[i][j] === 1) return false;
+
+      /* if (arr1[i][j] === 2) continue;
+      if (arr1[i][j] !== arr2[i][j]){
+        return false;
+      }else if (arr1[i][j] === 2) {
+        continue;
+      } */
     }
   }
   return true;

@@ -135,7 +135,7 @@
         left: 50%;
         width: 60%;
         height: 2px;
-        background-color: $light-text-color;
+        background-color: red/* $light-text-color */;
       }
       &::before {
         transform: translate(-50%, -50%) rotate(45deg);
