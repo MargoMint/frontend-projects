@@ -3,6 +3,8 @@ import { getPatternNames, gameFieldBuilder } from './game-field-builder.js';
 import { stopTimer } from './timer.js';
 import { toggleSolution } from './show-solution.js';
 import { resetGame } from './reset-game.js';
+import { saveGame } from './save-game.js';
+import { continueGame } from './continue-game.js';
 
 
 export function createElement(options) {
@@ -170,6 +172,14 @@ export function createPage(gameState) {
 
   controlsButtons[0].addEventListener('click', () => {
     resetGame(gameState);
+  });
+
+  controlsButtons[1].addEventListener('click', () => {
+    saveGame(gameState);
+  });
+
+  controlsButtons[2].addEventListener('click', () => {
+    continueGame(gameState);
   });
 
   controlsButtons[3].addEventListener('click', () => {

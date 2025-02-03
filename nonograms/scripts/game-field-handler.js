@@ -1,9 +1,9 @@
 import { getPatternArr }  from "./game-field-builder.js";
 import { createElement } from "./page-builder.js";
-import { createTimer, stopTimer } from "./timer.js";
+import { updateTimer, stopTimer } from "./timer.js";
 import { winSound } from "./sound-effects.js";
 
-export function handleClick(gameState, x, y) {
+export function handleClick(gameState, x, y, i) {
   let currentPattern = getPatternArr(gameState);
   const length = gameState.clickedFieldPoints.length;
 
@@ -12,20 +12,19 @@ export function handleClick(gameState, x, y) {
 
   if (!gameState.isGameStarted && gameState.isFieldEnable) {
     gameState.isGameStarted = true;
-    createTimer(gameState);
+    updateTimer(gameState);
   }
 
 
   if (x >= 0 && y >= 0 && x < length && y < length) {
-      if (gameState.clickedFieldPoints[x][y] === 0) {
-        gameState.clickedFieldPoints[x][y] = 1;
+      if (gameState.clickedFieldPoints[y][i] === 0) {
+        gameState.clickedFieldPoints[y][i] = 1;
       } else {
-        gameState.clickedFieldPoints[x][y] = 0;
+        gameState.clickedFieldPoints[y][i] = 0;
       }
   }
 
-  const rotatedClickedFieldPoints = rotateMatrixRight(gameState.clickedFieldPoints);
-  if (arraysAreEqual(rotatedClickedFieldPoints, currentPattern)) {
+  if (arraysAreEqual(gameState.clickedFieldPoints, currentPattern)) {
     gameState.isGameStarted = false;
     gameState.isFieldEnable = false;
 
@@ -44,18 +43,6 @@ function arraysAreEqual(arr1, arr2) {
     }
   }
   return true;
-}
-
-function rotateMatrixRight(matrix) {
-  const rows = matrix.length;
-  const cols = matrix.length;
-  const rotated = Array.from({ length: rows }, () => Array(cols).fill(0));
-  for (let y = 0; y < rows; y++) {
-    for (let x = 0; x < cols; x++) {
-      rotated[x][rows - 1 - y] = matrix[y][x];
-    }
-  }
-  return rotated;
 }
 
 export function showCongratMessage(gameState) {

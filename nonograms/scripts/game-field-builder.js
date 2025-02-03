@@ -144,9 +144,11 @@ export function gameFieldBuilder(gameState) {
     }
   }
 
-  gameState.clickedFieldPoints = Array.from({ length: easyLvlPatterns.length },
-    () => Array(easyLvlPatterns[0].length).fill(0)
-  );
+  if (gameState.clickedFieldPoints.length === 0) {
+    gameState.clickedFieldPoints = Array.from({ length: easyLvlPatterns.length },
+      () => Array(easyLvlPatterns[0].length).fill(0)
+    );
+  }
 
   const emptyCorner = createElement({
     tag: 'div',
@@ -195,10 +197,15 @@ export function gameFieldBuilder(gameState) {
               cell.target.classList.toggle('game__cell--active');
             }
 
-            handleClick(gameState, i, y);         
+            handleClick(gameState, x, y, i);         
           });
 
           if (easyLvlPatterns[y][i] === 1 && gameState.isSolutionShown) {
+            gameCell.classList.add('game__cell--active');
+          }
+
+          if (gameState.clickedFieldPoints && gameState.clickedFieldPoints[y][i] === 1) {
+
             gameCell.classList.add('game__cell--active');
           }
         }
