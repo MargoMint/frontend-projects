@@ -2,6 +2,7 @@ import { showScores } from './show-scores.js';
 import { getPatternNames, gameFieldBuilder } from './game-field-builder.js';
 import { stopTimer } from './timer.js';
 import { toggleSolution } from './show-solution.js';
+import { resetGame } from './reset-game.js';
 
 
 export function createElement(options) {
@@ -161,6 +162,10 @@ export function createPage(gameState) {
       classes: ['game__btn', ...classes],
     });
     controlsButtons.push(controlsButton);
+  });
+
+  controlsButtons[0].addEventListener('click', () => {
+    resetGame(gameState);
   });
 
   controlsButtons[3].addEventListener('click', () => {
