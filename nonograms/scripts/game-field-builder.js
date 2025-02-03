@@ -189,7 +189,7 @@ export function gameFieldBuilder(gameState) {
           }
 
           gameCell.addEventListener('click', (cell) => {
-            clickSound();
+            clickSound(gameState);
             
             if(gameState.isFieldEnable){
               cell.target.classList.toggle('game__cell--active');

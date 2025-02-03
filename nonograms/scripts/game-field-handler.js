@@ -59,7 +59,7 @@ function rotateMatrixRight(matrix) {
 }
 
 export function showCongratMessage(gameState) {
-  winSound();
+  winSound(gameState);
 
   const congratMessage = createElement({
     tag: 'p',

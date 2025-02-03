@@ -11,6 +11,7 @@ export let gameState = {
   isSolutionShown: false,
   timer: undefined,
   timerFinishedTime: 0,
+  isSoundOn: true,
   patternName: 'castle',
   gameLevel: 'easy',
 };
@@ -19,4 +20,4 @@ export let gameState = {
 createPage(gameState);
 changeTheme();
 randomGame(gameState);
-soundSwitch();
+soundSwitch(gameState);
