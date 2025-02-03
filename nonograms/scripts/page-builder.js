@@ -126,7 +126,9 @@ export function createPage(gameState) {
     gameFieldBuilder(gameState);
 
     const congratMessage = document.querySelector('.game__congrat-message');
-    congratMessage.classList.remove('game__congrat-message--visible');
+    if (congratMessage) {
+      congratMessage.classList.remove('game__congrat-message--visible');
+    }
   });
 
   templateSelector.addEventListener('change', (event) => {
@@ -138,7 +140,9 @@ export function createPage(gameState) {
     gameFieldBuilder(gameState);
     
     const congratMessage = document.querySelector('.game__congrat-message');
-    congratMessage.classList.remove('game__congrat-message--visible');
+    if (congratMessage) {
+      congratMessage.classList.remove('game__congrat-message--visible');
+    }
   });
 
   const controlsContainer = createElement({
