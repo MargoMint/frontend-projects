@@ -1,6 +1,6 @@
 import { showScores } from './show-scores.js';
 import { getPatternNames, gameFieldBuilder } from './game-field-builder.js';
-import { stopTimer } from './timer.js';
+import { stopTimer, timerValueForLocalStorage } from './timer.js';
 import { toggleSolution } from './show-solution.js';
 import { resetGame } from './reset-game.js';
 import { saveGame } from './save-game.js';
@@ -233,31 +233,38 @@ export function createPage(gameState) {
     parent: highScoresContainer,
     classes: ['game__high-scores-body', 'hidden'],
   });
-
-  createHighScoresRow('Example 1', 'Easy', '04:32');
-  showScores();
-}
-
-function createHighScoresRow(puzzleName, difficulty, time) {
-  const highScoresRow = createElement({
-    tag: 'div',
-    parent: document.querySelector('.game__high-scores-body'),
-    classes: ['game__high-scores-row'],
-  });
   
-  const highScoresRowConfig = [
-    { text: puzzleName },
-    { text: difficulty },
-    { text: time },
-  ];
-  const highScoresRowItems = [];
-  highScoresRowConfig.forEach(({ text }) => {
-    const highScoresRowItem = createElement({
+  showScores();
+  
+}
+
+export function createHighScoresRow() {
+  const gameHighScoresBody = document.querySelector('.game__high-scores-body');
+  gameHighScoresBody.replaceChildren();
+
+  const highScores = JSON.parse(localStorage.getItem('highScores')) || [];
+  highScores.forEach((item) => {
+    const highScoresRow = createElement({
       tag: 'div',
-      text,
-      parent: highScoresRow,
-      classes: ['game__high-scores-row-item'],
+      parent: gameHighScoresBody,
+      classes: ['game__high-scores-row'],
     });
-    highScoresRowItems.push(highScoresRowItem);
+    const highScoresRowConfig = [
+      { text: item.patternName },
+      { text: item.gameLevel },
+      { text: item.timerFinishedTime },
+    ];
+  
+    const highScoresRowItems = [];
+    highScoresRowConfig.forEach(({ text }) => {
+      const highScoresRowItem = createElement({
+        tag: 'div',
+        text,
+        parent: highScoresRow,
+        classes: ['game__high-scores-row-item'],
+      });
+      highScoresRowItems.push(highScoresRowItem);
+    });
   });
 }
+

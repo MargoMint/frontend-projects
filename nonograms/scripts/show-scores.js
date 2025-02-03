@@ -1,3 +1,5 @@
+import { createHighScoresRow } from "./page-builder.js";
+
 export function showScores() {
   const showScoresToggleBtn = document.querySelector('.game__high-scores-toggle');
   const highScoresBody = document.querySelector('.game__high-scores-body');
@@ -11,4 +13,5 @@ export function showScores() {
       showScoresToggleBtn.textContent = 'Show Scores';
     }
   });
+  createHighScoresRow();
 }

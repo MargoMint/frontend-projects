@@ -1,7 +1,8 @@
 import { getPatternArr }  from "./game-field-builder.js";
-import { createElement } from "./page-builder.js";
+import { createElement, createHighScoresRow } from "./page-builder.js";
 import { updateTimer, stopTimer } from "./timer.js";
 import { winSound } from "./sound-effects.js";
+import { saveHighScore } from "./save-high-score.js";
 
 export function handleClick(gameState, x, y, i) {
   let currentPattern = getPatternArr(gameState);
@@ -31,6 +32,10 @@ export function handleClick(gameState, x, y, i) {
     stopTimer(gameState);
 
     showCongratMessage(gameState);
+
+    saveHighScore(gameState);
+
+    createHighScoresRow();
   }
 }
 
