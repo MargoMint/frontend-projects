@@ -1,6 +1,7 @@
 import { createPage } from './page-builder.js';
 import { changeTheme } from './theme-change.js';
 import { randomGame } from "./random-game.js";
+import { soundSwitch } from './sound-effects.js';
 
 
 export let gameState = {
@@ -18,3 +19,4 @@ export let gameState = {
 createPage(gameState);
 changeTheme();
 randomGame(gameState);
+soundSwitch();

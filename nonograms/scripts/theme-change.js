@@ -4,19 +4,24 @@ export function changeTheme() {
 
   themeSwitch.addEventListener('click', () => {
     const darkTheme = document.body.classList.toggle('dark-theme');
+    const soundSwitchCurrentSrc = soundSwitch.getAttribute('src');
 
-    const themeSwitchСurrentSrc = themeSwitch.getAttribute('src');
-    if (themeSwitchСurrentSrc === 'img/dark-mode.png') {
+    if (darkTheme) {
       themeSwitch.setAttribute('src', 'img/dark-mode light.png');
+
+      if (soundSwitchCurrentSrc === 'img/light-sound-on.png') {
+        soundSwitch.setAttribute('src', 'img/dark-sound-on.png');
+      } else if (soundSwitchCurrentSrc === 'img/light-sound-off.png') {
+        soundSwitch.setAttribute('src', 'img/dark-sound-off.png');
+      }
     } else {
       themeSwitch.setAttribute('src', 'img/dark-mode.png');
-    }
 
-    const soundSwitchСurrentSrc = soundSwitch.getAttribute('src');
-    if (soundSwitchСurrentSrc === 'img/light-sound-on.png') {
-      soundSwitch.setAttribute('src', 'img/dark-sound-on.png');
-    } else {
-      soundSwitch.setAttribute('src', 'img/light-sound-on.png');
+      if (soundSwitchCurrentSrc === 'img/dark-sound-on.png') {
+        soundSwitch.setAttribute('src', 'img/light-sound-on.png');
+      } else if (soundSwitchCurrentSrc === 'img/dark-sound-off.png') {
+        soundSwitch.setAttribute('src', 'img/light-sound-off.png');
+      }
     }
   });
 }

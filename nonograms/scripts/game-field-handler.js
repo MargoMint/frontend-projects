@@ -1,6 +1,7 @@
 import { getPatternArr }  from "./game-field-builder.js";
 import { createElement } from "./page-builder.js";
 import { createTimer, stopTimer } from "./timer.js";
+import { winSound } from "./sound-effects.js";
 
 export function handleClick(gameState, x, y) {
   let currentPattern = getPatternArr(gameState);
@@ -58,6 +59,8 @@ function rotateMatrixRight(matrix) {
 }
 
 export function showCongratMessage(gameState) {
+  winSound();
+
   const congratMessage = createElement({
     tag: 'p',
     text: `You have solved the nonogram in ${gameState.timerFinishedTime} seconds!`,

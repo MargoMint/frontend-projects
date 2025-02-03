@@ -1,5 +1,6 @@
 import { createElement } from "./page-builder.js";
 import { handleClick } from './game-field-handler.js';
+import { clickSound } from "./sound-effects.js";
 
 export function getAllPattern() {
   const allPatterns = {
@@ -188,6 +189,8 @@ export function gameFieldBuilder(gameState) {
           }
 
           gameCell.addEventListener('click', (cell) => {
+            clickSound();
+            
             if(gameState.isFieldEnable){
               cell.target.classList.toggle('game__cell--active');
             }
