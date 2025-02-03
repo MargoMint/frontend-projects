@@ -1,0 +1,291 @@
+@import url('https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap');
+@import 'colors.scss';
+@import 'media.scss';
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.game {
+  font-family: "Silkscreen", serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 16px;
+  padding: 90px 20px 0;
+  &__title {
+    display: none;
+  }
+  &__theme-switch,
+  &__sound-switch {
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+  }
+  &__timer {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: $light-primary-color;
+  }
+  &__congrat {
+    font-size: 20px;
+    min-height: 20px;
+    text-align: center;
+    margin-bottom: 10px;
+    &-message {
+      font-size: 16px;
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+      &--visible {
+        visibility: visible;
+        opacity: 1;
+      }
+    }
+  }
+  &__field {
+    display: grid;
+    gap: 1px;
+    grid-template-columns: minmax(40px, auto) repeat(5, 40px);
+    grid-template-rows: minmax(40px, auto) repeat(5, 40px);
+    justify-content: center;
+    &_medium {
+      grid-template-columns: minmax(30px, auto) repeat(5, 30px);
+      grid-template-rows: minmax(30px, auto) repeat(5, 30px);
+    }
+    &_hard {
+      grid-template-columns: minmax(25px, auto) repeat(5, 25px);
+      grid-template-rows: minmax(25px, auto) repeat(5, 25px);
+    }
+    &-empty-corner {
+      grid-column: 1;
+      grid-row: 1;
+    }
+  }
+  &__btn {
+    line-height: 120%;
+    font-family: "Silkscreen", serif;
+    font-size: 16px;
+    background-color: $light-primary-color;
+    color: $dark-text-color;
+    border: none;
+    outline: 2px solid $outline-light-color;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.4s background-color;
+    &:hover {
+      background-color: $dark-primary-color;
+    }
+    &-random {
+      font-size: 12px;
+    }
+  }
+  &__hint {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    color: $light-text-color;
+    background-color: #c3c3c362;
+    &-top {
+      grid-row: 1;
+      justify-content: center;
+      align-items: end;
+      outline: 1px solid $outline-light-color;
+      border-bottom: 1px solid;
+      padding-bottom: 5px;
+      border-radius: 8px 8px 0 0;
+      white-space: pre-line;
+      &:nth-child(5n + 1) {
+        border-right: 1.5px solid $dark-bg-color;
+      }
+    }
+    &-left {
+      grid-column: 1;
+      justify-content: right;
+      outline: 1px solid $outline-light-color;
+      border-right: 1px solid;
+      padding-right: 5px;
+      border-radius: 8px 0 0 8px;
+      &:nth-child(5n + 1) {
+        border-bottom: 1.5px solid $dark-bg-color;
+      }
+    }
+  }
+  &__cell {
+    position: relative;
+    background-color: $dark-text-color;
+    outline: 1px solid $outline-light-color;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    &--active {
+      background-color: $light-text-color;
+    }
+    &--cross {
+      &::before,
+      &::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 60%;
+        height: 2px;
+        background-color: red/* $light-text-color */;
+      }
+      &::before {
+        transform: translate(-50%, -50%) rotate(45deg);
+      }
+      &::after {
+        transform: translate(-50%, -50%) rotate(-45deg);
+      }
+      }
+    &_medium {
+      width: 30px;
+      height: 30px;
+    }
+    &_hard {
+      width: 25px;
+      height: 25px;
+    }
+  }
+  &__controls {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 20px;
+  }
+  &__difficulty,
+  &__template {
+    padding: 8px;
+    border-radius: 8px;
+    font-family: "Silkscreen", serif;
+    font-size: 12px;
+  }
+  &__settings {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 50px;
+  }
+  &__high-scores {
+    margin-top: 40px;
+    min-width: 350px;
+    border: 1px solid $light-text-color;
+    border-radius: 8px;
+    background-color: $dark-text-color;
+    overflow: hidden;
+    &-title {
+      text-align: center;
+      font-size: 18px;
+      font-weight: 700;
+      margin: 6px 0;
+      color: $light-text-color;
+    }
+    &-header {
+      display: flex;
+      background-color: $dark-text-color;
+      padding: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      border-bottom: 1px solid #ccc;
+      &-item {
+        color: #302f2f;
+        flex: 1;
+        text-align: center;
+      }
+    }
+    &-toggle {
+      font-family: "Silkscreen", serif;
+      display: block;
+      width: 100%;
+      padding: 8px;
+      font-size: 12px;
+      text-align: center;
+      border: none;
+      border-top: 1px solid #ccc;
+      background-color: #e1e1e188;
+      cursor: pointer;
+      &:hover {
+        background-color: #e0e0e0;
+      }
+    }
+    .hidden {
+      display: none;
+    }
+    &-row {
+      display: flex;
+      padding: 6px;
+      border-bottom: 1px solid #ccc;
+      &:last-child {
+        border-bottom: none;
+      }
+      &-item {
+        flex: 1;
+        text-align: center;
+        color: #555;
+        font-size: 14px;
+      }
+    }
+  }
+}
+
+body.dark-theme {
+  background-color: $dark-bg-color;
+  color: #ffffff;
+  .game {
+    &__timer {
+      color: $dark-primary-color;
+    }
+    &__btn {
+      background-color: $dark-primary-color;
+      color: $light-text-color;
+      outline: 2px solid $outline-dark-color;
+      &:hover {
+        background-color: $light-primary-color;
+      }
+    }
+    &__difficulty,
+    &__template {
+      color: $dark-text-color;
+      background-color: transparent;
+      option {
+        background-color: $dark-bg-color;
+        color: $dark-text-color;
+      }
+    }
+    &__hint {
+      background-color: #ccc;
+    }
+    &__high-scores {
+      border: 1px solid #848484;
+      background-color: $dark-bg-color;
+      &-title {
+        color: $dark-text-color;
+      }
+      &-header {
+        background-color: $dark-bg-color;
+        &-item {
+          color: $dark-text-color;
+        }
+      }
+      &-toggle {
+        color: $dark-text-color;
+        background-color: #272727;
+        &:hover {
+          background-color: #3d3d3d;
+        }
+      }
+      &-row {
+        border-bottom: 1px solid #ccc;
+        &-item {
+          color: #cacaca;
+        }
+      }
+    }
+  }
+}
