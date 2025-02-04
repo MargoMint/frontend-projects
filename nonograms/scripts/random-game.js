@@ -1,5 +1,6 @@
-import { getAllPattern, gameFieldBuilder } from "./game-field-builder.js";
-import { createElement } from "./page-builder.js";
+import { getAllPattern, gameFieldBuilder } from './game-field-builder.js';
+import { createElement } from './page-builder.js';
+import { clearTimer } from './timer.js';
 
 export function randomGame(gameState) {
   const randomGameButton = document.querySelector('.game__btn-random');
@@ -22,7 +23,7 @@ export function randomGame(gameState) {
 
     const templatesForLvl = Object.keys(allPatterns[gameState.gameLevel]);
     templateSelector.innerHTML = '';
-    templatesForLvl.forEach(pattern => {
+    templatesForLvl.forEach((pattern) => {
       createElement({
         tag: 'option',
         text: pattern,
@@ -31,9 +32,10 @@ export function randomGame(gameState) {
     });
 
     difficultyDropdown.value = gameState.gameLevel;
-    templateSelector.value = gameState.patternName; 
-
+    templateSelector.value = gameState.patternName;
+    gameState.isGameStarted = false;
+    gameState.clickedFieldPoints = [];
+    clearTimer(gameState);
     gameFieldBuilder(gameState);
   });
 }
-

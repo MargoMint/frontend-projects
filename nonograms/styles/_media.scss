@@ -1,5 +1,11 @@
-@media (max-width: 465px) {
+@media (max-width: 530px) {
   .game {
+    &__hint {
+      font-size: 14px !important;
+      &-left {
+        padding-right: 0 !important;
+      }
+    }
     padding: 20px 20px 0 !important;
     &__controls,
     &__settings {

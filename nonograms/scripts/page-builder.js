@@ -1,11 +1,10 @@
 import { showScores } from './show-scores.js';
 import { getPatternNames, gameFieldBuilder } from './game-field-builder.js';
-import { stopTimer, timerValueForLocalStorage } from './timer.js';
+import { stopTimer, clearTimer } from './timer.js';
 import { toggleSolution } from './show-solution.js';
 import { resetGame } from './reset-game.js';
 import { saveGame } from './save-game.js';
 import { continueGame } from './continue-game.js';
-
 
 export function createElement(options) {
   const { tag = 'div', text = '', parent, classes = [] } = options;
@@ -40,7 +39,7 @@ export function createPage(gameState) {
     parent: gameContainer,
     classes: ['game__settings'],
   });
-  
+
   const themeSwitcher = createElement({
     tag: 'img',
     parent: settingsContainer,
@@ -71,7 +70,7 @@ export function createPage(gameState) {
   });
 
   const templatesForLvl = getPatternNames(gameState);
-  
+
   templatesForLvl.forEach((text, i) => {
     createElement({
       tag: 'option',
@@ -103,15 +102,14 @@ export function createPage(gameState) {
   });
 
   const congratContainer = createElement({
-  tag: 'div',
-  parent: gameContainer,
-  classes: ['game__congrat'],
-});
+    tag: 'div',
+    parent: gameContainer,
+    classes: ['game__congrat'],
+  });
 
   gameFieldBuilder(gameState);
 
   difficultyDropdown.addEventListener('change', (event) => {
-    
     gameState.isFieldEnable = true;
     gameState.isGameStarted = false;
     gameState.timerFinishedTime = 0;
@@ -130,9 +128,9 @@ export function createPage(gameState) {
 
     gameState.patternName = templatesForLvl[0];
 
-    stopTimer(gameState);
-    gameFieldBuilder(gameState);
+    clearTimer(gameState);
 
+    gameFieldBuilder(gameState);
     const congratMessage = document.querySelector('.game__congrat-message');
     if (congratMessage) {
       congratMessage.classList.remove('game__congrat-message--visible');
@@ -146,9 +144,9 @@ export function createPage(gameState) {
     gameState.isSolutionShown = false;
     gameState.timerFinishedTime = 0;
     gameState.clickedFieldPoints = [];
-    stopTimer(gameState);
+    clearTimer(gameState);
     gameFieldBuilder(gameState);
-    
+
     const congratMessage = document.querySelector('.game__congrat-message');
     if (congratMessage) {
       congratMessage.classList.remove('game__congrat-message--visible');
@@ -241,9 +239,8 @@ export function createPage(gameState) {
     parent: highScoresContainer,
     classes: ['game__high-scores-body', 'hidden'],
   });
-  
+
   showScores();
-  
 }
 
 export function createHighScoresRow() {
@@ -262,7 +259,7 @@ export function createHighScoresRow() {
       { text: item.gameLevel },
       { text: item.timerFinishedTime },
     ];
-  
+
     const highScoresRowItems = [];
     highScoresRowConfig.forEach(({ text }) => {
       const highScoresRowItem = createElement({
@@ -275,4 +272,3 @@ export function createHighScoresRow() {
     });
   });
 }
-

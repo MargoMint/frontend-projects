@@ -1,5 +1,5 @@
-import { stopTimer } from "./timer.js";
-import { gameFieldBuilder } from "./game-field-builder.js";
+import { stopTimer } from './timer.js';
+import { gameFieldBuilder } from './game-field-builder.js';
 
 export function toggleSolution(gameState) {
   if (gameState.isSolutionShown) {

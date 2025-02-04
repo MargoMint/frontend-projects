@@ -1,8 +1,7 @@
 import { createPage } from './page-builder.js';
 import { changeTheme } from './theme-change.js';
-import { randomGame } from "./random-game.js";
+import { randomGame } from './random-game.js';
 import { soundSwitch } from './sound-effects.js';
-
 
 export let gameState = {
   clickedFieldPoints: [],
@@ -15,7 +14,6 @@ export let gameState = {
   patternName: 'castle',
   gameLevel: 'easy',
 };
-
 
 createPage(gameState);
 changeTheme();

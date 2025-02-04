@@ -5,10 +5,16 @@ export function soundSwitch(gameState) {
     const soundSwitchСurrentSrc = soundSwitch.getAttribute('src');
 
     if (soundSwitchСurrentSrc.includes('sound-on')) {
-      soundSwitch.setAttribute('src', soundSwitchСurrentSrc.replace('sound-on', 'sound-off'));
+      soundSwitch.setAttribute(
+        'src',
+        soundSwitchСurrentSrc.replace('sound-on', 'sound-off')
+      );
       gameState.isSoundOn = false;
     } else {
-      soundSwitch.setAttribute('src', soundSwitchСurrentSrc.replace('sound-off', 'sound-on'));
+      soundSwitch.setAttribute(
+        'src',
+        soundSwitchСurrentSrc.replace('sound-off', 'sound-on')
+      );
       gameState.isSoundOn = true;
     }
   });

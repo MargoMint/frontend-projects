@@ -1,8 +1,8 @@
-import { getPatternArr }  from "./game-field-builder.js";
-import { createElement, createHighScoresRow } from "./page-builder.js";
-import { updateTimer, stopTimer } from "./timer.js";
-import { winSound } from "./sound-effects.js";
-import { saveHighScore } from "./save-high-score.js";
+import { getPatternArr } from './game-field-builder.js';
+import { createElement, createHighScoresRow } from './page-builder.js';
+import { updateTimer, stopTimer } from './timer.js';
+import { winSound } from './sound-effects.js';
+import { saveHighScore } from './save-high-score.js';
 
 export function handleClick(gameState, x, y, i) {
   let currentPattern = getPatternArr(gameState);
@@ -14,7 +14,10 @@ export function handleClick(gameState, x, y, i) {
   }
 
   if (x >= 0 && y >= 0 && x < length && y < length) {
-    if (gameState.clickedFieldPoints[y][i] === 0 || gameState.clickedFieldPoints[y][i] === 2) {
+    if (
+      gameState.clickedFieldPoints[y][i] === 0 ||
+      gameState.clickedFieldPoints[y][i] === 2
+    ) {
       gameState.clickedFieldPoints[y][i] = 1;
     } else {
       gameState.clickedFieldPoints[y][i] = 0;
@@ -34,7 +37,7 @@ export function handleClick(gameState, x, y, i) {
         }
       }
     }
-    
+
     gameState.isGameStarted = false;
     gameState.isFieldEnable = false;
 
@@ -46,7 +49,7 @@ export function handleClick(gameState, x, y, i) {
 
     createHighScoresRow();
   }
-  
+
   console.log(`currentPattern ${currentPattern}`);
   console.log(`gameState.clickedFieldPoints ${gameState.clickedFieldPoints}`);
 }
@@ -56,15 +59,8 @@ function arraysAreEqual(arr1, arr2) {
   for (let i = 0; i < arr1.length; i++) {
     if (arr1[i].length !== arr2[i].length) return false;
     for (let j = 0; j < arr1[i].length; j++) {
-      if (arr2[i][j] === 1 && arr1[i][j] !== 1) return false; // В `arr2` есть 1, но в `arr1` нет
+      if (arr2[i][j] === 1 && arr1[i][j] !== 1) return false;
       if (arr2[i][j] === 0 && arr1[i][j] === 1) return false;
-
-      /* if (arr1[i][j] === 2) continue;
-      if (arr1[i][j] !== arr2[i][j]){
-        return false;
-      }else if (arr1[i][j] === 2) {
-        continue;
-      } */
     }
   }
   return true;
