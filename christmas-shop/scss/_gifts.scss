@@ -1,0 +1,93 @@
+.gifts {
+    border-radius: 1.25em;
+    background-image: url('../img/bg-garland.png');
+    background-position: top center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-color: $primary-color;
+    &__container {
+        padding: 0 4.6em;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1.25em;
+    }
+    &__title {
+        max-width: 26.625em;
+        h1 {
+            font-weight: 600;
+            font-size: 2em;
+            line-height: 150%;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            text-align: center;
+            color: $static-white-color;
+        }
+    }
+    &__tabs {
+        display: inline-flex;
+        justify-content: center;
+        gap: 0.5em;
+        text-align: center;
+    }
+    &__tab {
+        cursor: pointer;
+        padding: 1em 1.67em;
+        border-radius: 0.75em;
+        font-weight: 600;
+        font-size: 0.75em;
+        line-height: 130%;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: $static-white-color;
+        transition: 0.4s all;
+        &_active {
+            background-color: $static-white20-color;
+            cursor: default;
+        }
+    }
+    &__cards {
+        display: grid;
+        justify-content: center;
+        gap: 0.75em;
+        grid-template-rows: 342px;
+        grid-auto-rows: 342px;
+        grid-template-columns: repeat(auto-fit, 310px);
+        &_large {
+            display: grid;
+            grid-template-columns: repeat(4, 310px);
+            grid-template-rows: repeat(3, 342px);
+            grid-auto-rows: 342px;
+        }
+    }
+}
+.header__item-link_active {
+    cursor: default;
+    color: $primary-color;
+    background-color: $primary10-color;
+}
+
+.scroll-top {
+    display: flex;
+    border: 1px solid $primary-color;
+    background-color: $static-white-color;
+    border-radius: 50%;
+    width: 56px;
+    height: 56px;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    bottom: 8px;
+    right: 8px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.5s;
+    svg {
+        color: $primary-color;
+    }
+}
+.scroll-top.active {
+    pointer-events: auto;
+    opacity: 1;
+}

@@ -1,0 +1,75 @@
+.best-gifts {
+    @include background-styles;
+    &__container {
+        padding: 0 4.6em;
+    }
+    &__header {
+        height: 4.5em;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 0.75em;
+    }
+    &__caption {
+        color: $static-white-color;
+    }
+    &__title {
+        color: $static-white-color;
+    }
+    &__wrapper {
+        margin-top: 1.25em;
+    }
+    &__card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        border-radius: 1.25em;
+        background-color: $content-background-color;
+        transition: 0.5s color;
+        &-container {
+            width: 19.375em;
+            height: 14.375em;
+            img {
+                height: 100%;
+            }
+        }
+        &-content {
+            height: 7em;
+            border-radius: 1.25em;
+            padding: 1.25em;
+            background-color: $static-white-color;
+            .title-h4 {
+                font-weight: 600;
+                font-size: 0.75em;
+                line-height: 130%;
+                letter-spacing: 0.05em;
+                text-transform: uppercase;
+                margin-bottom: 0.8em;
+                &_purple {
+                    color: $tag-purple-color;
+                }
+                &_green {
+                    color: $tag-green-color;
+                }
+                &_pink {
+                    color: $tag-pink-color;
+                }
+            }
+            h3 {
+                font-weight: 600;
+                font-size: 1em;
+                line-height: 152%;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                color: $dark-color;
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+                transition: 0.5s color;
+            }
+        }
+    }
+}

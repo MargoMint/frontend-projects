@@ -1,4 +1,4 @@
-import { timerValueForLocalStorage } from "./timer.js";
+import { timerValueForLocalStorage } from './timer.js';
 
 export function saveGame(gameState) {
   timerValueForLocalStorage(gameState);

@@ -48,7 +48,7 @@
   }
   &__field {
     display: grid;
-    gap: 1px;
+    gap: 0.8px;
     grid-template-columns: minmax(40px, auto) repeat(5, 40px);
     grid-template-rows: minmax(40px, auto) repeat(5, 40px);
     justify-content: center;
@@ -57,8 +57,8 @@
       grid-template-rows: minmax(30px, auto) repeat(5, 30px);
     }
     &_hard {
-      grid-template-columns: minmax(25px, auto) repeat(5, 25px);
-      grid-template-rows: minmax(25px, auto) repeat(5, 25px);
+      grid-template-columns: minmax(20px, auto) repeat(5, 20px);
+      grid-template-rows: minmax(20px, auto) repeat(5, 20px);
     }
     &-empty-corner {
       grid-column: 1;
@@ -149,8 +149,8 @@
       height: 30px;
     }
     &_hard {
-      width: 25px;
-      height: 25px;
+      width: 20px;
+      height: 20px;
     }
   }
   &__controls {

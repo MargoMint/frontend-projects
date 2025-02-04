@@ -8,8 +8,12 @@ export function saveHighScore(gameState) {
   });
 
   highScores.sort((a, b) => {
-    const timeA = a.timerFinishedTime.split(':').reduce((acc, time) => (60 * acc) + +time);
-    const timeB = b.timerFinishedTime.split(':').reduce((acc, time) => (60 * acc) + +time);
+    const timeA = a.timerFinishedTime
+      .split(':')
+      .reduce((acc, time) => 60 * acc + +time);
+    const timeB = b.timerFinishedTime
+      .split(':')
+      .reduce((acc, time) => 60 * acc + +time);
     return timeA - timeB;
   });
 
