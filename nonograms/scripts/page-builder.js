@@ -181,7 +181,9 @@ export function createPage(gameState) {
   });
 
   controlsButtons[1].addEventListener('click', () => {
-    saveGame(gameState);
+    if (!gameState.isSolutionShown) {
+      saveGame(gameState);
+    }
   });
 
   controlsButtons[2].addEventListener('click', () => {

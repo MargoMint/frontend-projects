@@ -17,7 +17,7 @@ export function saveHighScore(gameState) {
     return timeA - timeB;
   });
 
-  const topScores = highScores.slice(0, 5);
+  const recentScores = highScores.slice(0, 5);
 
-  localStorage.setItem('highScores', JSON.stringify(topScores));
+  localStorage.setItem('highScores', JSON.stringify(recentScores));
 }
