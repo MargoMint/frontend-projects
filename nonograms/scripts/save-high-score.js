@@ -1,7 +1,16 @@
 export function saveHighScore(gameState) {
-  const highScores = JSON.parse(localStorage.getItem('highScores')) || [];
+  let highScores = JSON.parse(localStorage.getItem('highScores')) || [];
+  
+  if (highScores.length > 4) {
+    highScores = highScores.filter(elem => elem.sequenceNumber !== 0);
+
+    highScores.forEach(item => {
+      item.sequenceNumber--;
+    });
+  }
 
   highScores.push({
+    sequenceNumber: highScores.length,
     patternName: gameState.patternName,
     gameLevel: gameState.gameLevel,
     timerFinishedTime: gameState.timerFinishedTime,
@@ -17,7 +26,5 @@ export function saveHighScore(gameState) {
     return timeA - timeB;
   });
 
-  const recentScores = highScores.slice(0, 5);
-
-  localStorage.setItem('highScores', JSON.stringify(recentScores));
+  localStorage.setItem('highScores', JSON.stringify(highScores));
 }
