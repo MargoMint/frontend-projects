@@ -1,6 +1,7 @@
 import { createElement } from './page-builder.js';
 import { handleClick } from './game-field-handler.js';
 import { clickSound } from './sound-effects.js';
+import { updateTimer } from './timer.js';
 
 export function getAllPattern() {
   const allPatterns = {
@@ -291,11 +292,19 @@ export function gameFieldBuilder(gameState) {
             clickSound(gameState);
             event.preventDefault();
 
+            if (!gameState.isGameStarted && gameState.isFieldEnable) {
+              gameState.isGameStarted = true;
+              updateTimer(gameState);
+            }
+
             if (gameState.isFieldEnable) {
-              if (!gameCell.classList.contains('game__cell--active')) {
+              if (gameCell.classList.contains('game__cell--active')) {
+                gameCell.classList.remove('game__cell--active');
+                gameCell.classList.add('game__cell--cross');
+              } else {
                 gameCell.classList.toggle('game__cell--cross');
               }
-
+  
               if (gameState.clickedFieldPoints[y][i] === 2) {
                 gameState.clickedFieldPoints[y][i] = 0;
               } else {
