@@ -1,14 +1,5 @@
 import './news.css';
-
-interface NewsItem {
-    urlToImage: string;
-    author: string;
-    source: { name: string };
-    publishedAt: string;
-    title: string;
-    description: string;
-    url: string;
-}
+import { NewsItem } from '../../models/types';
 
 class News {
     public draw(data: NewsItem[]): void {

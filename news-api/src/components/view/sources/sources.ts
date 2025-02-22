@@ -1,12 +1,8 @@
 import './sources.css';
-
-interface SourceItem {
-    name: string;
-    id: string;
-}
+import { Source } from '../../models/types';
 
 class Sources {
-    public draw(data: SourceItem[]): void {
+    public draw(data: Source[]): void {
         const fragment = document.createDocumentFragment();
         const sourceItemTemp = document.querySelector<HTMLTemplateElement>('#sourceItemTemp');
 
