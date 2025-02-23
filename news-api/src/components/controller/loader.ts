@@ -1,3 +1,5 @@
+import { ApiResponse } from '../models/types';
+
 enum HttpMethod {
     GET = 'GET',
     POST = 'POST',
@@ -32,9 +34,9 @@ class Loader {
         return `${this.baseLink}${endpoint}?${params}`;
     }
 
-    public getResp(
+    public getResp<T extends ApiResponse>(
         { endpoint, options = {} }: RequestParams,
-        callback = (data: unknown) => {
+        callback = (data: T) => {
             void data;
             console.error('No callback for GET response');
         }
