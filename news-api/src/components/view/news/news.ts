@@ -1,5 +1,6 @@
 import './news.css';
 import { NewsItem } from '../../models/types';
+import newsPlaceholder from '../../img/news_placeholder.jpg';
 
 class News {
     public draw(data: NewsItem[]): void {
@@ -16,7 +17,7 @@ class News {
 
             newsClone
                 .querySelector('.news__meta-photo')
-                ?.setAttribute('style', `background-image: url(${item.urlToImage || 'img/news_placeholder.jpg'})`);
+                ?.setAttribute('style', `background-image: url(${item.urlToImage || newsPlaceholder})`);
             newsClone.querySelector('.news__meta-author')!.textContent = item.author || item.source.name;
             newsClone.querySelector('.news__meta-date')!.textContent = item.publishedAt
                 .slice(0, 10)
