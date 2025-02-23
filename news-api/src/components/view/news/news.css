@@ -121,6 +121,10 @@
     left: 0%;
 }
 
+.hidden {
+    display: none;
+}
+
 @media (min-width: 640px) {
     .news__item {
         flex-direction: row;
@@ -164,3 +168,4 @@
         padding-left: 25px;
     }
 }
+
