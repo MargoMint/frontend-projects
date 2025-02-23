@@ -16,8 +16,16 @@ header h1 {
 footer {
     height: 100px;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+}
+.container-info {
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    color: #444;
+    gap: 8px;
 }
 footer .copyright {
     font-size: 14px;
@@ -26,6 +34,11 @@ footer .copyright {
 }
 footer .copyright a {
     color: #444;
+}
+.footer__img {
+    display: block;
+    width: 25px;
+    height: 25px;
 }
 footer .copyright a:hover {
     color: #555;
