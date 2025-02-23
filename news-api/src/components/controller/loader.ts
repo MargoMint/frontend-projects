@@ -43,9 +43,9 @@ class Loader {
     ): void {
         fetch(this.makeUrl(endpoint, options), { method: HttpMethod.GET })
             .then(this.errorHandler)
-            .then((res) => res.json() as Promise<T>)
+            .then((res: Response) => res.json())
             .then(callback)
-            .catch((err: unknown) => console.error(err));
+            .catch((err: Error) => console.error(err));
     }
 }
 
