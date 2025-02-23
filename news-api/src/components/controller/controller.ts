@@ -1,5 +1,5 @@
 import AppLoader from './appLoader';
-import { ApiResponse } from '../models/types';
+import { ApiResponse, Endpoint } from '../models/types';
 
 type Callback<T> = (data: T) => void;
 
@@ -10,7 +10,7 @@ class AppController extends AppLoader {
     public getSources(callback: Callback<SourcesResponse>): void {
         super.getResp<SourcesResponse>(
             {
-                endpoint: 'sources',
+                endpoint: Endpoint.SOURCES,
             },
             callback
         );
@@ -29,7 +29,7 @@ class AppController extends AppLoader {
                     newsContainer.setAttribute('data-source', sourceId);
                     super.getResp<NewsResponse>(
                         {
-                            endpoint: 'everything',
+                            endpoint: Endpoint.EVERYTHING,
                             options: {
                                 sources: sourceId,
                             },

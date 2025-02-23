@@ -1,19 +1,24 @@
 export interface Source {
-  name: string;
-  id: string;
+    readonly name: string;
+    readonly id: string;
 }
 
 export interface NewsItem {
-  urlToImage: string;
-  author: string;
-  source: Source;
-  publishedAt: string;
-  title: string;
-  description: string;
-  url: string;
+    readonly urlToImage: string;
+    readonly author: string;
+    readonly source: Source;
+    readonly publishedAt: string;
+    readonly title: string;
+    readonly description: string;
+    readonly url: string;
 }
 
 export interface ApiResponse {
-  articles?: NewsItem[];
-  sources?: Source[];
+    readonly articles?: NewsItem[];
+    readonly sources?: Source[];
+}
+
+export enum Endpoint {
+    SOURCES = 'sources',
+    EVERYTHING = 'everything',
 }
