@@ -1,8 +1,9 @@
 .page__options-item {
   position: relative;
 
-  display: flex;
-  gap: 6px;
+  display: grid;
+  grid-template-columns: min-content auto minmax(50px, 100px) min-content;
+  gap: 8px;
   align-items: center;
 
   margin-bottom: 6px;
@@ -35,5 +36,9 @@
     padding: 2px 4px;
     border-radius: 4px;
     background-color: transparent;
+  }
+
+  &-title {
+    flex-grow: 1;
   }
 }
