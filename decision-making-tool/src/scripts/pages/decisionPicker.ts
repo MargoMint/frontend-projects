@@ -10,7 +10,7 @@ export function renderDecisionPicker(): void {
   const backButton = createButton({
     text: 'Back',
     classNames: ['btn-back'],
-    onClick: () => (window.location.hash = '#list-options'),
+    onClick: () => (window.location.hash = '#/'),
   });
 
   let isSoundOn = true;

@@ -7,7 +7,7 @@ export function renderErrorPage(): void {
   const button = createElement('button', {
     textContent: 'Back',
     events: {
-      click: () => (window.location.hash = '#list-options'),
+      click: () => (window.location.hash = '#/'),
     },
   });
   renderPage('Error Page', [message, button]);
