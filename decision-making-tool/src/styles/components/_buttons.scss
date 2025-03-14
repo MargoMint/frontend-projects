@@ -1,0 +1,64 @@
+.btn {
+  @include button-base;
+
+  &-add {
+    grid-area: add;
+  }
+
+  &-paste {
+    grid-area: paste;
+  }
+
+  &-clear {
+    grid-area: clear;
+  }
+
+  &-save {
+    grid-area: save;
+  }
+
+  &-load {
+    grid-area: load;
+  }
+
+  &-start {
+    grid-area: start;
+  }
+
+  &-back {
+    grid-area: back;
+  }
+
+  &-sound {
+    grid-area: sound;
+  }
+
+  &-pick {
+    grid-area: pick;
+  }
+}
+
+.btn.btn-delete {
+  margin-bottom: 0;
+  margin-left: 2px;
+  padding: 6px 8px;
+  border-radius: 2px;
+
+  font-size: 10px;
+  font-weight: 700;
+  color: $primary-color;
+
+  background: #f1f1f1;
+
+  transition: 0.3s all ease-in;
+
+  &::before {
+    content: none;
+  }
+
+  &:hover {
+    transform: none;
+    color: $white-color;
+    background-color: #393939;
+  }
+}

@@ -1,0 +1,39 @@
+.page__options-item {
+  position: relative;
+
+  display: flex;
+  gap: 6px;
+  align-items: center;
+
+  margin-bottom: 6px;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+
+  background-color: $white-color;
+
+  &::before {
+    content: '';
+
+    position: absolute;
+    z-index: -1;
+    inset: -3px;
+
+    border-radius: 8px;
+
+    background: linear-gradient(90deg, #2c2c2c, #1b1b1b);
+  }
+
+  &-label {
+    min-width: 30px;
+    font-weight: 700;
+    color: $primary-color;
+  }
+
+  &-title,
+  &-weight {
+    padding: 2px 4px;
+    border-radius: 4px;
+    background-color: transparent;
+  }
+}

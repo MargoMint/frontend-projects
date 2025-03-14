@@ -4,7 +4,7 @@ import { createButton } from '../utils/create-button';
 
 export function renderDecisionPicker(): void {
   const buttonContainer = createElement('div', {
-    classNames: ['page__btn-container'],
+    classNames: ['page2__btn-container'],
   });
 
   const backButton = createButton({
