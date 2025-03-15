@@ -24,20 +24,21 @@ export function createOption(
   const titleInput = createElement('input', {
     classNames: ['page__options-item-title'],
     attributes: {
-      id: `option-${id}`,
+      id: `option-${id}-title`,
       value: title,
       placeholder: 'Title',
-      name: 'title',
+      name: `title-${id}`,
     },
   });
 
   const weightInput = createElement('input', {
     classNames: ['page__options-item-weight'],
     attributes: {
+      id: `option-${id}-weight`,
       type: 'number',
       value: weight.toString(),
       placeholder: 'Weight',
-      name: 'weight',
+      name: 'weight-${id}',
     },
   });
 

@@ -1,9 +1,11 @@
-@import url('utils/variables');
-@import url('utils/mixins');
-@import url('components/option');
-@import url('components/buttons');
-@import url('components/pages');
-@import url('media');
+@import 'utils/variables.scss';
+@import 'utils/mixins.scss';
+@import 'components/option.scss';
+@import 'components/buttons.scss';
+@import 'components/pages.scss';
+@import 'components/modal-error.scss';
+@import 'media.scss';
+
 
 * {
   box-sizing: border-box;
@@ -38,4 +40,8 @@ h4,
 h5,
 h6 {
   font-weight: inherit;
+}
+
+.no-scroll {
+  overflow: hidden;
 }

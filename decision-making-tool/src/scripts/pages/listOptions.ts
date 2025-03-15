@@ -6,6 +6,15 @@ import {
   renderOptions,
   addOption,
 } from '../utils/option-manager';
+import type { OptionsState } from '../utils/option-manager';
+import { createModal } from '../utils/modal';
+
+function canStart(state: OptionsState): boolean {
+  const validOptions = state.options.filter(
+    (opt) => opt.title && opt.weight > 0,
+  );
+  return validOptions.length >= 2;
+}
 
 export function renderListOptions(): void {
   const optionsList = createElement('ul', {
@@ -54,7 +63,24 @@ export function renderListOptions(): void {
     start: createButton({
       text: 'Start',
       classNames: ['btn-start'],
-      onClick: () => (window.location.hash = '#decision-picker'),
+      onClick: () => {
+        if (canStart(state)) {
+          window.location.hash = '#decision-picker';
+        } else {
+          const modal = createModal(
+            'Please add at least 2 valid options. An option is considered valid if its title is not empty and its weight is greater than 0',
+            () => {
+              const modalParent = modal.parentElement;
+              if (modalParent) {
+                modalParent.removeChild(modal);
+              }
+              document.body.classList.remove('no-scroll');
+            },
+          );
+          document.body.classList.add('no-scroll');
+          document.body.appendChild(modal);
+        }
+      },
     }),
   };
 
