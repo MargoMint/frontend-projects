@@ -1,6 +1,8 @@
 import { renderPage } from '../utils/render-page';
 import { createElement } from '../utils/create-element';
 import { createButton } from '../utils/create-button';
+import { createWheel } from '../utils/wheel';
+import { loadOptionsState } from '../utils/option-manager';
 
 export function renderDecisionPicker(): void {
   const buttonContainer = createElement('div', {
@@ -37,13 +39,33 @@ export function renderDecisionPicker(): void {
     attributes: { type: 'number', min: '5', max: '30', value: '5' },
   });
 
+  durationInput.addEventListener('input', () => {
+    const value = parseInt(durationInput.value, 10);
+    if (value < 5 || value > 30) {
+      durationInput.setCustomValidity('Value must be between 5 and 30 seconds');
+    } else {
+      durationInput.setCustomValidity('');
+    }
+  });
+
   durationContainer.appendChild(durationLabel);
   durationContainer.appendChild(durationInput);
 
   const pickButton = createButton({
     text: 'Start picking',
     classNames: ['btn-pick'],
-    onClick: () => console.log('Picking started'),
+    onClick: () => {
+      const duration = parseInt(durationInput.value, 10);
+      if (duration >= 5 && duration <= 30) {
+        const spinDuration = Number(durationInput.value);
+        spinWheel(spinDuration);
+      }
+    },
+  });
+
+  const pickedOption = createElement('p', {
+    textContent: 'PRESS START BUTTON',
+    classNames: ['picked-option'],
   });
 
   buttonContainer.append(
@@ -54,6 +76,26 @@ export function renderDecisionPicker(): void {
   );
 
   const wheel = createElement('canvas', { classNames: ['page__wheel'] });
+  wheel.width = 500;
+  wheel.height = 500;
 
-  renderPage('Decision Making Tool', [buttonContainer, wheel]);
+  const options = loadOptionsState().options.filter(
+    (opt) => opt.title && opt.weight > 0,
+  );
+
+  const { spinWheel } = createWheel({
+    canvas: wheel,
+    options,
+    duration: Number(durationInput.value),
+    onSpinEnd: (option) => {
+      pickedOption.textContent = option.title;
+      setTimeout(() => pickedOption.classList.add('highlight'), 0);
+    },
+    onUpdate: (optionTitle) => {
+      pickedOption.textContent = optionTitle;
+      pickedOption.classList.remove('highlight');
+    },
+  });
+
+  renderPage('Decision Making Tool', [buttonContainer, pickedOption, wheel]);
 }

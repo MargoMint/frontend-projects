@@ -3,4 +3,11 @@
     padding: 10px 12px;
     font-size: 12px;
   }
+
+  .page {
+    &__wheel {
+      width: 400px;
+      height: 400px;
+    }
+  }
 }
