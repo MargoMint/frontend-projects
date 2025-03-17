@@ -1,14 +1,17 @@
 import { renderPage } from '../utils/render-page';
 import { createElement } from '../utils/create-element';
+import { createButton } from '../utils/create-button';
 
 export function renderErrorPage(): void {
-  const message = createElement('p', { textContent: 'Page not found.' });
-
-  const button = createElement('button', {
-    textContent: 'Back',
-    events: {
-      click: () => (window.location.hash = '#/'),
-    },
+  const message = createElement('p', {
+    textContent: 'Page not found',
+    classNames: ['error-message'],
   });
-  renderPage('Error Page', [message, button]);
+
+  const backButton = createButton({
+    text: 'Back',
+    classNames: ['btn-error-back'],
+    onClick: () => (window.location.hash = '#/'),
+  });
+  renderPage('', [message, backButton]);
 }

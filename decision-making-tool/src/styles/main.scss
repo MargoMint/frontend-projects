@@ -45,3 +45,13 @@ h6 {
 .no-scroll {
   overflow: hidden;
 }
+
+.error-message {
+  margin: 30px 0 50px;
+
+  font-size: 40px;
+  font-weight: 700;
+  color: #8b0000;
+  text-align: center;
+  text-transform: uppercase;
+}
