@@ -69,9 +69,11 @@
 }
 
 .btn.disabled {
-  background-color: #cccccce5;
-  color: #555555;
-  cursor: not-allowed;
   pointer-events: none;
+  cursor: not-allowed;
+
+  color: #555;
+
   opacity: 0.6;
+  background-color: #cccccce5;
 }
