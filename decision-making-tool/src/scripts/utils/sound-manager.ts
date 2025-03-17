@@ -1,6 +1,6 @@
 const SOUND_KEY = 'isSoundOn';
 
-const audio = new Audio('./src/assets/sounds/pick-sound.mp3');
+const audio = new Audio('./sounds/pick-sound.mp3');
 
 export function getSoundState(): boolean {
   const storedState = localStorage.getItem(SOUND_KEY);
