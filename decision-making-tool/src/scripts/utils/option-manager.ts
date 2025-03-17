@@ -14,10 +14,7 @@ export type OptionInputs = {
 const STORAGE_KEY = 'optionsState';
 
 export function createOptionsState(): OptionsState {
-  return {
-    options: [{ id: '1', title: '', weight: NaN }],
-    nextId: 2,
-  };
+  return loadOptionsState();
 }
 
 export function deleteOption(state: OptionsState, id: string): void {
@@ -52,14 +49,28 @@ export function renderOptions(
 }
 
 export function addOption(state: OptionsState): void {
-  state.options.push({ id: state.nextId.toString(), title: '', weight: NaN });
+  state.options.push({ id: `${state.nextId}`, title: '', weight: NaN });
   state.nextId++;
   saveOptionsState(state);
 }
 
 export function loadOptionsState(): OptionsState {
-  const savedState = localStorage.getItem(STORAGE_KEY);
-  return savedState ? JSON.parse(savedState) : { options: [], nextId: 1 };
+  const storedState = localStorage.getItem(STORAGE_KEY);
+  if (storedState) {
+    try {
+      const parsedState: OptionsState = JSON.parse(storedState);
+      return parsedState;
+    } catch (error) {
+      console.error('Error parsing stored options state:', error);
+    }
+  }
+  return { options: [{ id: '1', title: '', weight: NaN }], nextId: 2 };
+}
+
+export function clearOptions(state: OptionsState): void {
+  state.options = [];
+  state.nextId = 1;
+  saveOptionsState(state);
 }
 
 export function saveOptionsState(state: OptionsState): void {

@@ -3,6 +3,7 @@ import { createElement } from '../utils/create-element';
 import { createButton } from '../utils/create-button';
 import {
   createOptionsState,
+  clearOptions,
   renderOptions,
   addOption,
 } from '../utils/option-manager';
@@ -45,8 +46,7 @@ export function renderListOptions(): void {
       text: 'Clear list',
       classNames: ['btn-clear'],
       onClick: () => {
-        state.options = [];
-        state.nextId = 1;
+        clearOptions(state);
         renderOptions(state, optionsList);
       },
     }),
