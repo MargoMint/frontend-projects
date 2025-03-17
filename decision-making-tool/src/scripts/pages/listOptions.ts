@@ -9,6 +9,7 @@ import {
 } from '../utils/option-manager';
 import type { OptionsState } from '../utils/option-manager';
 import { createModal } from '../utils/modal';
+import { saveOptionsToFile, loadOptionsFromFile } from '../utils/file-manager';
 
 function canStart(state: OptionsState): boolean {
   const validOptions = state.options.filter(
@@ -53,12 +54,17 @@ export function renderListOptions(): void {
     saveList: createButton({
       text: 'Save list to JSON',
       classNames: ['btn-save'],
-      onClick: () => console.log('Save list clicked'),
+      onClick: () => saveOptionsToFile(state),
     }),
     loadList: createButton({
       text: 'Load list from JSON',
       classNames: ['btn-load'],
-      onClick: () => console.log('Load list clicked'),
+      onClick: () => {
+        loadOptionsFromFile(state, () => {
+          createOptionsState();
+          renderOptions(state, optionsList);
+        });
+      },
     }),
     start: createButton({
       text: 'Start',

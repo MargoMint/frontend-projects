@@ -79,9 +79,8 @@ export function renderDecisionPicker(): void {
   wheel.width = 500;
   wheel.height = 500;
 
-  const options = loadOptionsState().options.filter(
-    (opt) => opt.title && opt.weight > 0,
-  );
+  const state = loadOptionsState();
+  const options = state.options.filter((opt) => opt.title && opt.weight > 0);
 
   const { spinWheel } = createWheel({
     canvas: wheel,
