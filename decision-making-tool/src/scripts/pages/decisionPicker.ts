@@ -3,6 +3,11 @@ import { createElement } from '../utils/create-element';
 import { createButton } from '../utils/create-button';
 import { createWheel } from '../utils/wheel';
 import { loadOptionsState } from '../utils/option-manager';
+import {
+  getSoundState,
+  setSoundState,
+  playSound,
+} from '../utils/sound-manager';
 
 export function renderDecisionPicker(): void {
   const buttonContainer = createElement('div', {
@@ -15,12 +20,13 @@ export function renderDecisionPicker(): void {
     onClick: () => (window.location.hash = '#/'),
   });
 
-  let isSoundOn = true;
+  let isSoundOn = getSoundState();
   const soundButton = createButton({
-    text: 'Sound: On',
+    text: isSoundOn ? 'Sound: On' : 'Sound: Off',
     classNames: ['btn-sound'],
     onClick: () => {
       isSoundOn = !isSoundOn;
+      setSoundState(isSoundOn);
       soundButton.textContent = isSoundOn ? 'Sound: On' : 'Sound: Off';
     },
   });
@@ -88,6 +94,7 @@ export function renderDecisionPicker(): void {
     duration: Number(durationInput.value),
     onSpinEnd: (option) => {
       pickedOption.textContent = option.title;
+      playSound();
       setTimeout(() => pickedOption.classList.add('highlight'), 0);
     },
     onUpdate: (optionTitle) => {
