@@ -19,6 +19,9 @@ export function createOptionsState(): OptionsState {
 
 export function deleteOption(state: OptionsState, id: string): void {
   state.options = state.options.filter((option) => option.id !== id);
+  if (state.options.length === 0) {
+    state.nextId = 1;
+  }
   saveOptionsState(state);
 }
 
