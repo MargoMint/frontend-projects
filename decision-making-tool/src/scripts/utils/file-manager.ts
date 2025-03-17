@@ -4,8 +4,8 @@ import type { OptionData } from './create-option';
 import { saveOptionsState } from './option-manager';
 
 export function saveOptionsToFile(state: OptionsState): void {
-  const dataStr = JSON.stringify(state.options, null, 2);
-  const blob = new Blob([dataStr], { type: 'application/json' });
+  const dataString = JSON.stringify(state.options, null, 2);
+  const blob = new Blob([dataString], { type: 'application/json' });
   const reference = createElement('a', {
     attributes: {
       href: URL.createObjectURL(blob),
@@ -35,7 +35,7 @@ export function loadOptionsFromFile(
             const file = files[0];
             if (file.type === 'application/json') {
               const reader = new FileReader();
-              reader.onload = () => {
+              reader.onload = (): void => {
                 try {
                   const jsonContent = reader.result;
                   if (typeof jsonContent === 'string') {
