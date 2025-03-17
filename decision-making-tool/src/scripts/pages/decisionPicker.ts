@@ -8,6 +8,7 @@ import {
   setSoundState,
   playSound,
 } from '../utils/sound-manager';
+import { disableButtons, enableButtons } from '../utils/button-manager';
 
 export function renderDecisionPicker(): void {
   const buttonContainer = createElement('div', {
@@ -64,6 +65,9 @@ export function renderDecisionPicker(): void {
       const duration = parseInt(durationInput.value, 10);
       if (duration >= 5 && duration <= 30) {
         const spinDuration = Number(durationInput.value);
+        disableButtons([backButton, pickButton, soundButton, durationInput]);
+        durationContainer.classList.add('disabled');
+        durationLabel.classList.add('disabled');
         spinWheel(spinDuration);
       }
     },
@@ -96,6 +100,9 @@ export function renderDecisionPicker(): void {
       pickedOption.textContent = option.title;
       playSound();
       setTimeout(() => pickedOption.classList.add('highlight'), 0);
+      enableButtons([backButton, pickButton, soundButton, durationInput]);
+      durationContainer.classList.remove('disabled');
+      durationLabel.classList.remove('disabled');
     },
     onUpdate: (optionTitle) => {
       pickedOption.textContent = optionTitle;

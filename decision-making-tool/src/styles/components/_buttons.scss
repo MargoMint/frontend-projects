@@ -67,3 +67,11 @@
   width: 200px;
   margin: 0 auto;
 }
+
+.btn.disabled {
+  background-color: #cccccce5;
+  color: #555555;
+  cursor: not-allowed;
+  pointer-events: none;
+  opacity: 0.6;
+}
