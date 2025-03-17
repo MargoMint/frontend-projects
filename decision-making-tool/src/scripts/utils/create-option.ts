@@ -36,7 +36,7 @@ export function createOption(
     attributes: {
       id: `option-${id}-weight`,
       type: 'number',
-      value: weight.toString(),
+      value: `${weight}`,
       placeholder: 'Weight',
       name: 'weight-${id}',
     },
