@@ -43,16 +43,13 @@ export function renderDecisionPicker(): void {
 
   const durationInput = createElement('input', {
     classNames: ['input-duration'],
-    attributes: { type: 'number', min: '5', max: '30', value: '5' },
-  });
-
-  durationInput.addEventListener('input', () => {
-    const value = parseInt(durationInput.value, 10);
-    if (value < 5 || value > 30) {
-      durationInput.setCustomValidity('Value must be between 5 and 30 seconds');
-    } else {
-      durationInput.setCustomValidity('');
-    }
+    attributes: {
+      type: 'number',
+      min: '5',
+      max: '30',
+      value: '5',
+      required: 'required',
+    },
   });
 
   durationContainer.appendChild(durationLabel);
@@ -69,6 +66,9 @@ export function renderDecisionPicker(): void {
         durationContainer.classList.add('disabled');
         durationLabel.classList.add('disabled');
         spinWheel(spinDuration);
+      }
+      if (!durationInput.checkValidity()) {
+        durationInput.reportValidity();
       }
     },
   });
