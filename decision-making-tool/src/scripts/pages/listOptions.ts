@@ -10,6 +10,8 @@ import {
 import type { OptionsState } from '../utils/option-manager';
 import { createModal } from '../utils/modal';
 import { saveOptionsToFile, loadOptionsFromFile } from '../utils/file-manager';
+import { createPasteListModal } from '../utils/paste-list-modal';
+import { saveOptionsState } from '../utils/option-manager';
 
 function canStart(state: OptionsState): boolean {
   const validOptions = state.options.filter(
@@ -41,7 +43,20 @@ export function renderListOptions(): void {
     pasteList: createButton({
       text: 'Paste list',
       classNames: ['btn-paste'],
-      onClick: () => console.log('Paste list clicked'),
+      onClick: () => {
+        const modal = createPasteListModal((newOptions) => {
+          newOptions.forEach((option) => {
+            state.options.push({ id: `${state.nextId}`, ...option });
+            state.nextId++;
+          });
+    
+          saveOptionsState(state);
+          renderOptions(state, optionsList);
+        });
+
+        modal.showModal();
+        document.body.classList.add('no-scroll');
+      },
     }),
     clearList: createButton({
       text: 'Clear list',

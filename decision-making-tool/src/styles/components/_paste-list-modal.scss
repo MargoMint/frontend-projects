@@ -1,0 +1,42 @@
+.paste-list-modal {
+  @include modal;
+
+  &__content {
+    overflow-y: auto;
+
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    max-height: 80%;
+    padding: 20px;
+    border-radius: 8px;
+
+    background: #e7e7e7;
+    box-shadow: 0 4px 10px rgb(0 0 0 / 30%);
+  }
+
+  &__textarea {
+    resize: none;
+
+    width: 100%;
+    height: 200px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+
+    font-size: 14px;
+
+    box-shadow: inset 0 1px 3px rgb(0 0 0 / 10%);
+
+    &::placeholder {
+      opacity: 0.9;
+    }
+  }
+
+  &__buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 10px;
+  }
+}

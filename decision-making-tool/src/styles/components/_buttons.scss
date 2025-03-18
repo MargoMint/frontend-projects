@@ -36,6 +36,11 @@
   &-pick {
     grid-area: pick;
   }
+
+  &-cancel,
+  &-confirm {
+    width: 50%;
+  }
 }
 
 .btn.btn-delete {
@@ -66,6 +71,30 @@
 .btn.btn-error-back {
   width: 200px;
   margin: 0 auto;
+}
+
+.btn.btn-close-modal {
+  margin-top: 15px;
+  padding: 6px 8px;
+  border-radius: 2px;
+
+  font-size: 10px;
+  font-weight: 700;
+  color: $primary-color;
+
+  background: #f1f1f1;
+
+  transition: 0.3s all ease-in;
+
+  &::before {
+    content: none;
+  }
+
+  &:hover {
+    transform: none;
+    color: $white-color;
+    background-color: #393939;
+  }
 }
 
 .btn.disabled {

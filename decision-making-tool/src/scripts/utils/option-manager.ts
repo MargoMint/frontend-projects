@@ -51,8 +51,12 @@ export function renderOptions(
   });
 }
 
-export function addOption(state: OptionsState): void {
-  state.options.push({ id: `${state.nextId}`, title: '', weight: NaN });
+export function addOption(state: OptionsState, option?: OptionData): void {
+  state.options.push({
+    id: `${state.nextId}`,
+    title: option?.title ?? '',
+    weight: option?.weight ?? NaN,
+  });
   state.nextId++;
   saveOptionsState(state);
 }
