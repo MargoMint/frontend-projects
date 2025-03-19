@@ -8,7 +8,10 @@ export function renderPage(
   root.replaceChildren();
 
   const container = createElement('div', { classNames: ['page'] });
-  const header = createElement('h1', { classNames: ['page__title'], textContent: title });
+  const header = createElement('h1', {
+    classNames: ['page__title'],
+    textContent: title,
+  });
 
   root.appendChild(container);
   container.appendChild(header);

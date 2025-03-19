@@ -1,5 +1,5 @@
 import { createElement } from './create-element';
-import { createButton } from './create-button';
+import { createButton } from './button-manager';
 
 export type OptionData = {
   id: string;
@@ -44,7 +44,7 @@ export function createOption(
 
   const deleteButton = createButton({
     text: 'Delete',
-    classNames: ['page__options-item', 'btn-delete'],
+    classNames: ['btn-delete'],
     onClick: () => onDelete(id),
   });
 

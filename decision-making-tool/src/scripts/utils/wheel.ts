@@ -6,7 +6,37 @@ type WheelOptions = {
   duration: number;
   onSpinEnd: (option: OptionData) => void;
   onUpdate: (optionTitle: string) => void;
+};
+
+type WheelConfig = {
+  POINTER_HEIGHT: number;
+  POINTER_WIDTH: number;
+  TEXT_FONT: string;
+  TEXT_ALIGN: 'start' | 'end' | 'left' | 'right' | 'center';
+  TEXT_COLOR: string;
+  BORDER_COLOR: string;
+  WHEEL_ACCENT_COLOR: string;
+  MAX_COLOR_VALUE: number;
+  BORDER_WIDTH: number;
+  CENTER_CIRCLE_RADIUS: number;
+  TURN_RATIO: number;
+  DECELERATION_RATIO: number;
 }
+
+const WHEEL_CONFIG: WheelConfig = {
+  POINTER_HEIGHT: 30,
+  POINTER_WIDTH: 40,
+  TEXT_FONT: '14px Montserrat',
+  TEXT_ALIGN: 'right',
+  TEXT_COLOR: 'white',
+  BORDER_COLOR: 'black',
+  WHEEL_ACCENT_COLOR: '#202020',
+  MAX_COLOR_VALUE: 0xffffff,
+  BORDER_WIDTH: 2,
+  CENTER_CIRCLE_RADIUS: 30,
+  TURN_RATIO: 0.18,
+  DECELERATION_RATIO: 1.4,
+};
 
 export function createWheel({
   canvas,
@@ -24,7 +54,6 @@ export function createWheel({
 
   let startAngle = 0;
   let isSpinning = false;
-  let spinVelocity = 0;
   const totalWeight = options.reduce((sum, option) => sum + option.weight, 0);
   const colors = options.map(() => getRandomColor());
 
@@ -37,44 +66,40 @@ export function createWheel({
     context.clearRect(0, 0, canvas.width, canvas.height);
     let currentAngle = startAngle;
 
+    const radiusOfCanvas = canvas.width / 2;
+
     options.forEach((option, i) => {
       const sliceAngle = (option.weight / totalWeight) * (Math.PI * 2);
-      drawSlice(currentAngle, sliceAngle, colors[i], option);
-      drawSliceBorder(currentAngle, sliceAngle);
+      drawSector(currentAngle, sliceAngle, colors[i], radiusOfCanvas);
+      drawText(option.title, currentAngle, sliceAngle, radiusOfCanvas);
       currentAngle += sliceAngle;
     });
 
-    drawCenterCircle();
-    drawPointer();
+    drawCenterCircle(radiusOfCanvas);
+    drawPointer(radiusOfCanvas);
   }
 
-  function drawSlice(
+  function drawSector(
     startAngle: number,
     sliceAngle: number,
     color: string,
-    option: OptionData,
+    radiusOfCanvas: number,
   ): void {
     if (!context) return;
-    const radius = canvas.width / 2;
     context.beginPath();
-    context.moveTo(radius, radius);
-    context.arc(radius, radius, radius, startAngle, startAngle + sliceAngle);
+    context.moveTo(radiusOfCanvas, radiusOfCanvas);
+    context.arc(
+      radiusOfCanvas,
+      radiusOfCanvas,
+      radiusOfCanvas,
+      startAngle,
+      startAngle + sliceAngle,
+    );
     context.closePath();
     context.fillStyle = color;
     context.fill();
-
-    drawText(option.title, startAngle, sliceAngle);
-  }
-
-  function drawSliceBorder(startAngle: number, sliceAngle: number): void {
-    if (!context) return;
-    const radius = canvas.width / 2;
-    context.beginPath();
-    context.moveTo(radius, radius);
-    context.arc(radius, radius, radius, startAngle, startAngle + sliceAngle);
-    context.closePath();
-    context.strokeStyle = 'black';
-    context.lineWidth = 2;
+    context.strokeStyle = WHEEL_CONFIG.BORDER_COLOR;
+    context.lineWidth = WHEEL_CONFIG.BORDER_WIDTH;
     context.stroke();
   }
 
@@ -82,20 +107,20 @@ export function createWheel({
     text: string,
     startAngle: number,
     sliceAngle: number,
+    radiusOfCanvas: number,
   ): void {
     if (!context) return;
-    const radius = canvas.width / 2;
     context.save();
-    context.translate(radius, radius);
+    context.translate(radiusOfCanvas, radiusOfCanvas);
     context.rotate(startAngle + sliceAngle / 2);
-    context.textAlign = 'right';
-    context.fillStyle = 'white';
-    context.font = '14px Montserrat';
+    context.textAlign = WHEEL_CONFIG.TEXT_ALIGN;
+    context.fillStyle = WHEEL_CONFIG.TEXT_COLOR;
+    context.font = WHEEL_CONFIG.TEXT_FONT;
 
-    const maxTextWidth = radius - 40;
+    const maxTextWidth = radiusOfCanvas - 40;
     const truncatedText = truncateText(context, text, maxTextWidth);
 
-    context.fillText(truncatedText, radius - 10, 5);
+    context.fillText(truncatedText, radiusOfCanvas - 10, 5);
     context.restore();
   }
 
@@ -117,44 +142,45 @@ export function createWheel({
     return text + ellipsis;
   }
 
-  function drawPointer(): void {
+  function drawPointer(radiusOfCanvas: number): void {
     if (!context) return;
-    const pointerHeight = 30;
-    const pointerWidth = 40;
-    context.fillStyle = '#202020';
+    context.fillStyle = WHEEL_CONFIG.WHEEL_ACCENT_COLOR;
     context.beginPath();
-    context.moveTo(canvas.width / 2 - pointerWidth / 2, 0);
-    context.lineTo(canvas.width / 2 + pointerWidth / 2, 0);
-    context.lineTo(canvas.width / 2, pointerHeight);
+    context.moveTo(radiusOfCanvas - WHEEL_CONFIG.POINTER_WIDTH / 2, 0);
+    context.lineTo(radiusOfCanvas + WHEEL_CONFIG.POINTER_WIDTH / 2, 0);
+    context.lineTo(radiusOfCanvas, WHEEL_CONFIG.POINTER_HEIGHT);
     context.closePath();
     context.fill();
-    context.lineWidth = 5;
-    context.strokeStyle = '#000000';
+    context.lineWidth = WHEEL_CONFIG.BORDER_WIDTH;
+    context.strokeStyle = WHEEL_CONFIG.BORDER_COLOR;
     context.stroke();
   }
 
-  function drawCenterCircle(): void {
+  function drawCenterCircle(radiusOfCanvas: number): void {
     if (!context) return;
-    const radius = 30;
+    const radius = WHEEL_CONFIG.CENTER_CIRCLE_RADIUS;
     context.beginPath();
-    context.arc(canvas.width / 2, canvas.height / 2, radius, 0, Math.PI * 2);
-    context.fillStyle = '#202020';
+    context.arc(radiusOfCanvas, canvas.height / 2, radius, 0, Math.PI * 2);
+    context.fillStyle = WHEEL_CONFIG.WHEEL_ACCENT_COLOR;
     context.fill();
-    context.lineWidth = 5;
-    context.strokeStyle = '#000000';
+    context.lineWidth = WHEEL_CONFIG.BORDER_WIDTH;
+    context.strokeStyle = WHEEL_CONFIG.BORDER_COLOR;
     context.stroke();
   }
 
   function getRandomColor(): string {
-    return `#${Math.floor(Math.random() * 16777215).toString(16)}`;
+    return `#${Math.floor(Math.random() * WHEEL_CONFIG.MAX_COLOR_VALUE)
+      .toString(16)
+      .padStart(6, '0')}`;
   }
 
   function spinWheel(customDuration: number = duration): void {
     if (!isSpinning) {
       isSpinning = true;
 
-      const totalRotation = Math.PI * customDuration * 0.18;
-      const maxVelocity = totalRotation / (customDuration * 1.4);
+      const totalRotation = Math.PI * customDuration * WHEEL_CONFIG.TURN_RATIO;
+      const maxVelocity =
+        totalRotation / (customDuration * WHEEL_CONFIG.DECELERATION_RATIO);
 
       const startTime = Date.now();
       animateWheel(startTime, customDuration, maxVelocity);
@@ -172,15 +198,13 @@ export function createWheel({
       const progress = elapsed / spinDuration;
       const easedProgress = easeOutQuad(progress);
 
-      spinVelocity = maxVelocity * (1 - easedProgress); 
-
-      startAngle += spinVelocity;
+      startAngle += maxVelocity * (1 - easedProgress);
       requestAnimationFrame(() =>
         animateWheel(startTime, spinDuration, maxVelocity),
       );
     } else {
       isSpinning = false;
-      spinVelocity = 0;
+
       const pickedOption = getPickedOption();
       onSpinEnd(pickedOption);
     }

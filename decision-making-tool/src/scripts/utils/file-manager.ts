@@ -3,13 +3,16 @@ import { createElement } from './create-element';
 import type { OptionData } from './create-option';
 import { saveOptionsState } from './option-manager';
 
+const JSON_FILE_TYPE = 'application/json';
+const JSON_FILE_NAME = 'options-list.json';
+
 export function saveOptionsToFile(state: OptionsState): void {
   const dataString = JSON.stringify(state.options, null, 2);
-  const blob = new Blob([dataString], { type: 'application/json' });
+  const blob = new Blob([dataString], { type: JSON_FILE_TYPE });
   const reference = createElement('a', {
     attributes: {
       href: URL.createObjectURL(blob),
-      download: 'options-list.json',
+      download: JSON_FILE_NAME,
     },
   });
   document.body.appendChild(reference);
@@ -33,7 +36,7 @@ export function loadOptionsFromFile(
           const files = inputElement.files;
           if (files.length > 0) {
             const file = files[0];
-            if (file.type === 'application/json') {
+            if (file.type === JSON_FILE_TYPE) {
               const reader = new FileReader();
               reader.onload = (): void => {
                 try {

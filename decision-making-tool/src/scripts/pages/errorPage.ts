@@ -1,6 +1,6 @@
 import { renderPage } from '../utils/render-page';
 import { createElement } from '../utils/create-element';
-import { createButton } from '../utils/create-button';
+import { createButton } from '../utils/button-manager';
 
 export function renderErrorPage(): void {
   const message = createElement('p', {

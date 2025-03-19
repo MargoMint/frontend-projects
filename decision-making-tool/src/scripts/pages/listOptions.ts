@@ -1,6 +1,6 @@
 import { renderPage } from '../utils/render-page';
 import { createElement } from '../utils/create-element';
-import { createButton } from '../utils/create-button';
+import { createButton } from '../utils/button-manager';
 import {
   createOptionsState,
   clearOptions,
@@ -8,10 +8,13 @@ import {
   addOption,
 } from '../utils/option-manager';
 import type { OptionsState } from '../utils/option-manager';
-import { createModal } from '../utils/modal';
+import { createModal } from '../utils/modal-manager';
 import { saveOptionsToFile, loadOptionsFromFile } from '../utils/file-manager';
-import { createPasteListModal } from '../utils/paste-list-modal';
+import { createPasteListModal } from '../utils/paste-list-modal-manager';
 import { saveOptionsState } from '../utils/option-manager';
+
+const MODAL_MESSAGE =
+  'Please add at least 2 valid options. An option is considered valid if its title is not empty and its weight is greater than 0';
 
 function canStart(state: OptionsState): boolean {
   const validOptions = state.options.filter(
@@ -49,7 +52,7 @@ export function renderListOptions(): void {
             state.options.push({ id: `${state.nextId}`, ...option });
             state.nextId++;
           });
-    
+
           saveOptionsState(state);
           renderOptions(state, optionsList);
         });
@@ -89,7 +92,7 @@ export function renderListOptions(): void {
           window.location.hash = '#decision-picker';
         } else {
           const modal = createModal(
-            'Please add at least 2 valid options. An option is considered valid if its title is not empty and its weight is greater than 0',
+            MODAL_MESSAGE,
             () => {
               const modalParent = modal.parentElement;
               if (modalParent) {

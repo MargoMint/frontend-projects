@@ -1,5 +1,5 @@
 import { createElement } from './create-element';
-import { createButton } from './create-button';
+import { createButton } from './button-manager';
 import { parseOptions } from './parse-options';
 
 const PLACEHOLDER_VALUE = `Please insert a list of new options in a CSV-like format. Each option should contain a comma separated title and weight.
@@ -61,12 +61,7 @@ export function createPasteListModal(
   pasteListModal.append(modalContent);
   document.body.appendChild(pasteListModal);
 
-  pasteListModal.addEventListener('keydown', (event) => {
-    if (event.key === EVENT_KEY) closeAndRemoveModal(pasteListModal);
-  });
-  pasteListModal.addEventListener('click', (event) => {
-    if (event.target === pasteListModal) closeAndRemoveModal(pasteListModal);
-  });
+  addModalEventListeners(pasteListModal);
 
   return pasteListModal;
 }
@@ -75,4 +70,14 @@ export function closeAndRemoveModal(modal: HTMLDialogElement): void {
   modal.close();
   modal.remove();
   document.body.classList.remove('no-scroll');
+}
+
+export function addModalEventListeners(modal: HTMLDialogElement): void {
+  modal.addEventListener('keydown', (event) => {
+    if (event.key === EVENT_KEY) closeAndRemoveModal(modal);
+  });
+
+  modal.addEventListener('click', (event) => {
+    if (event.target === modal) closeAndRemoveModal(modal);
+  });
 }
