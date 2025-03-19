@@ -7,7 +7,9 @@ const JSON_FILE_TYPE = 'application/json';
 const JSON_FILE_NAME = 'options-list.json';
 
 export function saveOptionsToFile(state: OptionsState): void {
-  const dataString = JSON.stringify(state.options, null, 2);
+  const options = state.options.filter((opt) => opt.title && opt.weight > 0);
+
+  const dataString = JSON.stringify(options, null, 2);
   const blob = new Blob([dataString], { type: JSON_FILE_TYPE });
   const reference = createElement('a', {
     attributes: {
