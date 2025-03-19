@@ -1,10 +1,9 @@
 .page__options-item {
   position: relative;
   display: grid;
-  grid-template-columns: -webkit-min-content auto minmax(
-      50px,
-      100px
-    ) -webkit-min-content;
+  grid-template-columns:
+    -webkit-min-content auto minmax(50px, 100px)
+    -webkit-min-content;
   grid-template-columns: min-content auto minmax(50px, 100px) min-content;
   gap: 8px;
   -webkit-box-align: center;
