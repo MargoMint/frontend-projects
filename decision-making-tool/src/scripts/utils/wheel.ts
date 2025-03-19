@@ -23,6 +23,9 @@ type WheelConfig = {
   DECELERATION_RATIO: number;
   SHADOW_BLUR: number;
   SHADOW_OFFSET: number;
+  SHADOW_COLOR: string;
+  MAX_SECTION_TEXT_HEIGHT: number;
+  TEXT_MARGIN: number;
 };
 
 const WHEEL_CONFIG: WheelConfig = {
@@ -40,6 +43,9 @@ const WHEEL_CONFIG: WheelConfig = {
   DECELERATION_RATIO: 1.4,
   SHADOW_BLUR: 4,
   SHADOW_OFFSET: 2,
+  SHADOW_COLOR: 'rgba(0, 0, 0, 0.8)',
+  MAX_SECTION_TEXT_HEIGHT: 52,
+  TEXT_MARGIN: 40,
 };
 
 export function createWheel({
@@ -124,17 +130,17 @@ export function createWheel({
 
     const sectionHeight = radiusOfCanvas * Math.sin(sliceAngle / 2);
     console.log(sectionHeight);
-    if (sectionHeight < 52) {
+    if (sectionHeight < WHEEL_CONFIG.MAX_SECTION_TEXT_HEIGHT) {
       context.restore();
       return;
     }
 
-    context.shadowColor = 'rgba(0, 0, 0, 0.8)';
+    context.shadowColor = WHEEL_CONFIG.SHADOW_COLOR;
     context.shadowBlur = WHEEL_CONFIG.SHADOW_BLUR;
     context.shadowOffsetX = WHEEL_CONFIG.SHADOW_OFFSET;
     context.shadowOffsetY = WHEEL_CONFIG.SHADOW_OFFSET;
 
-    const maxTextWidth = radiusOfCanvas - 40;
+    const maxTextWidth = radiusOfCanvas - WHEEL_CONFIG.TEXT_MARGIN;
     const truncatedText = truncateText(context, text, maxTextWidth);
 
     context.lineWidth = WHEEL_CONFIG.BORDER_WIDTH;
