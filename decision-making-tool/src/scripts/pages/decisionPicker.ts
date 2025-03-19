@@ -11,6 +11,11 @@ import {
 import { disableButtons, enableButtons } from '../utils/button-manager';
 
 export function renderDecisionPicker(): void {
+  const state = loadOptionsState();
+  const options = state.options.filter((opt) => opt.title && opt.weight > 0);
+
+  if (options.length < 2) window.location.hash = '#/';
+
   const buttonContainer = createElement('div', {
     classNames: ['page2__btn-container'],
   });
@@ -88,9 +93,6 @@ export function renderDecisionPicker(): void {
   const wheel = createElement('canvas', { classNames: ['page__wheel'] });
   wheel.width = 500;
   wheel.height = 500;
-
-  const state = loadOptionsState();
-  const options = state.options.filter((opt) => opt.title && opt.weight > 0);
 
   const { spinWheel } = createWheel({
     canvas: wheel,
