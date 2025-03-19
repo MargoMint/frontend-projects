@@ -1,69 +1,64 @@
-const tseslint = require("@typescript-eslint/eslint-plugin")
-const tsparser = require("@typescript-eslint/parser")
-const unicorn = require("eslint-plugin-unicorn").default
+const tseslint = require('@typescript-eslint/eslint-plugin');
+const tsparser = require('@typescript-eslint/parser');
+const unicorn = require('eslint-plugin-unicorn').default;
 
 /** @type {import("eslint").FlatConfig[]} */
 module.exports = [
   {
-    files: ["**/*.ts"],
-    ignores: [
-      "node_modules/",
-      "dist/",
-      "build/",
-      "**/*.min.js",
-    ],
+    files: ['**/*.ts'],
+    ignores: ['node_modules/', 'dist/', 'build/', '**/*.min.js'],
     languageOptions: {
       parser: tsparser,
       parserOptions: {
-        project: "./tsconfig.json",
+        project: './tsconfig.json',
       },
     },
     plugins: {
-      "@typescript-eslint": tseslint,
-      "unicorn": unicorn,
+      '@typescript-eslint': tseslint,
+      unicorn: unicorn,
     },
     linterOptions: {
       noInlineConfig: true,
       reportUnusedDisableDirectives: true,
     },
     rules: {
-      "semi": ["error", "always"],
-      "quotes": ["error", "single"],
-      "@typescript-eslint/no-unused-vars": "warn",
-      "@typescript-eslint/no-explicit-any": "warn",
-      "@typescript-eslint/consistent-type-assertions": [
-        "error",
-        { "assertionStyle": "never" }
+      semi: ['error', 'always'],
+      quotes: ['error', 'single'],
+      '@typescript-eslint/no-unused-vars': 'warn',
+      '@typescript-eslint/no-explicit-any': 'warn',
+      '@typescript-eslint/consistent-type-assertions': [
+        'error',
+        { assertionStyle: 'never' },
       ],
-      "@typescript-eslint/consistent-type-imports": "error",
-      "@typescript-eslint/explicit-function-return-type": "error",
-      "@typescript-eslint/explicit-member-accessibility": [
-        "error",
-        { "accessibility": "explicit", "overrides": { "constructors": "off" } }
+      '@typescript-eslint/consistent-type-imports': 'error',
+      '@typescript-eslint/explicit-function-return-type': 'error',
+      '@typescript-eslint/explicit-member-accessibility': [
+        'error',
+        { accessibility: 'explicit', overrides: { constructors: 'off' } },
       ],
-      "@typescript-eslint/member-ordering": "error",
-      "class-methods-use-this": "error",
+      '@typescript-eslint/member-ordering': 'error',
+      'class-methods-use-this': 'error',
 
-      "@typescript-eslint/consistent-type-definitions": ["error", "type"],
-      "unicorn/no-array-callback-reference": "off",
-      "unicorn/no-array-for-each": "off",
-      "unicorn/no-array-reduce": "off",
-      "unicorn/no-null": "off",
-      "unicorn/number-literal-case": "off",
-      "unicorn/numeric-separators-style": "off",
-      "unicorn/prevent-abbreviations": [
-        "error",
+      '@typescript-eslint/consistent-type-definitions': ['error', 'type'],
+      'unicorn/no-array-callback-reference': 'off',
+      'unicorn/no-array-for-each': 'off',
+      'unicorn/no-array-reduce': 'off',
+      'unicorn/no-null': 'off',
+      'unicorn/number-literal-case': 'off',
+      'unicorn/numeric-separators-style': 'off',
+      'unicorn/prevent-abbreviations': [
+        'error',
         {
-          "allowList": {
-            "acc": true,
-            "env": true,
-            "i": true,
-            "j": true,
-            "props": true,
-            "Props": true
-          }
-        }
-      ]
+          allowList: {
+            acc: true,
+            env: true,
+            i: true,
+            j: true,
+            props: true,
+            Props: true,
+          },
+        },
+      ],
     },
   },
-]
+];

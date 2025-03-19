@@ -91,16 +91,13 @@ export function renderListOptions(): void {
         if (canStart(state)) {
           window.location.hash = '#decision-picker';
         } else {
-          const modal = createModal(
-            MODAL_MESSAGE,
-            () => {
-              const modalParent = modal.parentElement;
-              if (modalParent) {
-                modalParent.removeChild(modal);
-              }
-              document.body.classList.remove('no-scroll');
-            },
-          );
+          const modal = createModal(MODAL_MESSAGE, () => {
+            const modalParent = modal.parentElement;
+            if (modalParent) {
+              modalParent.removeChild(modal);
+            }
+            document.body.classList.remove('no-scroll');
+          });
           document.body.classList.add('no-scroll');
           document.body.appendChild(modal);
         }

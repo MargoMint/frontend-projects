@@ -1,5 +1,4 @@
 export default {
-  "**/*.{ts,js}": ["eslint --fix", "prettier --write"],
-  "**/*.{css,scss}": ["stylelint --fix", "prettier --write"]
-}
-
+  '**/*.{ts,js}': ['eslint --fix', 'prettier --write'],
+  '**/*.{css,scss}': ['stylelint --fix', 'prettier --write'],
+};

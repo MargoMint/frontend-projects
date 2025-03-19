@@ -21,7 +21,7 @@ type WheelConfig = {
   CENTER_CIRCLE_RADIUS: number;
   TURN_RATIO: number;
   DECELERATION_RATIO: number;
-}
+};
 
 const WHEEL_CONFIG: WheelConfig = {
   POINTER_HEIGHT: 30,
