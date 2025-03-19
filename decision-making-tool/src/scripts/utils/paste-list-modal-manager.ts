@@ -12,7 +12,7 @@ Important:
 If an option does not meet these conditions, it will not be added to the list.
 `;
 
-const EVENT_KEY = 'Escape';
+export const EVENT_KEY = 'Escape';
 
 export function createPasteListModal(
   onConfirm: (options: { title: string; weight: number }[]) => void,
