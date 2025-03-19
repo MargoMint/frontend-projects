@@ -21,6 +21,8 @@ type WheelConfig = {
   CENTER_CIRCLE_RADIUS: number;
   TURN_RATIO: number;
   DECELERATION_RATIO: number;
+  SHADOW_BLUR: number;
+  SHADOW_OFFSET: number;
 };
 
 const WHEEL_CONFIG: WheelConfig = {
@@ -36,6 +38,8 @@ const WHEEL_CONFIG: WheelConfig = {
   CENTER_CIRCLE_RADIUS: 30,
   TURN_RATIO: 0.18,
   DECELERATION_RATIO: 1.4,
+  SHADOW_BLUR: 4,
+  SHADOW_OFFSET: 2,
 };
 
 export function createWheel({
@@ -117,8 +121,17 @@ export function createWheel({
     context.fillStyle = WHEEL_CONFIG.TEXT_COLOR;
     context.font = WHEEL_CONFIG.TEXT_FONT;
 
+    context.shadowColor = 'rgba(0, 0, 0, 0.8)';
+    context.shadowBlur = WHEEL_CONFIG.SHADOW_BLUR;
+    context.shadowOffsetX = WHEEL_CONFIG.SHADOW_OFFSET;
+    context.shadowOffsetY = WHEEL_CONFIG.SHADOW_OFFSET;
+
     const maxTextWidth = radiusOfCanvas - 40;
     const truncatedText = truncateText(context, text, maxTextWidth);
+
+    context.lineWidth = WHEEL_CONFIG.BORDER_WIDTH;
+    context.strokeStyle = WHEEL_CONFIG.BORDER_COLOR;
+    context.strokeText(truncatedText, radiusOfCanvas - 10, 5);
 
     context.fillText(truncatedText, radiusOfCanvas - 10, 5);
     context.restore();
