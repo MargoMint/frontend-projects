@@ -114,12 +114,20 @@ export function createWheel({
     radiusOfCanvas: number,
   ): void {
     if (!context) return;
+
     context.save();
     context.translate(radiusOfCanvas, radiusOfCanvas);
     context.rotate(startAngle + sliceAngle / 2);
     context.textAlign = WHEEL_CONFIG.TEXT_ALIGN;
     context.fillStyle = WHEEL_CONFIG.TEXT_COLOR;
     context.font = WHEEL_CONFIG.TEXT_FONT;
+
+    const sectionHeight = radiusOfCanvas * Math.sin(sliceAngle / 2);
+    console.log(sectionHeight);
+    if (sectionHeight < 52) {
+      context.restore();
+      return;
+    }
 
     context.shadowColor = 'rgba(0, 0, 0, 0.8)';
     context.shadowBlur = WHEEL_CONFIG.SHADOW_BLUR;
