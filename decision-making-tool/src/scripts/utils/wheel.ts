@@ -24,8 +24,10 @@ type WheelConfig = {
   SHADOW_BLUR: number;
   SHADOW_OFFSET: number;
   SHADOW_COLOR: string;
-  MAX_SECTION_TEXT_HEIGHT: number;
+  MAX_SECTION_LARGE_TEXT_HEIGHT: number;
+  MAX_SECTION_SMALL_TEXT_HEIGHT: number;
   TEXT_MARGIN: number;
+  MAX_SECTION_LARGE_TEXT_LENGTH: number;
 };
 
 const WHEEL_CONFIG: WheelConfig = {
@@ -44,8 +46,10 @@ const WHEEL_CONFIG: WheelConfig = {
   SHADOW_BLUR: 4,
   SHADOW_OFFSET: 2,
   SHADOW_COLOR: 'rgba(0, 0, 0, 0.8)',
-  MAX_SECTION_TEXT_HEIGHT: 52,
+  MAX_SECTION_LARGE_TEXT_HEIGHT: 52,
+  MAX_SECTION_SMALL_TEXT_HEIGHT: 14,
   TEXT_MARGIN: 40,
+  MAX_SECTION_LARGE_TEXT_LENGTH: 9,
 };
 
 export function createWheel({
@@ -130,7 +134,11 @@ export function createWheel({
 
     const sectionHeight = radiusOfCanvas * Math.sin(sliceAngle / 2);
     console.log(sectionHeight);
-    if (sectionHeight < WHEEL_CONFIG.MAX_SECTION_TEXT_HEIGHT) {
+    if (
+      (sectionHeight < WHEEL_CONFIG.MAX_SECTION_LARGE_TEXT_HEIGHT &&
+        text.length > WHEEL_CONFIG.MAX_SECTION_LARGE_TEXT_LENGTH) ||
+      sectionHeight < WHEEL_CONFIG.MAX_SECTION_SMALL_TEXT_HEIGHT
+    ) {
       context.restore();
       return;
     }
