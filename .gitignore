@@ -69,9 +69,8 @@ typings/
 .yarn-integrity
 
 # dotenv environment variables file
-# removed the files from the gitignor at the mentor's request.
-# .env 
-# .env.test
+.env
+.env.test
 
 # parcel-bundler cache (https://parceljs.org/)
 .cache

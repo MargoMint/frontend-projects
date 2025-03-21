@@ -1,11 +1,11 @@
 {
-    "name": "NewsJS",
+    "name": "news-api",
     "version": "1.0.0",
     "description": "",
-    "main": "webpack.base.config.js",
+    "main": "news-api",
     "scripts": {
-        "start": "webpack serve --open --config ./webpack.config.js --env mode=dev",
-        "build": "webpack --config ./webpack.config.js --env mode=prod",
+        "start": "webpack serve --open --config ./webpack.config.ts --env mode=dev",
+        "build": "webpack --config ./webpack.config.ts --env mode=prod",
         "lint": "eslint . --ext .ts",
         "format": "prettier --write ."
     },
@@ -14,11 +14,12 @@
         "url": ""
     },
     "keywords": [],
-    "author": "Aleh Serhiyenia",
+    "author": "Marharyta Shyshkavets",
     "license": "ISC",
     "homepage": "",
     "devDependencies": {
         "@eslint/js": "^9.20.0",
+        "@types/dotenv-webpack": "^7.0.8",
         "clean-webpack-plugin": "^4.0.0",
         "copy-webpack-plugin": "^12.0.2",
         "css-loader": "^6.10.0",
@@ -35,6 +36,7 @@
         "prettier": "^3.5.3",
         "style-loader": "^3.3.4",
         "ts-loader": "^9.5.2",
+        "ts-node": "^10.9.2",
         "typescript": "^5.7.3",
         "typescript-eslint": "^8.24.1",
         "webpack": "^5.98.0",

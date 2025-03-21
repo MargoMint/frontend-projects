@@ -1,9 +1,12 @@
-const path = require('path');
+import path from 'path';
+import { Configuration } from 'webpack';
 
-module.exports = {
+const devConfig: Configuration = {
     mode: 'development',
     devtool: 'inline-source-map',
     devServer: {
         static: path.resolve(__dirname, './dist'),
     },
 };
+
+export default devConfig;
