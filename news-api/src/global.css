@@ -2,6 +2,19 @@ body {
     color: #fff;
     background: #17181c;
     font-family: sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
 }
 
 header {
@@ -15,12 +28,18 @@ header h1 {
 }
 
 footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
     height: 100px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    background-color: #111111;
 }
+
 .container-info {
     font-size: 14px;
     display: flex;
@@ -28,24 +47,37 @@ footer {
     color: #444;
     gap: 8px;
 }
+
 footer .copyright {
     font-size: 14px;
     color: #333;
     text-align: center;
 }
+
 footer .copyright a {
     color: #444;
 }
+
 .footer__img {
     display: block;
     width: 25px;
     height: 25px;
 }
+
 footer .copyright a:hover {
     color: #555;
 }
+
 footer .copyright:before {
     content: '©';
+}
+
+.no-results-message {
+    display: none;
+    text-transform: uppercase;
+    text-align: center;
+    font-size: 24px;
+    color: #941212;
 }
 
 @media (max-width: 350px) {

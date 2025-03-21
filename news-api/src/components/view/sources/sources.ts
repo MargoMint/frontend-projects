@@ -2,7 +2,7 @@ import './sources.css';
 import { Source } from '../../models/types';
 
 class Sources {
-    public draw(data: Source[]): void {
+    draw(data: Source[]): void {
         const fragment = document.createDocumentFragment();
         const sourceItemTemp = document.querySelector<HTMLTemplateElement>('#sourceItemTemp');
 

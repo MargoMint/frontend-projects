@@ -3,7 +3,7 @@ import { NewsItem } from '../../models/types';
 import newsPlaceholder from '../../img/news_placeholder.jpg';
 
 class News {
-    public draw(data: NewsItem[]): void {
+    draw(data: NewsItem[]): void {
         const news = data.length >= 10 ? data.filter((_item, idx) => idx < 10) : data;
         const fragment = document.createDocumentFragment();
         const newsItemTemp = document.querySelector<HTMLTemplateElement>('#newsItemTemp');

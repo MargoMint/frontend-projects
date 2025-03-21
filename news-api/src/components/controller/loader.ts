@@ -34,7 +34,7 @@ class Loader {
         return `${this.baseLink}${endpoint}?${params}`;
     }
 
-    public getResp<T extends ApiResponse>(
+    getResp<T extends ApiResponse>(
         { endpoint, options = {} }: RequestParams,
         callback = (data: T) => {
             void data;

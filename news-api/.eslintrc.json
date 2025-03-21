@@ -1,11 +1,7 @@
 {
     "parser": "@typescript-eslint/parser",
     "plugins": ["import", "@typescript-eslint", "prettier"],
-    "extends": [
-        "eslint:recommended",
-        "plugin:@typescript-eslint/recommended",
-        "plugin:prettier/recommended"
-    ],
+    "extends": ["eslint:recommended", "plugin:@typescript-eslint/recommended", "plugin:prettier/recommended"],
     "parserOptions": {
         "ecmaVersion": 2020,
         "sourceType": "module"
@@ -16,7 +12,7 @@
         "node": true
     },
     "rules": {
-        "no-debugger": "off",
+        "no-debugger": "warn",
         "no-console": 0,
         "class-methods-use-this": "off",
         "@typescript-eslint/no-explicit-any": "error",

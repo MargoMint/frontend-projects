@@ -3,11 +3,11 @@ import { ApiResponse, Endpoint } from '../models/types';
 
 type Callback<T> = (data: T) => void;
 
-type NewsResponse = Required<Pick<ApiResponse, 'articles'>>;
-type SourcesResponse = Required<Pick<ApiResponse, 'sources'>>;
+export type NewsResponse = Required<Pick<ApiResponse, 'articles'>>;
+export type SourcesResponse = Required<Pick<ApiResponse, 'sources'>>;
 
 class AppController extends AppLoader {
-    public getSources(callback: Callback<SourcesResponse>): void {
+    getSources(callback: Callback<SourcesResponse>): void {
         super.getResp<SourcesResponse>(
             {
                 endpoint: Endpoint.SOURCES,
@@ -16,7 +16,7 @@ class AppController extends AppLoader {
         );
     }
 
-    public getNews(e: Event, callback: Callback<NewsResponse>): void {
+    getNews(e: Event, callback: Callback<NewsResponse>): void {
         let target = e.target as HTMLElement | null;
         const newsContainer = e.currentTarget as HTMLElement | null;
 

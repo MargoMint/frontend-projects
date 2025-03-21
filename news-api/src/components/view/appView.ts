@@ -11,12 +11,12 @@ export class AppView {
         this.sources = new Sources();
     }
 
-    public drawNews(data: ApiResponse): void {
+    drawNews(data: ApiResponse): void {
         const values = data.articles ?? [];
         this.news.draw(values);
     }
 
-    public drawSources(data: ApiResponse): void {
+    drawSources(data: ApiResponse): void {
         const values = data.sources ?? [];
         this.sources.draw(values);
     }
