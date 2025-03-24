@@ -133,7 +133,6 @@ export function createWheel({
     context.font = WHEEL_CONFIG.TEXT_FONT;
 
     const sectionHeight = radiusOfCanvas * Math.sin(sliceAngle / 2);
-    console.log(sectionHeight);
     if (
       (sectionHeight < WHEEL_CONFIG.MAX_SECTION_LARGE_TEXT_HEIGHT &&
         text.length > WHEEL_CONFIG.MAX_SECTION_LARGE_TEXT_LENGTH) ||

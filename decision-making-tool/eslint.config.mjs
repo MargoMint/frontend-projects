@@ -1,9 +1,9 @@
-const tseslint = require('@typescript-eslint/eslint-plugin');
-const tsparser = require('@typescript-eslint/parser');
-const unicorn = require('eslint-plugin-unicorn').default;
+import tseslint from '@typescript-eslint/eslint-plugin';
+import tsparser from '@typescript-eslint/parser';
+import unicorn from 'eslint-plugin-unicorn';
 
 /** @type {import("eslint").FlatConfig[]} */
-module.exports = [
+export default [
   {
     files: ['**/*.ts'],
     ignores: ['node_modules/', 'dist/', 'build/', '**/*.min.js'],
