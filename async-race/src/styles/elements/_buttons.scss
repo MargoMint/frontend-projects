@@ -1,0 +1,109 @@
+.page__btn {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 7px;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--color-light);
+  background-color: var(--color-accent);
+  box-shadow:
+    inset -8px 0 8px rgb(0 0 0 / 15%),
+    inset 0 -8px 8px rgb(0 0 0 / 25%);
+  transition: all 0.3s ease;
+
+  &:hover {
+    background-color: var(--color-accent-hover);
+  }
+}
+
+.btn {
+  &-start,
+  &-stop {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--color-light);
+    border: 2px solid var(--color-light);
+    background-color: transparent;
+
+    &:hover {
+      background-color: transparent;
+      color: var(--color-accent);
+      border: 2px solid var(--color-accent);
+    }
+  }
+
+  &-garage,
+  &-winners {
+    min-width: 150px;
+    font-weight: 700;
+    padding: 8px 12px;
+    color: var(--color-accent);
+    background-color: var(--color-light);
+    gap: 4px;
+
+    &:hover {
+      background-color: var(--color-light);
+      box-shadow:
+        inset -6px 0 6px rgb(0 0 0 / 20%),
+        inset 0 -6px 6px rgb(0 0 0 / 30%),
+        0 0 0 2px rgb(0 0 0 / 75%),
+        6px 10px 15px rgb(0 0 0 / 30%);
+    }
+  }
+
+  &-garage {
+    &::before {
+      content: '';
+      background: url('../img/arrow.png') no-repeat center/contain;
+      width: 10px;
+      height: 10px;
+      transform: scaleX(-1);
+      transition: transform 0.3s ease;
+    }
+
+    &:hover::before {
+      transform: scaleX(-1) translateX(3px);
+    }
+  }
+
+  &-winners {
+    &::after {
+      content: '';
+      background: url('../img/arrow.png') no-repeat center/contain;
+      width: 10px;
+      height: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    &:hover::after {
+      transform: translateX(3px);
+    }
+  }
+
+  &-select,
+  &-remove {
+    font-size: 12px;
+  }
+
+  &-next,
+  &-prev {
+    min-width: 110px;
+    font-weight: 700;
+    padding: 4px 7px;
+    color: var(--color-light);
+    background-color: var(--color-accent-hover);
+
+    &:hover {
+      background-color: var(--color-accent-hover);
+      box-shadow:
+        inset -6px 0 6px rgb(0 0 0 / 20%),
+        inset 0 -6px 6px rgb(0 0 0 / 30%),
+        6px 10px 15px rgb(0 0 0 / 30%);
+    }
+  }
+}

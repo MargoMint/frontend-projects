@@ -1,10 +1,16 @@
 @import 'utils/variables.scss';
 @import 'elements/page';
+@import 'elements/buttons';
 
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  font-family: Goldman, serif;
+}
+
+body {
+  background-color: var(--color-primary);
 }
 
 a {
