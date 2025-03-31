@@ -1,1 +1,1 @@
-{"version":3,"sources":["../styles/main.scss"],"names":[],"mappings":"AAEA,EACE,6BAAA,CAAA,qBAAA,CACA,QAAA,CACA,SAAA,CAGF,EACE,oBAAA,CAGF,GACE,eAAA,CAGF,kBAME,mBAAA","file":"main.min.css"}
+{"version":3,"sources":["../styles/elements/_page.scss","../styles/main.scss"],"names":[],"mappings":"AACE,eACE,WAAA,CACA,WAAA,CACA,mBACE,UAAA,CACA,WAAA,CCHN,EACE,6BAAA,CAAA,qBAAA,CACA,QAAA,CACA,SAAA,CAGF,EACE,oBAAA,CAGF,GACE,eAAA,CAGF,kBAME,mBAAA","file":"main.min.css"}
