@@ -116,8 +116,8 @@
   box-shadow: none;
 }
 .btn-garage.disabled {
-  &:hover::after {
-    transform: scaleX(-1) none;
+  &:hover::before {
+    transform: scaleX(-1) translateX(0px);
   }
 }
 .btn-winners.disabled {

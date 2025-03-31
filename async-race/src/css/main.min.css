@@ -232,9 +232,9 @@
   -webkit-box-shadow: none;
   box-shadow: none;
 }
-.btn-garage.disabled:hover::after {
-  -webkit-transform: scaleX(-1) none;
-  transform: scaleX(-1) none;
+.btn-garage.disabled:hover::before {
+  -webkit-transform: scaleX(-1) translateX(0px);
+  transform: scaleX(-1) translateX(0px);
 }
 .btn-winners.disabled:hover::after {
   -webkit-transform: none;
