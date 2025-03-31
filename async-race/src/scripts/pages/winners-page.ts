@@ -1,5 +1,6 @@
 import { renderPage } from '../utils/render-page';
 import { createNavigation } from '../utils/create-navigation';
+import { setupPaginationControls } from '../utils/pagination';
 
 export function renderWinnersPage(): void {
   const navigation = createNavigation(
@@ -8,4 +9,5 @@ export function renderWinnersPage(): void {
   );
 
   renderPage('Winners', [navigation]);
+  setupPaginationControls();
 }
