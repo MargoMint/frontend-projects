@@ -24,5 +24,24 @@ export function createNavigation(
   buttonsHeader.appendChild(toGarageButton);
   buttonsHeader.appendChild(toWinnersButton);
 
+  updateButtonsState(toGarageButton, toWinnersButton);
+
+  window.addEventListener('hashchange', () =>
+    updateButtonsState(toGarageButton, toWinnersButton),
+  );
+
   return buttonsHeader;
+}
+
+function updateButtonsState(
+  toGarageButton: HTMLButtonElement,
+  toWinnersButton: HTMLButtonElement,
+): void {
+  const hash = window.location.hash;
+
+  toGarageButton.disabled = hash === '#/';
+  toWinnersButton.disabled = hash === '#winners';
+
+  toGarageButton.classList.toggle('disabled', hash === '#/');
+  toWinnersButton.classList.toggle('disabled', hash === '#winners');
 }

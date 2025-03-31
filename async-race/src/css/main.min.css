@@ -224,6 +224,22 @@
     inset 0 -6px 6px rgba(0, 0, 0, 0.3),
     6px 10px 15px rgba(0, 0, 0, 0.3);
 }
+.btn-garage.disabled,
+.btn-winners.disabled {
+  cursor: auto;
+  opacity: 0.5;
+  background-color: var(--color-light);
+  -webkit-box-shadow: none;
+  box-shadow: none;
+}
+.btn-garage.disabled:hover::after {
+  -webkit-transform: scaleX(-1) none;
+  transform: scaleX(-1) none;
+}
+.btn-winners.disabled:hover::after {
+  -webkit-transform: none;
+  transform: none;
+}
 * {
   -webkit-box-sizing: border-box;
   box-sizing: border-box;

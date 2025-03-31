@@ -107,3 +107,21 @@
     }
   }
 }
+
+.btn-garage.disabled,
+.btn-winners.disabled {
+  cursor: auto;
+  opacity: 0.5;
+  background-color: var(--color-light);
+  box-shadow: none;
+}
+.btn-garage.disabled {
+  &:hover::after {
+    transform: scaleX(-1) none;
+  }
+}
+.btn-winners.disabled {
+  &:hover::after {
+    transform: none;
+  }
+}
