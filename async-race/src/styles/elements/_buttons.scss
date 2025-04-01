@@ -125,3 +125,9 @@
     transform: none;
   }
 }
+.btn-next.disabled,
+.btn-prev.disabled {
+  cursor: auto;
+  opacity: 0.5;
+  box-shadow: none;
+}
