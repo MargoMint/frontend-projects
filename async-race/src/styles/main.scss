@@ -11,6 +11,10 @@
 
 body {
   background-color: var(--color-primary);
+  background-image: url(../img/background-img.png);
+  background-repeat: no-repeat;
+  background-position: left top;
+  background-size: 530px;
 }
 
 a {

@@ -22,6 +22,11 @@
 }
 
 .btn {
+  &-create,
+  &-update {
+    background-color: var(--color-accent-hover);
+  }
+
   &-start,
   &-stop {
     font-size: 12px;
@@ -135,6 +140,6 @@
   opacity: 0.5;
   box-shadow: none;
   &:hover {
-    background-color: var(--color-accent);
+    background-color: var(--color-accent-hover);
   }
 }
