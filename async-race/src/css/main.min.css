@@ -3,6 +3,7 @@
   --color-accent-hover: #275481;
   --color-primary: #1a1a1a;
   --color-light: #f8f8f8;
+  --main-gap: 8px;
 }
 .page {
   margin: 0 auto;
@@ -37,8 +38,38 @@
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
-  gap: 8px;
+  gap: var(--main-gap);
   margin-top: 16px;
+}
+.page__form {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  gap: var(--main-gap);
+}
+.page__form-item {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: var(--main-gap);
+}
+.page__form-input {
+  border-radius: 3px;
+}
+.page__input-text {
+  width: 200px;
+  padding-left: var(--main-gap);
+}
+.page__input-color {
+  width: 50px;
 }
 .page__car-img {
   margin-top: auto;
@@ -53,7 +84,7 @@
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
-  gap: 8px;
+  gap: var(--main-gap);
 }
 .page__car-name {
   color: var(--color-light);
@@ -82,13 +113,13 @@
   -webkit-box-align: center;
   -ms-flex-align: center;
   align-items: center;
-  margin-bottom: 8px;
+  margin-bottom: var(--main-gap);
 }
 .page__car-row-main {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
-  gap: 8px;
+  gap: var(--main-gap);
   -webkit-box-align: center;
   -ms-flex-align: center;
   align-items: center;
@@ -241,11 +272,17 @@
   transform: none;
 }
 .btn-next.disabled,
-.btn-prev.disabled {
+.btn-prev.disabled,
+.btn-update.disabled {
   cursor: auto;
   opacity: 0.5;
   -webkit-box-shadow: none;
   box-shadow: none;
+}
+.btn-next.disabled:hover,
+.btn-prev.disabled:hover,
+.btn-update.disabled:hover {
+  background-color: var(--color-accent);
 }
 * {
   -webkit-box-sizing: border-box;
@@ -270,4 +307,8 @@ h4,
 h5,
 h6 {
   font-weight: inherit;
+}
+input {
+  outline: none;
+  border: none;
 } /*# sourceMappingURL=main.min.css.map */

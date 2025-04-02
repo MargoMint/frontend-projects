@@ -115,19 +115,26 @@
   background-color: var(--color-light);
   box-shadow: none;
 }
+
 .btn-garage.disabled {
   &:hover::before {
     transform: scaleX(-1) translateX(0px);
   }
 }
+
 .btn-winners.disabled {
   &:hover::after {
     transform: none;
   }
 }
+
 .btn-next.disabled,
-.btn-prev.disabled {
+.btn-prev.disabled,
+.btn-update.disabled {
   cursor: auto;
   opacity: 0.5;
   box-shadow: none;
+  &:hover {
+    background-color: var(--color-accent);
+  }
 }

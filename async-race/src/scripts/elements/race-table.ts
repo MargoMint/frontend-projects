@@ -2,6 +2,7 @@ import { createElement } from '../utils/create-element';
 import { createButton } from '../utils/create-button';
 import { renderCar } from '../utils/render-car';
 import { Car } from '../api/api';
+import { updateSelectedCar } from '../api/car-form';
 
 export function createCarContainer(): HTMLDivElement {
   const carContainer = createElement('div', {
@@ -32,7 +33,7 @@ export function renderCarRow(car: Car, container: HTMLElement): HTMLDivElement {
   const selectButton = createButton({
     text: 'Select',
     classNames: ['btn-select'],
-    onClick: () => console.log('Click Select', car.id),
+    onClick: () => updateSelectedCar(car),
   });
 
   const removeButton = createButton({

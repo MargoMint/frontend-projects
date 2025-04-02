@@ -22,8 +22,33 @@
 
   &__pagination-buttons-container {
     display: flex;
-    gap: 8px;
+    gap: var(--main-gap);
     margin-top: 16px;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-bottom: 20px;
+    gap: var(--main-gap);
+    &-item {
+      display: flex;
+      gap: var(--main-gap);
+    }
+    &-input {
+      border-radius: 3px;
+    }
+  }
+
+  &__input {
+    &-text {
+      width: 200px;
+      padding-left: var(--main-gap);
+    }
+    &-color {
+      width: 50px;
+    }
   }
 
   &__car {
@@ -39,7 +64,7 @@
 
     &-controls {
       display: flex;
-      gap: 8px;
+      gap: var(--main-gap);
     }
 
     &-name {
@@ -59,11 +84,11 @@
         display: flex;
         gap: 12px;
         align-items: center;
-        margin-bottom: 8px;
+        margin-bottom: var(--main-gap);
       }
       &-main {
         display: flex;
-        gap: 8px;
+        gap: var(--main-gap);
         align-items: center;
         border-bottom: dashed 1px var(--color-light);
         background-image: url(../img/finish-flag.png);
