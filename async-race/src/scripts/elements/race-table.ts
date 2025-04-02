@@ -1,8 +1,13 @@
 import { createElement } from '../utils/create-element';
 import { createButton } from '../utils/create-button';
 import { renderCar } from '../utils/render-car';
-import { Car } from '../api/api';
+import { Car, deleteCar } from '../api/api';
 import { updateSelectedCar } from '../api/car-form';
+import {
+  previousPage,
+  updateCars,
+  updatePaginationButtons,
+} from '../utils/pagination';
 
 export function createCarContainer(): HTMLDivElement {
   const carContainer = createElement('div', {
@@ -17,7 +22,11 @@ export function createCarContainer(): HTMLDivElement {
   return carContainer;
 }
 
-export function renderCarRow(car: Car, container: HTMLElement): HTMLDivElement {
+export function renderCarRow(
+  car: Car,
+  container: HTMLElement,
+  pagination?: { currentPage: number; totalCarsCount: number },
+): HTMLDivElement {
   const carRow = createElement('div', {
     classNames: ['page__car-row'],
   });
@@ -39,7 +48,32 @@ export function renderCarRow(car: Car, container: HTMLElement): HTMLDivElement {
   const removeButton = createButton({
     text: 'Remove',
     classNames: ['btn-remove'],
-    onClick: () => console.log('Click Remove', car.id),
+    onClick: async () => {
+      await deleteCar(car.id);
+      carRow.remove();
+      const carContainer = document.querySelector('.page__cars-container');
+
+      if (pagination) {
+        pagination.totalCarsCount--;
+      }
+
+      if (pagination && carContainer && carContainer.children.length === 0) {
+        if (pagination.currentPage > 1) {
+          pagination.currentPage--;
+        }
+      }
+
+      const previousButton = document.querySelector('.btn-prev');
+      const nextButton = document.querySelector('.btn-next');
+      if (
+        previousButton instanceof HTMLButtonElement &&
+        nextButton instanceof HTMLButtonElement
+      ) {
+        previousPage(previousButton, nextButton);
+        await updateCars(previousButton, nextButton);
+        updatePaginationButtons(previousButton, nextButton);
+      }
+    },
   });
 
   const carName = createElement('div', {

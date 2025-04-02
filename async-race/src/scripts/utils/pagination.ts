@@ -38,6 +38,8 @@ export async function updateCars(
   previousButton?: HTMLButtonElement,
   nextButton?: HTMLButtonElement,
 ): Promise<void> {
+  pagination.totalCarsCount = (await getCars(1, 1000)).length;
+
   const cars = await getCars(pagination.currentPage, CARS_PER_PAGE);
   const carContainer = document.querySelector('.page__cars-container');
 
