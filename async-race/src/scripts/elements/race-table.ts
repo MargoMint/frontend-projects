@@ -3,11 +3,8 @@ import { createButton } from '../utils/create-button';
 import { renderCar } from '../utils/render-car';
 import { Car, deleteCar } from '../api/api';
 import { updateSelectedCar } from '../api/car-form';
-import {
-  previousPage,
-  updateCars,
-  updatePaginationButtons,
-} from '../utils/pagination';
+import { previousPage } from '../utils/pagination';
+import { CARS_PER_PAGE } from '../utils/pagination';
 
 export function createCarContainer(): HTMLDivElement {
   const carContainer = createElement('div', {
@@ -25,7 +22,7 @@ export function createCarContainer(): HTMLDivElement {
 export function renderCarRow(
   car: Car,
   container: HTMLElement,
-  pagination?: { currentPage: number; totalCarsCount: number },
+  pagination: { currentPage: number; totalCarsCount: number },
 ): HTMLDivElement {
   const carRow = createElement('div', {
     classNames: ['page__car-row'],
@@ -51,27 +48,26 @@ export function renderCarRow(
     onClick: async () => {
       await deleteCar(car.id);
       carRow.remove();
+
       const carContainer = document.querySelector('.page__cars-container');
+      const isPageEmpty = carContainer && carContainer.children.length === 0;
+      const isLastPage =
+        pagination.currentPage * CARS_PER_PAGE >= pagination.totalCarsCount;
 
-      if (pagination) {
+      if (pagination.totalCarsCount > 0) {
         pagination.totalCarsCount--;
-      }
-
-      if (pagination && carContainer && carContainer.children.length === 0) {
-        if (pagination.currentPage > 1) {
-          pagination.currentPage--;
-        }
       }
 
       const previousButton = document.querySelector('.btn-prev');
       const nextButton = document.querySelector('.btn-next');
+
       if (
+        isPageEmpty &&
+        isLastPage &&
         previousButton instanceof HTMLButtonElement &&
         nextButton instanceof HTMLButtonElement
       ) {
-        previousPage(previousButton, nextButton);
-        await updateCars(previousButton, nextButton);
-        updatePaginationButtons(previousButton, nextButton);
+        await previousPage(previousButton, nextButton);
       }
     },
   });

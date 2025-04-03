@@ -4,7 +4,7 @@ import { createElement } from './create-element';
 import { renderCarRow } from '../elements/race-table';
 import { updatePageIndicator } from './page-indicator';
 
-const CARS_PER_PAGE = 7;
+export const CARS_PER_PAGE = 7;
 
 const pagination = {
   currentPage: 1,
@@ -15,25 +15,26 @@ export function getCurrentPage(): number {
   return pagination.currentPage;
 }
 
-export function nextPage(
+export async function nextPage(
   previousButton: HTMLButtonElement,
   nextButton: HTMLButtonElement,
-): void {
+): Promise<void> {
   if (pagination.currentPage * CARS_PER_PAGE < pagination.totalCarsCount) {
     pagination.currentPage++;
-    updateCars(previousButton, nextButton);
+    await updateCars(previousButton, nextButton);
     updatePageIndicator();
   }
 }
 
-export function previousPage(
+export async function previousPage(
   previousButton: HTMLButtonElement,
   nextButton: HTMLButtonElement,
-): void {
+): Promise<void> {
   if (pagination.currentPage > 1) {
     pagination.currentPage--;
-    updateCars(previousButton, nextButton);
+    await updateCars(previousButton, nextButton);
     updatePageIndicator();
+    updatePaginationButtons(previousButton, nextButton);
   }
 }
 
@@ -51,7 +52,7 @@ export async function updateCars(
       carContainer.removeChild(carContainer.firstChild);
     }
     cars.forEach((car) => {
-      renderCarRow(car, carContainer);
+      renderCarRow(car, carContainer, pagination);
     });
   }
 
@@ -63,6 +64,16 @@ export async function updateCars(
 export async function setupPaginationControls(): Promise<void> {
   pagination.totalCarsCount = (await getCars(1, 1000)).length;
 
+  const pageElement = document.querySelector('.page');
+  if (!pageElement) return;
+
+  const oldpaginationButtonsContainer = pageElement.querySelector(
+    '.page__pagination-buttons-container',
+  );
+  if (oldpaginationButtonsContainer) {
+    oldpaginationButtonsContainer.remove();
+  }
+
   const paginationButtonsContainer = createElement('div', {
     classNames: ['page__pagination-buttons-container'],
   });
@@ -70,21 +81,17 @@ export async function setupPaginationControls(): Promise<void> {
   const previousButton = createButton({
     text: 'Previous',
     classNames: ['btn-prev'],
-    onClick: () => previousPage(previousButton, nextButton),
+    onClick: async () => await previousPage(previousButton, nextButton),
   });
 
   const nextButton = createButton({
     text: 'Next',
     classNames: ['btn-next'],
-    onClick: () => nextPage(previousButton, nextButton),
+    onClick: async () => await nextPage(previousButton, nextButton),
   });
 
   paginationButtonsContainer.append(previousButton, nextButton);
-
-  const pageElement = document.querySelector('.page');
-  if (pageElement) {
-    pageElement.appendChild(paginationButtonsContainer);
-  }
+  pageElement.appendChild(paginationButtonsContainer);
 
   updatePaginationButtons(previousButton, nextButton);
 }

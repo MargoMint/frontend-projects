@@ -4,8 +4,16 @@ import { getCurrentPage } from './pagination';
 const PAGE_STORAGE_KEY = 'currentPage';
 
 export function createPageIndicator(): HTMLDivElement {
-  const storedPage = localStorage.getItem(PAGE_STORAGE_KEY);
-  const currentPage = storedPage ? Number(storedPage) : getCurrentPage();
+  const isFirstVisit = sessionStorage.getItem('visited');
+
+  const currentPage = isFirstVisit
+    ? 1
+    : Number(localStorage.getItem(PAGE_STORAGE_KEY)) || getCurrentPage();
+
+  if (isFirstVisit) {
+    localStorage.setItem(PAGE_STORAGE_KEY, '1');
+    sessionStorage.setItem('visited', 'true');
+  }
 
   const pageIndicator = createElement('div', {
     classNames: ['page__indicator'],
