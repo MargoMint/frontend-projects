@@ -1,9 +1,9 @@
 import { renderGaragePage } from './pages/garage-page';
 import { renderWinnersPage } from './pages/winners-page';
 
-const routes: Record<string, () => void> = {
-  '#/': renderGaragePage,
-  '#winners': renderWinnersPage,
+const routes: Record<string, () => Promise<void>> = {
+  '#/': async () => await renderGaragePage(),
+  '#winners': async () => await renderWinnersPage(),
 };
 
 export function handleRouteChange(): void {

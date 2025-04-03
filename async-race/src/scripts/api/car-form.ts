@@ -36,8 +36,9 @@ export function createCarForms(): HTMLElement {
   const createCarButton = createButton({
     text: 'Create',
     classNames: ['btn-create'],
-    onClick: () => {
-      createCar(createCarInput.value, createCarColor.value);
+    onClick: async () => {
+      if (!createCarInput.value) return;
+      await createCar(createCarInput.value, createCarColor.value);
       createCarInput.value = '';
       createCarColor.value = DEFAULT_CAR_COLOR;
     },
