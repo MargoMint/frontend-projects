@@ -2,6 +2,7 @@ import { getCars } from '../api/api';
 import { createButton } from './create-button';
 import { createElement } from './create-element';
 import { renderCarRow } from '../elements/race-table';
+import { updatePageIndicator } from './page-indicator';
 
 const CARS_PER_PAGE = 7;
 
@@ -21,6 +22,7 @@ export function nextPage(
   if (pagination.currentPage * CARS_PER_PAGE < pagination.totalCarsCount) {
     pagination.currentPage++;
     updateCars(previousButton, nextButton);
+    updatePageIndicator();
   }
 }
 
@@ -31,6 +33,7 @@ export function previousPage(
   if (pagination.currentPage > 1) {
     pagination.currentPage--;
     updateCars(previousButton, nextButton);
+    updatePageIndicator();
   }
 }
 

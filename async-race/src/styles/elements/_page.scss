@@ -52,6 +52,11 @@
     }
   }
 
+  &__indicator {
+    color: var(--color-light);
+    margin-bottom: var(--main-gap);
+  }
+
   &__car {
     &-img {
       margin-top: auto;

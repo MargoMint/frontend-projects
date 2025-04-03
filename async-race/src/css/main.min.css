@@ -72,6 +72,10 @@
 .page__input-color {
   width: 50px;
 }
+.page__indicator {
+  color: var(--color-light);
+  margin-bottom: var(--main-gap);
+}
 .page__car-img {
   margin-top: auto;
   width: 100px;

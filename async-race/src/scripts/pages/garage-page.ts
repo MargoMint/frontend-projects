@@ -4,6 +4,7 @@ import { updateCars } from '../utils/pagination';
 import { setupPaginationControls } from '../utils/pagination';
 import { createCarContainer } from '../elements/race-table';
 import { createCarForms } from '../api/car-form';
+import { createPageIndicator } from '../utils/page-indicator';
 
 export function renderGaragePage(): void {
   const navigation = createNavigation(
@@ -15,7 +16,7 @@ export function renderGaragePage(): void {
 
   const page = document.querySelector('.page');
   if (page) {
-    page.append(createCarForms());
+    page.append(createCarForms(), createPageIndicator());
   }
 
   createCarContainer();
