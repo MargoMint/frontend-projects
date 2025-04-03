@@ -11,6 +11,7 @@ export function renderPage(
   const header = createElement('h1', {
     classNames: ['page__title'],
     textContent: title,
+    attributes: { id: 'title' },
   });
 
   root.appendChild(container);

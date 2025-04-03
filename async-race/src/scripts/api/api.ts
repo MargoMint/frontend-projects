@@ -1,4 +1,6 @@
 import { updateCars } from '../utils/pagination';
+import { updateGarageTitle } from '../utils/update-title';
+
 const BASE_URL = 'http://127.0.0.1:3000';
 
 export type Car = {
@@ -30,6 +32,7 @@ export async function createCar(name: string, color: string): Promise<Car> {
   if (!response.ok) throw new Error('Car creation error');
   const car = response.json();
   await updateCars();
+  await updateGarageTitle();
   return car;
 }
 
@@ -39,6 +42,7 @@ export async function deleteCar(id: number): Promise<void> {
   });
   if (!response.ok) throw new Error(`Error deleting car with ID ${id}`);
   await updateCars();
+  await updateGarageTitle();
 }
 
 export async function updateCar(
@@ -55,4 +59,11 @@ export async function updateCar(
   const car = response.json();
   await updateCars();
   return car;
+}
+
+export async function getTotalCars(): Promise<number> {
+  const response = await fetch(`${BASE_URL}/garage`);
+  if (!response.ok) throw new Error('Error loading total car count');
+  const cars = await response.json();
+  return cars.length;
 }

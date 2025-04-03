@@ -5,14 +5,17 @@ import { setupPaginationControls } from '../utils/pagination';
 import { createCarContainer } from '../elements/race-table';
 import { createCarForms } from '../api/car-form';
 import { createPageIndicator } from '../utils/page-indicator';
+import { getTotalCars } from '../api/api';
 
 export async function renderGaragePage(): Promise<void> {
+  const totalCars = await getTotalCars();
+
   const navigation = createNavigation(
     () => console.log('hello'),
     () => (window.location.hash = '#winners'),
   );
 
-  renderPage('Garage', [navigation]);
+  renderPage(`Garage (${totalCars})`, [navigation]);
 
   const page = document.querySelector('.page');
   if (page) {
