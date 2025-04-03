@@ -14,6 +14,7 @@
   font-size: 36px;
   font-weight: 700;
   color: var(--color-accent);
+  margin-bottom: var(--main-gap);
 }
 .page__btn-header {
   display: -webkit-box;
@@ -292,6 +293,17 @@
 .btn-prev.disabled:hover,
 .btn-update.disabled:hover {
   background-color: var(--color-accent-hover);
+}
+@media (max-width: 768px) {
+  .page__car-img {
+    width: 65px;
+  }
+  .page__car-name {
+    font-size: 14px;
+  }
+  .page__car-row-main {
+    background-position: right 30px bottom 2px;
+  }
 }
 * {
   -webkit-box-sizing: border-box;

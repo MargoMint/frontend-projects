@@ -1,0 +1,17 @@
+@media (max-width: 768px) {
+  .page {
+    &__car {
+      &-img {
+        width: 65px;
+      }
+
+      &-name {
+        font-size: 14px;
+      }
+
+      &-row-main {
+        background-position: right 30px bottom 2px;
+      }
+    }
+  }
+}
