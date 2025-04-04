@@ -111,6 +111,21 @@
         6px 10px 15px rgb(0 0 0 / 30%);
     }
   }
+
+  &-race,
+  &-reset,
+  &-generate {
+    color: var(--color-primary);
+    background-color: var(--color-light);
+
+    &:hover {
+      background-color: var(--color-light);
+      box-shadow:
+        inset -6px 0 6px rgb(0 0 0 / 40%),
+        inset 0 -6px 6px rgb(0 0 0 / 50%),
+        6px 10px 15px rgb(0 0 0 / 50%);
+    }
+  }
 }
 
 .btn-garage.disabled,

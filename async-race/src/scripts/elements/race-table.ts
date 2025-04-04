@@ -21,7 +21,7 @@ export function createCarContainer(): HTMLDivElement {
 
 export function renderCarRow(
   car: Car,
-  container: HTMLElement,
+  container: HTMLElement | DocumentFragment,
   pagination: { currentPage: number; totalCarsCount: number },
 ): HTMLDivElement {
   const carRow = createElement('div', {

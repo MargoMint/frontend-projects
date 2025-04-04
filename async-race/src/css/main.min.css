@@ -77,6 +77,13 @@
   color: var(--color-light);
   margin-bottom: var(--main-gap);
 }
+.page__action-container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: var(--main-gap);
+  margin-bottom: var(--main-gap);
+}
 .page__car-img {
   margin-top: auto;
   width: 100px;
@@ -264,6 +271,25 @@
     inset -6px 0 6px rgba(0, 0, 0, 0.2),
     inset 0 -6px 6px rgba(0, 0, 0, 0.3),
     6px 10px 15px rgba(0, 0, 0, 0.3);
+}
+.btn-race,
+.btn-reset,
+.btn-generate {
+  color: var(--color-primary);
+  background-color: var(--color-light);
+}
+.btn-race:hover,
+.btn-reset:hover,
+.btn-generate:hover {
+  background-color: var(--color-light);
+  -webkit-box-shadow:
+    inset -6px 0 6px rgba(0, 0, 0, 0.4),
+    inset 0 -6px 6px rgba(0, 0, 0, 0.5),
+    6px 10px 15px rgba(0, 0, 0, 0.5);
+  box-shadow:
+    inset -6px 0 6px rgba(0, 0, 0, 0.4),
+    inset 0 -6px 6px rgba(0, 0, 0, 0.5),
+    6px 10px 15px rgba(0, 0, 0, 0.5);
 }
 .btn-garage.disabled,
 .btn-winners.disabled {

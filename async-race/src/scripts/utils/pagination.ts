@@ -6,7 +6,7 @@ import { updatePageIndicator } from './page-indicator';
 
 export const CARS_PER_PAGE = 7;
 
-const pagination = {
+export const pagination = {
   currentPage: 1,
   totalCarsCount: 0,
 };

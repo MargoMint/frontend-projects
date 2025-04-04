@@ -16,9 +16,14 @@ export function handleRouteChange(): void {
 }
 
 window.addEventListener('hashchange', handleRouteChange);
+
 window.addEventListener('DOMContentLoaded', () => {
   if (!window.location.hash) {
     window.location.hash = '#/';
   }
   handleRouteChange();
+});
+
+window.addEventListener('load', () => {
+  localStorage.removeItem('currentPage');
 });

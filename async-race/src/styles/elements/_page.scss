@@ -58,6 +58,12 @@
     margin-bottom: var(--main-gap);
   }
 
+  &__action-container {
+    display: flex;
+    gap: var(--main-gap);
+    margin-bottom: var(--main-gap);
+  }
+
   &__car {
     &-img {
       margin-top: auto;
