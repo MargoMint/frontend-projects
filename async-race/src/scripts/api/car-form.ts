@@ -2,6 +2,7 @@ import { createElement } from '../utils/create-element';
 import { createButton } from '../utils/create-button';
 import { createCar, updateCar } from './api';
 import { Car } from './api';
+import { updatePaginationButtons } from '../utils/pagination';
 
 const DEFAULT_CAR_COLOR = '#000000';
 let selectedCar: Car | null = null;
@@ -41,6 +42,15 @@ export function createCarForms(): HTMLElement {
       await createCar(createCarInput.value, createCarColor.value);
       createCarInput.value = '';
       createCarColor.value = DEFAULT_CAR_COLOR;
+
+      const previousButton = document.querySelector('.btn-prev');
+      const nextButton = document.querySelector('.btn-next');
+      if (
+        previousButton instanceof HTMLButtonElement &&
+        nextButton instanceof HTMLButtonElement
+      ) {
+        updatePaginationButtons(previousButton, nextButton);
+      }
     },
   });
 
