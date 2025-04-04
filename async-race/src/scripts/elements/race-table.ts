@@ -2,7 +2,7 @@ import { createElement } from '../utils/create-element';
 import { createButton } from '../utils/create-button';
 import { renderCar } from '../utils/render-car';
 import { Car, deleteCar } from '../api/api';
-import { updateSelectedCar } from '../api/car-form';
+import { updateSelectedCar } from './car-form';
 import { previousPage } from '../utils/pagination';
 import { CARS_PER_PAGE } from '../utils/pagination';
 

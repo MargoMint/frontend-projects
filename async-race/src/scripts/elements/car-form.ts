@@ -1,7 +1,7 @@
 import { createElement } from '../utils/create-element';
 import { createButton } from '../utils/create-button';
-import { createCar, updateCar } from './api';
-import { Car } from './api';
+import { createCar, updateCar } from '../api/api';
+import { Car } from '../api/api';
 import { updatePaginationButtons } from '../utils/pagination';
 
 const DEFAULT_CAR_COLOR = '#000000';

@@ -3,7 +3,7 @@ import { createNavigation } from '../utils/create-navigation';
 import { updateCars } from '../utils/pagination';
 import { setupPaginationControls } from '../utils/pagination';
 import { createCarContainer } from '../elements/race-table';
-import { createCarForms } from '../api/car-form';
+import { createCarForms } from '../elements/car-form';
 import { createPageIndicator } from '../utils/page-indicator';
 import { getTotalCars } from '../api/api';
 
