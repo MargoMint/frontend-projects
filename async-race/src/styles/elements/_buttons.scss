@@ -129,7 +129,10 @@
 }
 
 .btn-garage.disabled,
-.btn-winners.disabled {
+.btn-winners.disabled,
+.btn-race.disabled,
+.btn-reset.disabled,
+.btn-generate.disabled {
   cursor: auto;
   opacity: 0.5;
   background-color: var(--color-light);

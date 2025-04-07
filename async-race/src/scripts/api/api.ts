@@ -109,6 +109,7 @@ export async function startCar(id: number): Promise<number | null> {
       }
 
       stopCarAnimation(id);
+
       return null;
     }
 

@@ -13,6 +13,33 @@ export function createActionButtons(): HTMLDivElement {
     text: 'Race',
     classNames: ['btn-race'],
     onClick: async () => {
+      const generateHundredCarsButton = document.querySelector('.btn-generate');
+      if (generateHundredCarsButton instanceof HTMLButtonElement) {
+        generateHundredCarsButton.disabled = true;
+        generateHundredCarsButton.classList.add('disabled');
+      }
+
+      const resetButton = document.querySelector('.btn-reset');
+      if (resetButton instanceof HTMLButtonElement) {
+        resetButton.disabled = true;
+        resetButton.classList.add('disabled');
+      }
+
+      const nextButton = document.querySelector('.btn-next');
+      if (nextButton instanceof HTMLButtonElement) {
+        nextButton.disabled = true;
+        nextButton.classList.add('disabled');
+      }
+
+      const previousButton = document.querySelector('.btn-prev');
+      if (previousButton instanceof HTMLButtonElement) {
+        previousButton.disabled = true;
+        previousButton.classList.add('disabled');
+      }
+
+      raceButton.disabled = true;
+      raceButton.classList.add('disabled');
+
       const carElements =
         document.querySelectorAll<HTMLElement>('[id^="car-"]');
       await raceAllCars(carElements);
@@ -26,6 +53,30 @@ export function createActionButtons(): HTMLDivElement {
       const carElements =
         document.querySelectorAll<HTMLElement>('[id^="car-"]');
       resetAllCarPositions(carElements);
+
+      const generateHundredCarsButton = document.querySelector('.btn-generate');
+      if (generateHundredCarsButton instanceof HTMLButtonElement) {
+        generateHundredCarsButton.disabled = false;
+        generateHundredCarsButton.classList.remove('disabled');
+      }
+
+      const raceButton = document.querySelector('.btn-race');
+      if (raceButton instanceof HTMLButtonElement) {
+        raceButton.disabled = false;
+        raceButton.classList.remove('disabled');
+      }
+
+      const nextButton = document.querySelector('.btn-next');
+      if (nextButton instanceof HTMLButtonElement) {
+        nextButton.disabled = false;
+        nextButton.classList.remove('disabled');
+      }
+
+      const previousButton = document.querySelector('.btn-prev');
+      if (previousButton instanceof HTMLButtonElement) {
+        previousButton.disabled = false;
+        previousButton.classList.remove('disabled');
+      }
     },
   });
 

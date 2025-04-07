@@ -86,4 +86,10 @@ export async function raceAllCars(
   });
 
   await Promise.all(startCarPromises);
+
+  const resetButton = document.querySelector('.btn-reset');
+  if (resetButton instanceof HTMLButtonElement) {
+    resetButton.disabled = false;
+    resetButton.classList.remove('disabled');
+  }
 }
