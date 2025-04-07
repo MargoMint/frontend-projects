@@ -45,3 +45,9 @@ function updateButtonsState(
   toGarageButton.classList.toggle('disabled', hash === '#/');
   toWinnersButton.classList.toggle('disabled', hash === '#winners');
 }
+
+export function navigateTo(hash: string): void {
+  if (window.location.hash !== hash) {
+    window.location.hash = hash;
+  }
+}

@@ -1,5 +1,5 @@
 import { renderPage } from '../utils/render-page';
-import { createNavigation } from '../utils/create-navigation';
+import { createNavigation, navigateTo } from '../utils/create-navigation';
 import { updateCars } from '../utils/pagination';
 import { setupPaginationControls } from '../utils/pagination';
 import { createCarContainer } from '../elements/race-table';
@@ -12,8 +12,8 @@ export async function renderGaragePage(): Promise<void> {
   const totalCars = await getTotalCars();
 
   const navigation = createNavigation(
-    () => console.log('hello'),
-    () => (window.location.hash = '#winners'),
+    () => navigateTo('#/'),
+    () => navigateTo('#winners'),
   );
 
   renderPage(`Garage (${totalCars})`, [navigation]);
