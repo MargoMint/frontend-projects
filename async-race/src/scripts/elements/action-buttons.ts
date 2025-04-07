@@ -2,7 +2,7 @@ import { createElement } from '../utils/create-element';
 import { createButton } from '../utils/create-button';
 import { updatePaginationButtons, updateCars } from '../utils/pagination';
 import { generateHundredCars } from '../utils/generate-hundred-cars';
-import { resetAllCarPositions } from '../utils/car-animation';
+import { resetAllCarPositions, raceAllCars } from '../utils/car-animation';
 
 export function createActionButtons(): HTMLDivElement {
   const actionButtonsContainer = createElement('div', {
@@ -12,8 +12,10 @@ export function createActionButtons(): HTMLDivElement {
   const raceButton = createButton({
     text: 'Race',
     classNames: ['btn-race'],
-    onClick: () => {
-      console.log('Race button clicked');
+    onClick: async () => {
+      const carElements =
+        document.querySelectorAll<HTMLElement>('[id^="car-"]');
+      await raceAllCars(carElements);
     },
   });
 

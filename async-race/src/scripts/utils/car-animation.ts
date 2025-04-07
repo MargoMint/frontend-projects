@@ -1,3 +1,5 @@
+import { startCar } from '../api/api';
+
 const animations = new Map<number, number>();
 
 const MAIN_GAP: number = 8;
@@ -72,4 +74,16 @@ export function resetAllCarPositions(
     stopCarAnimation(id, true);
     resetCarPosition(carElement, id);
   });
+}
+
+export async function raceAllCars(
+  carElements: NodeListOf<HTMLElement>,
+): Promise<void> {
+  const startCarPromises = Array.from(carElements).map((carElement) => {
+    const idString = carElement.id.split('-')[1];
+    const id = Number(idString);
+    return startCar(id);
+  });
+
+  await Promise.all(startCarPromises);
 }
