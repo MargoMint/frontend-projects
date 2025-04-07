@@ -6,7 +6,7 @@ import { createCarContainer } from '../elements/race-table';
 import { createCarForms } from '../elements/car-form';
 import { createPageIndicator } from '../utils/page-indicator';
 import { getTotalCars } from '../api/api';
-import { createActionButtons } from '../utils/generate-hundred-cars';
+import { createActionButtons } from '../elements/action-buttons';
 
 export async function renderGaragePage(): Promise<void> {
   const totalCars = await getTotalCars();

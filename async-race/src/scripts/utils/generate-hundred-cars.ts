@@ -1,8 +1,6 @@
-import { createElement } from './create-element';
-import { createButton } from './create-button';
 import { createCar } from '../api/api';
 import { renderCarRow } from '../elements/race-table';
-import { pagination, updatePaginationButtons, updateCars } from './pagination';
+import { pagination } from './pagination';
 
 const carsBrands = [
   'Tesla',
@@ -87,52 +85,4 @@ export async function generateHundredCars() {
   }
 
   carContainer.appendChild(fragment);
-}
-
-export function createActionButtons(): HTMLDivElement {
-  const actionButtonsContainer = createElement('div', {
-    classNames: ['page__action-container'],
-  });
-
-  const raceButton = createButton({
-    text: 'Race',
-    classNames: ['btn-race'],
-    onClick: () => {
-      console.log('Race button clicked');
-    },
-  });
-
-  const resetButton = createButton({
-    text: 'Reset',
-    classNames: ['btn-reset'],
-    onClick: () => {
-      console.log('Reset button clicked');
-    },
-  });
-
-  const generateHundredCarsButton = createButton({
-    text: 'Generate cars',
-    classNames: ['btn-generate'],
-    onClick: async () => {
-      await generateHundredCars();
-      await updateCars();
-
-      const previousButton = document.querySelector('.btn-prev');
-      const nextButton = document.querySelector('.btn-next');
-      if (
-        previousButton instanceof HTMLButtonElement &&
-        nextButton instanceof HTMLButtonElement
-      ) {
-        updatePaginationButtons(previousButton, nextButton);
-      }
-    },
-  });
-
-  actionButtonsContainer.append(
-    raceButton,
-    resetButton,
-    generateHundredCarsButton,
-  );
-
-  return actionButtonsContainer;
 }
