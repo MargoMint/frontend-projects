@@ -12,6 +12,8 @@ export function renderCar(car: Car, container: HTMLElement): void {
     classNames: ['page__car-img'],
   });
 
+  carElement.id = `car-${car.id}`;
+
   carElement.innerHTML = CAR_SVG.replace('{color}', car.color);
   container.appendChild(carElement);
 }

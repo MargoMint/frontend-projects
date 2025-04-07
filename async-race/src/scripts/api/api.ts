@@ -1,5 +1,6 @@
 import { updateCars } from '../utils/pagination';
 import { updateGarageTitle } from '../utils/update-title';
+import { animateCar, stopCarAnimation } from '../utils/car-animation';
 
 const BASE_URL = 'http://127.0.0.1:3000';
 
@@ -8,6 +9,8 @@ export type Car = {
   name: string;
   color: string;
 };
+
+const activeCars = new Set<number>();
 
 export async function getCars(page: number, limit: number): Promise<Car[]> {
   const response = await fetch(
@@ -56,7 +59,7 @@ export async function updateCar(
     body: JSON.stringify({ name, color }),
   });
   if (!response.ok) throw new Error(`Error updating car with ID ${id}`);
-  const car = response.json();
+  const car = await response.json();
   await updateCars();
   return car;
 }
@@ -66,4 +69,55 @@ export async function getTotalCars(): Promise<number> {
   if (!response.ok) throw new Error('Error loading total car count');
   const cars = await response.json();
   return cars.length;
+}
+
+export async function startCar(id: number): Promise<number | null> {
+  if (activeCars.has(id)) {
+    console.warn(`Car ID ${id} is already active.`);
+    return null;
+  }
+
+  activeCars.add(id);
+
+  try {
+    const startResponse = await fetch(
+      `${BASE_URL}/engine?id=${id}&status=started`,
+      {
+        method: 'PATCH',
+      },
+    );
+    if (!startResponse.ok) throw new Error(`Car start error for ID ${id}`);
+
+    const { velocity, distance } = await startResponse.json();
+    const time = distance / velocity;
+
+    animateCar(id, time);
+
+    const driveResponse = await fetch(
+      `${BASE_URL}/engine?id=${id}&status=drive`,
+      {
+        method: 'PATCH',
+      },
+    );
+    if (!driveResponse.ok) {
+      if (driveResponse.status === 500) {
+        console.warn(`Car ID ${id} broke down during drive.`);
+      }
+
+      if (driveResponse.status === 429) {
+        console.warn(`Car ID ${id} is already driving.`);
+      }
+
+      stopCarAnimation(id);
+      return null;
+    }
+
+    return time;
+  } catch (error) {
+    console.error(`Car start error for ID ${id}:`, error);
+    stopCarAnimation(id);
+    return null;
+  } finally {
+    activeCars.delete(id);
+  }
 }

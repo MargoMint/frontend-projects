@@ -1,10 +1,10 @@
 import { createElement } from '../utils/create-element';
 import { createButton } from '../utils/create-button';
 import { renderCar } from '../utils/render-car';
-import { Car, deleteCar } from '../api/api';
+import { Car, deleteCar, startCar } from '../api/api';
 import { updateSelectedCar } from './car-form';
-import { previousPage } from '../utils/pagination';
-import { CARS_PER_PAGE } from '../utils/pagination';
+import { CARS_PER_PAGE, previousPage } from '../utils/pagination';
+import { stopCarAnimation, resetCarPosition } from '../utils/car-animation';
 
 export function createCarContainer(): HTMLDivElement {
   const carContainer = createElement('div', {
@@ -88,13 +88,19 @@ export function renderCarRow(
   const startButton = createButton({
     text: 'A',
     classNames: ['btn-start'],
-    onClick: () => console.log('Start', car.id),
+    onClick: async () => await startCar(car.id),
   });
 
   const stopButton = createButton({
     text: 'B',
     classNames: ['btn-stop'],
-    onClick: () => console.log('Stop', car.id),
+    onClick: () => {
+      stopCarAnimation(car.id, true);
+      const carElement = document.getElementById(`car-${car.id}`);
+      if (carElement instanceof HTMLElement) {
+        resetCarPosition(carElement, car.id);
+      }
+    },
   });
 
   carControls.append(selectButton, removeButton);
