@@ -61,3 +61,15 @@ export function resetCarPosition(carElement: HTMLElement, id: number): void {
   carElement.classList.remove('broken');
   animations.delete(id);
 }
+
+export function resetAllCarPositions(
+  carElements: NodeListOf<HTMLElement>,
+): void {
+  carElements.forEach((carElement) => {
+    const idString = carElement.id.split('-')[1];
+    const id = Number(idString);
+
+    stopCarAnimation(id, true);
+    resetCarPosition(carElement, id);
+  });
+}

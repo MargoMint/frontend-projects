@@ -2,6 +2,7 @@ import { createElement } from '../utils/create-element';
 import { createButton } from '../utils/create-button';
 import { updatePaginationButtons, updateCars } from '../utils/pagination';
 import { generateHundredCars } from '../utils/generate-hundred-cars';
+import { resetAllCarPositions } from '../utils/car-animation';
 
 export function createActionButtons(): HTMLDivElement {
   const actionButtonsContainer = createElement('div', {
@@ -20,7 +21,9 @@ export function createActionButtons(): HTMLDivElement {
     text: 'Reset',
     classNames: ['btn-reset'],
     onClick: () => {
-      console.log('Reset button clicked');
+      const carElements =
+        document.querySelectorAll<HTMLElement>('[id^="car-"]');
+      resetAllCarPositions(carElements);
     },
   });
 
