@@ -6,6 +6,32 @@ import { resetAllCarPositions, raceAllCars } from '../utils/car-animation';
 import { resetRace } from '../api/api';
 
 export function createActionButtons(): HTMLDivElement {
+  const selectorsToDisable = [
+    '.btn-generate',
+    '.btn-reset',
+    '.btn-next',
+    '.btn-prev',
+    '.btn-race',
+    '.btn-garage',
+    '.btn-winners',
+    '.btn-create',
+    '.btn-select',
+    '.btn-remove',
+    '.btn-start',
+    '.btn-stop',
+  ];
+
+  const selectorsToEnable = [
+    '.btn-generate',
+    '.btn-reset',
+    '.btn-race',
+    '.btn-winners',
+    '.btn-create',
+    '.btn-select',
+    '.btn-remove',
+    '.btn-start',
+  ];
+
   const actionButtonsContainer = createElement('div', {
     classNames: ['page__action-container'],
   });
@@ -14,32 +40,7 @@ export function createActionButtons(): HTMLDivElement {
     text: 'Race',
     classNames: ['btn-race'],
     onClick: async () => {
-      const generateHundredCarsButton = document.querySelector('.btn-generate');
-      if (generateHundredCarsButton instanceof HTMLButtonElement) {
-        generateHundredCarsButton.disabled = true;
-        generateHundredCarsButton.classList.add('disabled');
-      }
-
-      const resetButton = document.querySelector('.btn-reset');
-      if (resetButton instanceof HTMLButtonElement) {
-        resetButton.disabled = true;
-        resetButton.classList.add('disabled');
-      }
-
-      const nextButton = document.querySelector('.btn-next');
-      if (nextButton instanceof HTMLButtonElement) {
-        nextButton.disabled = true;
-        nextButton.classList.add('disabled');
-      }
-
-      const previousButton = document.querySelector('.btn-prev');
-      if (previousButton instanceof HTMLButtonElement) {
-        previousButton.disabled = true;
-        previousButton.classList.add('disabled');
-      }
-
-      raceButton.disabled = true;
-      raceButton.classList.add('disabled');
+      toggleButtons(selectorsToDisable, true);
 
       const carElements =
         document.querySelectorAll<HTMLElement>('[id^="car-"]');
@@ -56,29 +57,22 @@ export function createActionButtons(): HTMLDivElement {
       resetAllCarPositions(carElements);
 
       resetRace();
+      toggleButtons(selectorsToEnable, false);
 
-      const generateHundredCarsButton = document.querySelector('.btn-generate');
-      if (generateHundredCarsButton instanceof HTMLButtonElement) {
-        generateHundredCarsButton.disabled = false;
-        generateHundredCarsButton.classList.remove('disabled');
-      }
-
-      const raceButton = document.querySelector('.btn-race');
-      if (raceButton instanceof HTMLButtonElement) {
-        raceButton.disabled = false;
-        raceButton.classList.remove('disabled');
-      }
-
-      const nextButton = document.querySelector('.btn-next');
-      if (nextButton instanceof HTMLButtonElement) {
-        nextButton.disabled = false;
-        nextButton.classList.remove('disabled');
-      }
+      const allStopButtons =
+        document.querySelectorAll<HTMLButtonElement>('.btn-stop');
+      allStopButtons.forEach((button) => {
+        button.disabled = true;
+        button.classList.add('disabled');
+      });
 
       const previousButton = document.querySelector('.btn-prev');
-      if (previousButton instanceof HTMLButtonElement) {
-        previousButton.disabled = false;
-        previousButton.classList.remove('disabled');
+      const nextButton = document.querySelector('.btn-next');
+      if (
+        previousButton instanceof HTMLButtonElement &&
+        nextButton instanceof HTMLButtonElement
+      ) {
+        updatePaginationButtons(previousButton, nextButton);
       }
     },
   });
@@ -108,4 +102,14 @@ export function createActionButtons(): HTMLDivElement {
   );
 
   return actionButtonsContainer;
+}
+
+export function toggleButtons(selectors: string[], disabled: boolean): void {
+  selectors.forEach((selector) => {
+    const buttons = document.querySelectorAll<HTMLButtonElement>(selector);
+    buttons.forEach((button) => {
+      button.disabled = disabled;
+      button.classList.toggle('disabled', disabled);
+    });
+  });
 }

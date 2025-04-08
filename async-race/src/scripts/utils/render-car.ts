@@ -14,6 +14,6 @@ export function renderCar(car: Car, container: HTMLElement): void {
 
   carElement.id = `car-${car.id}`;
 
-  carElement.innerHTML = CAR_SVG.replace('{color}', car.color);
+  carElement.innerHTML = CAR_SVG.replace(/{color}/g, car.color);
   container.appendChild(carElement);
 }

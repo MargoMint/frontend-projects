@@ -4,7 +4,11 @@ const animations = new Map<number, number>();
 
 const MAIN_GAP: number = 8;
 
-export function animateCar(id: number, time: number, onFinish: (id: number, time: number) => void): void {
+export function animateCar(
+  id: number,
+  time: number,
+  onFinish: (id: number, time: number) => void,
+): void {
   const carElement = document.getElementById(`car-${id}`);
   if (!carElement) return;
 
@@ -34,7 +38,7 @@ export function animateCar(id: number, time: number, onFinish: (id: number, time
 
     if (progress === 1) {
       onFinish(id, time);
-    }else if (progress < 1) {
+    } else if (progress < 1) {
       const frameId = requestAnimationFrame(step);
       animations.set(id, frameId);
     }
@@ -43,7 +47,7 @@ export function animateCar(id: number, time: number, onFinish: (id: number, time
   animations.set(id, frameId);
 }
 
-export function stopCarAnimation(id: number, reset = false): void {
+export function stopCarAnimation(id: number): void {
   const frameId = animations.get(id);
   if (frameId) {
     cancelAnimationFrame(frameId);
@@ -53,11 +57,26 @@ export function stopCarAnimation(id: number, reset = false): void {
   const carElement = document.getElementById(`car-${id}`);
   if (!carElement) return;
 
-  if (reset) {
-    carElement.classList.remove('broken');
-  } else {
-    carElement.classList.add('broken');
+  carElement.classList.remove('broken');
+}
+
+export function startCarAnimation(id: number): void {
+  const frameId = animations.get(id);
+  if (frameId) {
+    cancelAnimationFrame(frameId);
+    animations.delete(id);
   }
+
+  const carElement = document.getElementById(`car-${id}`);
+  if (!carElement) return;
+
+  carElement.classList.add('broken');
+}
+
+export function stopAllAnimations(): void {
+  animations.forEach((id) => {
+    stopCarAnimation(id);
+  });
 }
 
 export function resetCarPosition(carElement: HTMLElement, id: number): void {
@@ -73,7 +92,7 @@ export function resetAllCarPositions(
     const idString = carElement.id.split('-')[1];
     const id = Number(idString);
 
-    stopCarAnimation(id, true);
+    stopCarAnimation(id);
     resetCarPosition(carElement, id);
   });
 }
@@ -81,11 +100,11 @@ export function resetAllCarPositions(
 export async function raceAllCars(
   carElements: NodeListOf<HTMLElement>,
 ): Promise<void> {
-  const startCarPromises = Array.from(carElements).map((carElement) => {
+  const startCarPromises = Array.from(carElements).map(async (carElement) => {
     const idString = carElement.id.split('-')[1];
     const id = Number(idString);
-    
-    return startCar(id);
+
+    return await startCar(id);
   });
 
   await Promise.all(startCarPromises);

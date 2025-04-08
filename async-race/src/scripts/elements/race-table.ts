@@ -4,7 +4,7 @@ import { renderCar } from '../utils/render-car';
 import { Car, deleteCar, startCar } from '../api/api';
 import { updateSelectedCar } from './car-form';
 import { CARS_PER_PAGE, previousPage } from '../utils/pagination';
-import { stopCarAnimation, resetCarPosition } from '../utils/car-animation';
+import { startCarAnimation, resetCarPosition } from '../utils/car-animation';
 
 export function createCarContainer(): HTMLDivElement {
   const carContainer = createElement('div', {
@@ -88,20 +88,28 @@ export function renderCarRow(
   const startButton = createButton({
     text: 'A',
     classNames: ['btn-start'],
-    onClick: async () => await startCar(car.id),
+    onClick: async () => {
+      toggleStartButton(car.id, true);
+      toggleStopButton(car.id, false);
+      await startCar(car.id);
+    },
   });
+  startButton.id = `start-${car.id}`;
 
   const stopButton = createButton({
     text: 'B',
-    classNames: ['btn-stop'],
+    classNames: ['btn-stop', 'disabled'],
     onClick: () => {
-      stopCarAnimation(car.id, true);
+      startCarAnimation(car.id);
       const carElement = document.getElementById(`car-${car.id}`);
+      toggleStopButton(car.id, true);
+      toggleStartButton(car.id, false);
       if (carElement instanceof HTMLElement) {
         resetCarPosition(carElement, car.id);
       }
     },
   });
+  stopButton.id = `stop-${car.id}`;
 
   carControls.append(selectButton, removeButton);
   carRowHeader.append(carControls, carName);
@@ -114,4 +122,24 @@ export function renderCarRow(
   container.appendChild(carRow);
 
   return carRow;
+}
+
+export function toggleStopButton(carId: number, disabled: boolean): void {
+  const stopButton = document.querySelector<HTMLButtonElement>(
+    `#stop-${carId}`,
+  );
+  if (stopButton) {
+    stopButton.disabled = disabled;
+    stopButton.classList.toggle('disabled', disabled);
+  }
+}
+
+export function toggleStartButton(carId: number, disabled: boolean): void {
+  const startButton = document.querySelector<HTMLButtonElement>(
+    `#start-${carId}`,
+  );
+  if (startButton) {
+    startButton.disabled = disabled;
+    startButton.classList.toggle('disabled', disabled);
+  }
 }

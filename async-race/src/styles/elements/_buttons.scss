@@ -153,13 +153,32 @@
 
 .btn-next.disabled,
 .btn-prev.disabled,
-.btn-update.disabled {
+.btn-update.disabled,
+.btn-create.disabled {
   cursor: auto;
   opacity: 0.5;
   box-shadow: none;
   &:hover {
     background-color: var(--color-accent-hover);
   }
+}
+
+.btn-select.disabled,
+.btn-remove.disabled {
+  cursor: auto;
+  opacity: 0.5;
+  box-shadow: none;
+  &:hover {
+    background-color: var(--color-accent);
+  }
+}
+
+.btn-start.disabled,
+.btn-stop.disabled {
+  cursor: auto;
+  opacity: 0.5;
+  color: var(--color-light);
+  border: 2px solid var(--color-light);
 }
 
 .broken {

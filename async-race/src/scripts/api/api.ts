@@ -1,6 +1,10 @@
 import { updateCars } from '../utils/pagination';
 import { updateGarageTitle } from '../utils/update-title';
-import { animateCar, stopCarAnimation } from '../utils/car-animation';
+import {
+  animateCar,
+  startCarAnimation,
+  stopAllAnimations,
+} from '../utils/car-animation';
 
 const BASE_URL = 'http://127.0.0.1:3000';
 
@@ -10,8 +14,14 @@ export type Car = {
   color: string;
 };
 
-const activeCars = new Set<number>();
+export type Winner = {
+  id: number;
+  wins: number;
+  time: number;
+};
+
 let hasWinner = false;
+let abortController: AbortController | null = null;
 
 export async function getCars(page: number, limit: number): Promise<Car[]> {
   const response = await fetch(
@@ -41,6 +51,11 @@ export async function createCar(name: string, color: string): Promise<Car> {
 }
 
 export async function deleteCar(id: number): Promise<void> {
+  const winner = await getWinner(id);
+  if (winner) {
+    await deleteWinner(id);
+  }
+
   const response = await fetch(`${BASE_URL}/garage/${id}`, {
     method: 'DELETE',
   });
@@ -65,14 +80,67 @@ export async function updateCar(
   return car;
 }
 
-export async function addWinner(id: number, name: string, time: number): Promise<void> {
+export async function addWinner(id: number, time: number): Promise<void> {
   const response = await fetch(`${BASE_URL}/winners`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ id, name, time }),
+    body: JSON.stringify({ id, wins: 1, time }),
   });
+  if (!response.ok) throw new Error('Error adding winner');
+}
 
-  console.log(response);
+export async function getWinners(
+  page = 1,
+  limit = 10,
+  sort?: 'wins' | 'time',
+  order: 'ASC' | 'DESC' = 'ASC',
+): Promise<Winner[]> {
+  const url = new URL(`${BASE_URL}/winners`);
+  url.searchParams.set('_page', `${page}`);
+  url.searchParams.set('_limit', `${limit}`);
+  if (sort) url.searchParams.set('_sort', sort);
+  url.searchParams.set('_order', order);
+
+  const response = await fetch(url.toString());
+  if (!response.ok) throw new Error('Error loading winners');
+  return response.json();
+}
+
+export async function getWinner(id: number): Promise<Winner | null> {
+  try {
+    const response = await fetch(`${BASE_URL}/winners/${id}`);
+    return response.json();
+  } catch (error) {
+    return null;
+  }
+}
+
+export async function updateWinner(
+  id: number,
+  wins: number,
+  time: number,
+): Promise<void> {
+  const response = await fetch(`${BASE_URL}/winners/${id}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ wins, time }),
+  });
+  if (!response.ok) throw new Error('Error updating winner');
+}
+
+export async function deleteWinner(id: number): Promise<void> {
+  const response = await fetch(`${BASE_URL}/winners/${id}`, {
+    method: 'DELETE',
+  });
+  if (response.status !== 404 && !response.ok) {
+    throw new Error(`Error deleting winner with ID ${id}`);
+  }
+}
+
+export async function getAllWinners(): Promise<Winner[]> {
+  const response = await fetch(`${BASE_URL}/winners`);
+  if (!response.ok) throw new Error('Error loading all winners');
+  return response.json();
 }
 
 export async function getTotalCars(): Promise<number> {
@@ -83,18 +151,15 @@ export async function getTotalCars(): Promise<number> {
 }
 
 export async function startCar(id: number): Promise<number | null> {
-  if (activeCars.has(id)) {
-    console.warn(`Car ID ${id} is already active.`);
-    return null;
-  }
-
-  activeCars.add(id);
-
   try {
+    if (!abortController) abortController = new AbortController();
+    const signal = abortController.signal;
+
     const startResponse = await fetch(
       `${BASE_URL}/engine?id=${id}&status=started`,
       {
         method: 'PATCH',
+        signal,
       },
     );
     if (!startResponse.ok) throw new Error(`Car start error for ID ${id}`);
@@ -105,10 +170,31 @@ export async function startCar(id: number): Promise<number | null> {
     animateCar(id, time, async (winnerId, winnerTime) => {
       if (!hasWinner) {
         hasWinner = true;
-        const winnerInfo = await getCar(winnerId);
-        console.log(`winner -`, winnerInfo.id, winnerInfo.name, winnerTime);
 
-        await addWinner(winnerInfo.id, winnerInfo.name, winnerTime);
+        const existingWinner = await getWinner(winnerId);
+
+        let roundedWinnerTime = winnerTime / 1000;
+        roundedWinnerTime = +roundedWinnerTime.toFixed(2);
+
+        if (
+          !existingWinner ||
+          (existingWinner && Object.keys(existingWinner).length === 0)
+        ) {
+          await addWinner(winnerId, roundedWinnerTime);
+        } else {
+          const existingWinnerTime = +existingWinner.time.toFixed(2);
+
+          const newWins = existingWinner.wins + 1;
+
+          const bestTime = Math.min(existingWinnerTime, roundedWinnerTime);
+          await updateWinner(winnerId, newWins, bestTime);
+        }
+
+        const resetButton = document.querySelector('.btn-reset');
+        if (resetButton instanceof HTMLButtonElement) {
+          resetButton.disabled = false;
+          resetButton.classList.remove('disabled');
+        }
       }
     });
 
@@ -116,32 +202,31 @@ export async function startCar(id: number): Promise<number | null> {
       `${BASE_URL}/engine?id=${id}&status=drive`,
       {
         method: 'PATCH',
+        signal,
       },
     );
     if (!driveResponse.ok) {
       if (driveResponse.status === 500) {
         console.warn(`Car ID ${id} broke down during drive.`);
+        startCarAnimation(id);
       }
-
-      if (driveResponse.status === 429) {
-        console.warn(`Car ID ${id} is already driving.`);
-      }
-
-      stopCarAnimation(id);
 
       return null;
     }
 
     return time;
   } catch (error) {
-    console.error(`Car start error for ID ${id}:`, error);
-    stopCarAnimation(id);
     return null;
-  } finally {
-    activeCars.delete(id);
   }
 }
 
 export function resetRace(): void {
   hasWinner = false;
+
+  if (abortController) {
+    abortController.abort();
+    abortController = null;
+  }
+
+  stopAllAnimations();
 }
