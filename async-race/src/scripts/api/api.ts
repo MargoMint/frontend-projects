@@ -11,6 +11,7 @@ export type Car = {
 };
 
 const activeCars = new Set<number>();
+let hasWinner = false;
 
 export async function getCars(page: number, limit: number): Promise<Car[]> {
   const response = await fetch(
@@ -64,6 +65,16 @@ export async function updateCar(
   return car;
 }
 
+export async function addWinner(id: number, name: string, time: number): Promise<void> {
+  const response = await fetch(`${BASE_URL}/winners`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ id, name, time }),
+  });
+
+  console.log(response);
+}
+
 export async function getTotalCars(): Promise<number> {
   const response = await fetch(`${BASE_URL}/garage`);
   if (!response.ok) throw new Error('Error loading total car count');
@@ -91,7 +102,15 @@ export async function startCar(id: number): Promise<number | null> {
     const { velocity, distance } = await startResponse.json();
     const time = distance / velocity;
 
-    animateCar(id, time);
+    animateCar(id, time, async (winnerId, winnerTime) => {
+      if (!hasWinner) {
+        hasWinner = true;
+        const winnerInfo = await getCar(winnerId);
+        console.log(`winner -`, winnerInfo.id, winnerInfo.name, winnerTime);
+
+        await addWinner(winnerInfo.id, winnerInfo.name, winnerTime);
+      }
+    });
 
     const driveResponse = await fetch(
       `${BASE_URL}/engine?id=${id}&status=drive`,
@@ -121,4 +140,8 @@ export async function startCar(id: number): Promise<number | null> {
   } finally {
     activeCars.delete(id);
   }
+}
+
+export function resetRace(): void {
+  hasWinner = false;
 }

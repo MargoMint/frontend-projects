@@ -3,6 +3,7 @@ import { createButton } from '../utils/create-button';
 import { updatePaginationButtons, updateCars } from '../utils/pagination';
 import { generateHundredCars } from '../utils/generate-hundred-cars';
 import { resetAllCarPositions, raceAllCars } from '../utils/car-animation';
+import { resetRace } from '../api/api';
 
 export function createActionButtons(): HTMLDivElement {
   const actionButtonsContainer = createElement('div', {
@@ -53,6 +54,8 @@ export function createActionButtons(): HTMLDivElement {
       const carElements =
         document.querySelectorAll<HTMLElement>('[id^="car-"]');
       resetAllCarPositions(carElements);
+
+      resetRace();
 
       const generateHundredCarsButton = document.querySelector('.btn-generate');
       if (generateHundredCarsButton instanceof HTMLButtonElement) {

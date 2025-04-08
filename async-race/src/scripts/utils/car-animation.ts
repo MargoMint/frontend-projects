@@ -4,7 +4,7 @@ const animations = new Map<number, number>();
 
 const MAIN_GAP: number = 8;
 
-export function animateCar(id: number, time: number): void {
+export function animateCar(id: number, time: number, onFinish: (id: number, time: number) => void): void {
   const carElement = document.getElementById(`car-${id}`);
   if (!carElement) return;
 
@@ -32,7 +32,9 @@ export function animateCar(id: number, time: number): void {
       carElement.style.transform = `translateX(${translateX}px)`;
     }
 
-    if (progress < 1) {
+    if (progress === 1) {
+      onFinish(id, time);
+    }else if (progress < 1) {
       const frameId = requestAnimationFrame(step);
       animations.set(id, frameId);
     }
@@ -82,6 +84,7 @@ export async function raceAllCars(
   const startCarPromises = Array.from(carElements).map((carElement) => {
     const idString = carElement.id.split('-')[1];
     const id = Number(idString);
+    
     return startCar(id);
   });
 
