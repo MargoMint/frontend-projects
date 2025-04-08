@@ -1,10 +1,12 @@
 import { renderPage } from '../utils/render-page';
 import { createNavigation, navigateTo } from '../utils/create-navigation';
 import { setupPaginationControls } from '../utils/pagination';
-import { Car, getCar, getWinners } from '../api/api';
+import { Car, getCar, getWinners, Winner } from '../api/api';
 import { createElement } from '../utils/create-element';
 import { renderCar } from '../utils/render-car';
 import { updateWinnersTitle } from '../utils/update-title';
+import { winnersPagination } from '../utils/pagination';
+import { createPageIndicator } from '../utils/page-indicator';
 
 export async function renderWinnersPage(): Promise<void> {
   const navigation = createNavigation(
@@ -18,35 +20,43 @@ export async function renderWinnersPage(): Promise<void> {
   const page = document.querySelector('.page');
   if (!page) return;
 
-  const pageNumber = 1;
+  console.log(`test: `, winnersPagination.currentPage)
+  const pageNumber = winnersPagination.currentPage;
   const limit = 10;
   const sort = 'wins';
   const order = 'DESC';
 
-  const winners = await getWinners(pageNumber, limit, sort, order);
+  page.append(createPageIndicator(false));
 
-  let index = (pageNumber - 1) * limit + 1;
+  const winners = await getWinners(pageNumber, limit, sort, order);
 
   const winnerItemsContainer = createElement('div', {
     classNames: ['page__winners-container'],
   });
 
-  for (const winner of winners) {
-    const car = await getCar(winner.id);
-    const item = createWinnerItem(
-      index,
-      car,
-      car.name,
-      winner.wins,
-      winner.time,
-    );
-    winnerItemsContainer.appendChild(item);
-    index++;
-  }
+  await fillWinnersContainer(winners, winnerItemsContainer, pageNumber, limit);
 
   page.append(createWinnersHeader(), winnerItemsContainer);
 
-  await setupPaginationControls();
+  await setupPaginationControls(false);
+}
+
+export async function fillWinnersContainer(
+  winners: Winner[],
+  parentContainer: HTMLElement,
+  pageNumber: number,
+  limit: number,
+): Promise<void> {
+  let index = (pageNumber - 1) * limit + 1;
+
+  const cars = await Promise.all(winners.map((winner) => getCar(winner.id)));
+
+  const winnerElements = cars.map((car, i) => {
+    const winner = winners[i];
+    return createWinnerItem(index + i, car, car.name, winner.wins, winner.time);
+  });
+
+  parentContainer.append(...winnerElements);
 }
 
 function createWinnersHeader(): HTMLElement {

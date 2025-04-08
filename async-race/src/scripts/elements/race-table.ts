@@ -67,7 +67,7 @@ export function renderCarRow(
         previousButton instanceof HTMLButtonElement &&
         nextButton instanceof HTMLButtonElement
       ) {
-        await previousPage(previousButton, nextButton);
+        await previousPage(previousButton, nextButton, true);
       }
     },
   });

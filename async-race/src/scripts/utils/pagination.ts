@@ -3,66 +3,113 @@ import { createButton } from './create-button';
 import { createElement } from './create-element';
 import { renderCarRow } from '../elements/race-table';
 import { updatePageIndicator } from './page-indicator';
+import { Car, Winner, getWinners } from '../api/api';
+import { fillWinnersContainer } from '../pages/winners-page';
 
 export const CARS_PER_PAGE = 7;
+export const WINNERS_PER_PAGE = 10;
 
 export const pagination = {
   currentPage: 1,
   totalCarsCount: 0,
 };
 
-export function getCurrentPage(): number {
-  return pagination.currentPage;
+export const winnersPagination = {
+  currentPage: 1,
+  totalCarsCount: 0,
+};
+
+export function getCurrentPage(isGarage: boolean = true): number {
+  const pag = isGarage ? pagination : winnersPagination;
+
+  return pag.currentPage;
 }
 
 export async function nextPage(
   previousButton: HTMLButtonElement,
   nextButton: HTMLButtonElement,
+  isGarage: boolean,
 ): Promise<void> {
-  if (pagination.currentPage * CARS_PER_PAGE < pagination.totalCarsCount) {
-    pagination.currentPage++;
-    await updateCars(previousButton, nextButton);
-    updatePageIndicator();
+  const pag = isGarage ? pagination : winnersPagination;
+
+  if (pag.currentPage * (isGarage ? CARS_PER_PAGE : WINNERS_PER_PAGE) < pag.totalCarsCount) {
+    pag.currentPage++;
+    await updateCars(previousButton, nextButton, isGarage);
+    updatePageIndicator(isGarage);
   }
 }
 
 export async function previousPage(
   previousButton: HTMLButtonElement,
   nextButton: HTMLButtonElement,
+  isGarage: boolean,
 ): Promise<void> {
-  if (pagination.currentPage > 1) {
-    pagination.currentPage--;
-    await updateCars(previousButton, nextButton);
-    updatePageIndicator();
-    updatePaginationButtons(previousButton, nextButton);
+  const pag = isGarage ? pagination : winnersPagination;
+  
+  if (pag.currentPage > 1) {
+    pag.currentPage--;
+    await updateCars(previousButton, nextButton, isGarage);
+    updatePageIndicator(isGarage);
+    updatePaginationButtons(previousButton, nextButton, isGarage);
   }
 }
 
 export async function updateCars(
   previousButton?: HTMLButtonElement,
   nextButton?: HTMLButtonElement,
+  isGarage = true,
 ): Promise<void> {
-  pagination.totalCarsCount = (await getCars(1, 1000)).length;
+  const pag = isGarage ? pagination : winnersPagination;
 
-  const cars = await getCars(pagination.currentPage, CARS_PER_PAGE);
-  const carContainer = document.querySelector('.page__cars-container');
+  const limit = isGarage ? CARS_PER_PAGE : WINNERS_PER_PAGE;
 
-  if (carContainer instanceof HTMLElement) {
-    while (carContainer.firstChild) {
-      carContainer.removeChild(carContainer.firstChild);
+  let cars: Car[] = [];
+  let winners: Winner[] = [];
+
+  if (isGarage) {
+    cars = await getCars(pag.currentPage, limit);
+  } else {
+    winners = await getWinners(pag.currentPage, limit);
+  }
+
+
+  pag.totalCarsCount = isGarage
+    ? (await getCars(1, 1000)).length
+    : (await getWinners(1, 1000)).length;
+
+  const container = isGarage
+    ? document.querySelector('.page__cars-container')
+    : document.querySelector('.page__winners-container');
+
+  if (container instanceof HTMLElement) {
+    while (container.firstChild) {
+      container.removeChild(container.firstChild);
     }
-    cars.forEach((car) => {
-      renderCarRow(car, carContainer, pagination);
-    });
+    if (isGarage) {
+      cars.forEach((car) => {
+        renderCarRow(car, container, pag);
+      });
+    } else {
+      await fillWinnersContainer(
+        winners,
+        container,
+        pag.currentPage,
+        limit,
+      );
+    }
   }
 
   if (previousButton && nextButton) {
-    updatePaginationButtons(previousButton, nextButton);
+    updatePaginationButtons(previousButton, nextButton, isGarage);
   }
 }
 
-export async function setupPaginationControls(): Promise<void> {
-  pagination.totalCarsCount = (await getCars(1, 1000)).length;
+export async function setupPaginationControls(isGarage = true): Promise<void> {
+  const pag = isGarage ? pagination : winnersPagination;
+  
+  pag.totalCarsCount = isGarage
+    ? (await getCars(1, 1000)).length
+    : (await getWinners(1, 1000)).length;
 
   const pageElement = document.querySelector('.page');
   if (!pageElement) return;
@@ -81,28 +128,34 @@ export async function setupPaginationControls(): Promise<void> {
   const previousButton = createButton({
     text: 'Previous',
     classNames: ['btn-prev'],
-    onClick: async () => await previousPage(previousButton, nextButton),
+    onClick: async () =>
+      await previousPage(previousButton, nextButton, isGarage),
   });
 
   const nextButton = createButton({
     text: 'Next',
     classNames: ['btn-next'],
-    onClick: async () => await nextPage(previousButton, nextButton),
+    onClick: async () => await nextPage(previousButton, nextButton, isGarage),
   });
 
   paginationButtonsContainer.append(previousButton, nextButton);
   pageElement.appendChild(paginationButtonsContainer);
 
-  updatePaginationButtons(previousButton, nextButton);
+  updatePaginationButtons(previousButton, nextButton, isGarage);
 }
 
 export function updatePaginationButtons(
   previousButton: HTMLButtonElement,
   nextButton: HTMLButtonElement,
+  isGarage = true,
 ): void {
-  const isFirstPage = pagination.currentPage === 1;
+  const pag = isGarage ? pagination : winnersPagination;
+
+  const limit = isGarage ? CARS_PER_PAGE : WINNERS_PER_PAGE;
+
+  const isFirstPage = pag.currentPage === 1;
   const isLastPage =
-    pagination.currentPage * CARS_PER_PAGE >= pagination.totalCarsCount;
+  pag.currentPage * limit >= pag.totalCarsCount;
 
   previousButton.disabled = isFirstPage;
   nextButton.disabled = isLastPage;
