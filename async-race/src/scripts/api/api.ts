@@ -5,6 +5,7 @@ import {
   startCarAnimation,
   stopAllAnimations,
 } from '../utils/car-animation';
+import { showModal } from '../utils/modal';
 
 const BASE_URL = 'http://127.0.0.1:3000';
 
@@ -180,6 +181,9 @@ export async function startCar(
 
         let roundedWinnerTime = winnerTime / 1000;
         roundedWinnerTime = +roundedWinnerTime.toFixed(2);
+
+        const carElement = await getCar(id);
+        showModal(carElement.name || 'Car', roundedWinnerTime);
 
         if (
           !existingWinner ||

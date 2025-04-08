@@ -36,7 +36,7 @@ export function animateCar(
       carElement.style.transform = `translateX(${translateX}px)`;
     }
 
-    if (progress === 1) {
+    if (progress === 1 && carElement) {
       onFinish(id, time);
     } else if (progress < 1) {
       const frameId = requestAnimationFrame(step);
