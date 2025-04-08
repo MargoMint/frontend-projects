@@ -104,7 +104,7 @@ export async function raceAllCars(
     const idString = carElement.id.split('-')[1];
     const id = Number(idString);
 
-    return await startCar(id);
+    return await startCar(id, true);
   });
 
   await Promise.all(startCarPromises);

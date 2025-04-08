@@ -150,7 +150,10 @@ export async function getTotalCars(): Promise<number> {
   return cars.length;
 }
 
-export async function startCar(id: number): Promise<number | null> {
+export async function startCar(
+  id: number,
+  isRaceMode = false,
+): Promise<number | null> {
   try {
     if (!abortController) abortController = new AbortController();
     const signal = abortController.signal;
@@ -168,6 +171,8 @@ export async function startCar(id: number): Promise<number | null> {
     const time = distance / velocity;
 
     animateCar(id, time, async (winnerId, winnerTime) => {
+      if (!isRaceMode) return;
+
       if (!hasWinner) {
         hasWinner = true;
 
