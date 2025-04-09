@@ -8,6 +8,9 @@ import { updateWinnersTitle } from '../utils/update-title';
 import { winnersPagination } from '../utils/pagination';
 import { createPageIndicator } from '../utils/page-indicator';
 
+let currentSort: 'wins' | 'time' = 'wins';
+let currentOrder: 'ASC' | 'DESC' = 'DESC';
+
 export async function renderWinnersPage(): Promise<void> {
   const navigation = createNavigation(
     () => navigateTo('#/'),
@@ -20,15 +23,12 @@ export async function renderWinnersPage(): Promise<void> {
   const page = document.querySelector('.page');
   if (!page) return;
 
-  console.log(`test: `, winnersPagination.currentPage)
   const pageNumber = winnersPagination.currentPage;
   const limit = 10;
-  const sort = 'wins';
-  const order = 'DESC';
 
   page.append(createPageIndicator(false));
 
-  const winners = await getWinners(pageNumber, limit, sort, order);
+  const winners = await getWinners(pageNumber, limit, currentSort, currentOrder);
 
   const winnerItemsContainer = createElement('div', {
     classNames: ['page__winners-container'],
@@ -64,7 +64,7 @@ function createWinnersHeader(): HTMLElement {
     classNames: ['page__winners-header'],
   });
 
-  const titles = ['#', 'Car', 'Name', 'Wins', 'Best time'];
+  /* const titles = ['#', 'Car', 'Name', 'Wins', 'Best time'];
   for (const title of titles) {
     const winnersHeaderItem = createElement('div', {
       classNames: ['page__winners-header-item'],
@@ -74,8 +74,63 @@ function createWinnersHeader(): HTMLElement {
     winnersHeader.appendChild(winnersHeaderItem);
   }
 
+  return winnersHeader; */
+
+  const headers = [
+    { label: '#', sortKey: null },
+    { label: 'Car', sortKey: null },
+    { label: 'Name', sortKey: null },
+    { label: 'Wins', sortKey: 'wins' },
+    { label: 'Best time', sortKey: 'time' },
+  ];
+
+  for (const { label, sortKey } of headers) {
+    const item = createElement('div', {
+      classNames: ['page__winners-header-item'],
+      textContent: label,
+    });
+
+    if (sortKey) {
+      item.classList.add('sortable');
+      item.style.cursor = 'pointer';
+      item.addEventListener('click', async () => {
+        if (currentSort === sortKey) {
+          currentOrder = currentOrder === 'ASC' ? 'DESC' : 'ASC';
+        } else {
+          currentSort = sortKey as 'wins' | 'time';
+          currentOrder = 'ASC';
+        }
+
+        await reRenderWinners();
+      });
+    }
+
+    winnersHeader.appendChild(item);
+  }
+
   return winnersHeader;
 }
+
+async function reRenderWinners(): Promise<void> {
+  const page = document.querySelector('.page');
+  if (!page) return;
+
+  const container = document.querySelector('.page__winners-container');
+  if (!(container instanceof HTMLElement)) return;
+  
+  if (container) {
+    while (container.firstChild) {
+      container.removeChild(container.firstChild);
+    }
+  }
+
+  const pageNumber = winnersPagination.currentPage;
+  const limit = 10;
+  const winners = await getWinners(pageNumber, limit, currentSort, currentOrder);
+
+  await fillWinnersContainer(winners, container, pageNumber, limit);
+}
+
 
 function createWinnerItem(
   index: number,
