@@ -2,7 +2,7 @@ import { createElement } from '../utils/create-element';
 import { createButton } from '../utils/create-button';
 import { createCar, updateCar } from '../api/api';
 import { Car } from '../api/api';
-import { updatePaginationButtons } from '../utils/pagination';
+import { updatePaginationButtons, updateCars } from '../utils/pagination';
 
 const DEFAULT_CAR_COLOR = '#000000';
 let selectedCar: Car | null = null;
@@ -40,6 +40,7 @@ export function createCarForms(): HTMLElement {
     onClick: async () => {
       if (!createCarInput.value) return;
       await createCar(createCarInput.value, createCarColor.value);
+      await updateCars();
       createCarInput.value = '';
       createCarColor.value = DEFAULT_CAR_COLOR;
 

@@ -46,7 +46,6 @@ export async function createCar(name: string, color: string): Promise<Car> {
   });
   if (!response.ok) throw new Error('Car creation error');
   const car = response.json();
-  await updateCars();
   await updateGarageTitle();
   return car;
 }

@@ -1,6 +1,7 @@
 import { createCar } from '../api/api';
 import { renderCarRow } from '../elements/race-table';
 import { pagination } from './pagination';
+import { updateCars } from './pagination';
 
 const carsBrands = [
   'Tesla',
@@ -79,6 +80,8 @@ export async function generateHundredCars() {
   });
 
   const cars = await Promise.all(createCarPromises);
+
+  await updateCars();
 
   for (const car of cars) {
     renderCarRow(car, fragment, pagination);
