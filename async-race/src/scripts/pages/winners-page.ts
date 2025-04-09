@@ -28,7 +28,12 @@ export async function renderWinnersPage(): Promise<void> {
 
   page.append(createPageIndicator(false));
 
-  const winners = await getWinners(pageNumber, limit, currentSort, currentOrder);
+  const winners = await getWinners(
+    pageNumber,
+    limit,
+    currentSort,
+    currentOrder,
+  );
 
   const winnerItemsContainer = createElement('div', {
     classNames: ['page__winners-container'],
@@ -64,18 +69,6 @@ function createWinnersHeader(): HTMLElement {
     classNames: ['page__winners-header'],
   });
 
-  /* const titles = ['#', 'Car', 'Name', 'Wins', 'Best time'];
-  for (const title of titles) {
-    const winnersHeaderItem = createElement('div', {
-      classNames: ['page__winners-header-item'],
-      textContent: title,
-    });
-
-    winnersHeader.appendChild(winnersHeaderItem);
-  }
-
-  return winnersHeader; */
-
   const headers = [
     { label: '#', sortKey: null },
     { label: 'Car', sortKey: null },
@@ -97,7 +90,9 @@ function createWinnersHeader(): HTMLElement {
         if (currentSort === sortKey) {
           currentOrder = currentOrder === 'ASC' ? 'DESC' : 'ASC';
         } else {
-          currentSort = sortKey as 'wins' | 'time';
+          if (sortKey === 'wins' || sortKey === 'time') {
+            currentSort = sortKey;
+          }
           currentOrder = 'ASC';
         }
 
@@ -117,7 +112,7 @@ async function reRenderWinners(): Promise<void> {
 
   const container = document.querySelector('.page__winners-container');
   if (!(container instanceof HTMLElement)) return;
-  
+
   if (container) {
     while (container.firstChild) {
       container.removeChild(container.firstChild);
@@ -126,11 +121,15 @@ async function reRenderWinners(): Promise<void> {
 
   const pageNumber = winnersPagination.currentPage;
   const limit = 10;
-  const winners = await getWinners(pageNumber, limit, currentSort, currentOrder);
+  const winners = await getWinners(
+    pageNumber,
+    limit,
+    currentSort,
+    currentOrder,
+  );
 
   await fillWinnersContainer(winners, container, pageNumber, limit);
 }
-
 
 function createWinnerItem(
   index: number,

@@ -32,7 +32,10 @@ export async function nextPage(
 ): Promise<void> {
   const pag = isGarage ? pagination : winnersPagination;
 
-  if (pag.currentPage * (isGarage ? CARS_PER_PAGE : WINNERS_PER_PAGE) < pag.totalCarsCount) {
+  if (
+    pag.currentPage * (isGarage ? CARS_PER_PAGE : WINNERS_PER_PAGE) <
+    pag.totalCarsCount
+  ) {
     pag.currentPage++;
     await updateCars(previousButton, nextButton, isGarage);
     updatePageIndicator(isGarage);
@@ -45,7 +48,7 @@ export async function previousPage(
   isGarage: boolean,
 ): Promise<void> {
   const pag = isGarage ? pagination : winnersPagination;
-  
+
   if (pag.currentPage > 1) {
     pag.currentPage--;
     await updateCars(previousButton, nextButton, isGarage);
@@ -72,7 +75,6 @@ export async function updateCars(
     winners = await getWinners(pag.currentPage, limit);
   }
 
-
   pag.totalCarsCount = isGarage
     ? (await getCars(1, 1000)).length
     : (await getWinners(1, 1000)).length;
@@ -90,12 +92,7 @@ export async function updateCars(
         renderCarRow(car, container, pag);
       });
     } else {
-      await fillWinnersContainer(
-        winners,
-        container,
-        pag.currentPage,
-        limit,
-      );
+      await fillWinnersContainer(winners, container, pag.currentPage, limit);
     }
   }
 
@@ -106,7 +103,7 @@ export async function updateCars(
 
 export async function setupPaginationControls(isGarage = true): Promise<void> {
   const pag = isGarage ? pagination : winnersPagination;
-  
+
   pag.totalCarsCount = isGarage
     ? (await getCars(1, 1000)).length
     : (await getWinners(1, 1000)).length;
@@ -154,8 +151,7 @@ export function updatePaginationButtons(
   const limit = isGarage ? CARS_PER_PAGE : WINNERS_PER_PAGE;
 
   const isFirstPage = pag.currentPage === 1;
-  const isLastPage =
-  pag.currentPage * limit >= pag.totalCarsCount;
+  const isLastPage = pag.currentPage * limit >= pag.totalCarsCount;
 
   previousButton.disabled = isFirstPage;
   nextButton.disabled = isLastPage;
