@@ -5,7 +5,7 @@ export type ElementOptions = {
   events?: Record<string, EventListener>;
 };
 
-export function createElement<K extends keyof HTMLElementTagNameMap>(
+export default function createElement<K extends keyof HTMLElementTagNameMap>(
   tag: K,
   options: ElementOptions = {},
 ): HTMLElementTagNameMap[K] {

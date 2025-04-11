@@ -52,7 +52,7 @@ const WHEEL_CONFIG: WheelConfig = {
   MAX_SECTION_LARGE_TEXT_LENGTH: 9,
 };
 
-export function createWheel({
+export default function createWheel({
   canvas,
   options,
   duration,

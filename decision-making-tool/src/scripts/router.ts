@@ -1,6 +1,6 @@
-import { renderListOptions } from './pages/listOptions';
-import { renderDecisionPicker } from './pages/decisionPicker';
-import { renderErrorPage } from './pages/errorPage';
+import renderListOptions from './pages/listOptionsPage';
+import renderDecisionPicker from './pages/decisionPickerPage';
+import renderErrorPage from './pages/errorPage';
 
 const routes: Record<string, () => void> = {
   '#/': renderListOptions,

@@ -1,6 +1,6 @@
-import { createElement } from './create-element';
-import { createButton } from './button-manager';
-import { parseOptions } from './parse-options';
+import createElement from './create-element';
+import createButton from './button-manager';
+import parseOptions from './parse-options';
 
 const PLACEHOLDER_VALUE = `Please insert a list of new options in a CSV-like format. Each option should contain a comma separated title and weight.
 
@@ -14,7 +14,7 @@ If an option does not meet these conditions, it will not be added to the list.
 
 export const EVENT_KEY = 'Escape';
 
-export function createPasteListModal(
+export default function createPasteListModal(
   onConfirm: (options: { title: string; weight: number }[]) => void,
 ): HTMLDialogElement {
   const pasteListModal = createElement('dialog', {

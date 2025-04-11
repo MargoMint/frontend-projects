@@ -1,7 +1,7 @@
 import type { OptionsState } from './option-manager';
-import { createElement } from './create-element';
+import createElement from './create-element';
 import type { OptionData } from './create-option';
-import { saveOptionsState } from './option-manager';
+import saveOptionsState from './option-manager';
 
 const JSON_FILE_TYPE = 'application/json';
 const JSON_FILE_NAME = 'options-list.json';

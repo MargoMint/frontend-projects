@@ -1,4 +1,4 @@
-import { createOption } from './create-option';
+import createOption from './create-option';
 import type { OptionData } from './create-option';
 
 export type OptionsState = {
@@ -7,14 +7,19 @@ export type OptionsState = {
 };
 
 export type OptionInputs = {
-  title: HTMLInputElement;
-  weight: HTMLInputElement;
+  title?: HTMLInputElement;
+  weight?: HTMLInputElement;
 };
 
 const STORAGE_KEY = 'optionsState';
 
 export function createOptionsState(): OptionsState {
-  return loadOptionsState();
+  return (
+    loadOptionsState() ?? {
+      options: [{ id: '1', title: '', weight: NaN }],
+      nextId: 2,
+    }
+  );
 }
 
 export function deleteOption(state: OptionsState, id: string): void {
@@ -29,8 +34,7 @@ export function renderOptions(
   state: OptionsState,
   container: HTMLElement,
 ): void {
-  container.replaceChildren();
-  state.options.forEach((option) => {
+  const optionElements = state.options.map((option) => {
     const optionElement = createOption(option, (id) => {
       deleteOption(state, id);
       renderOptions(state, container);
@@ -38,17 +42,28 @@ export function renderOptions(
 
     const inputs = getOptionInputs(optionElement);
 
-    inputs.title.addEventListener('input', () => {
-      option.title = inputs.title.value.trim();
-      saveOptionsState(state);
-    });
-    inputs.weight.addEventListener('input', () => {
-      option.weight = parseFloat(inputs.weight.value) || 0;
-      saveOptionsState(state);
-    });
+    if (inputs.title) {
+      inputs.title.addEventListener('input', () => {
+        if (inputs.title) {
+          option.title = inputs.title.value.trim();
+          saveOptionsState(state);
+        }
+      });
+    }
 
-    container.appendChild(optionElement);
+    if (inputs.weight) {
+      inputs.weight.addEventListener('input', () => {
+        if (inputs.weight) {
+          option.weight = parseFloat(inputs.weight.value) || 0;
+          saveOptionsState(state);
+        }
+      });
+    }
+
+    return optionElement;
   });
+
+  container.replaceChildren(...optionElements);
 }
 
 export function addOption(state: OptionsState, option?: OptionData): void {
@@ -61,17 +76,16 @@ export function addOption(state: OptionsState, option?: OptionData): void {
   saveOptionsState(state);
 }
 
-export function loadOptionsState(): OptionsState {
+export function loadOptionsState(): OptionsState | null {
   const storedState = localStorage.getItem(STORAGE_KEY);
   if (storedState) {
     try {
-      const parsedState: OptionsState = JSON.parse(storedState);
-      return parsedState;
+      return JSON.parse(storedState);
     } catch (error) {
       console.error('Error parsing stored options state:', error);
     }
   }
-  return { options: [{ id: '1', title: '', weight: NaN }], nextId: 2 };
+  return null;
 }
 
 export function clearOptions(state: OptionsState): void {
@@ -80,7 +94,7 @@ export function clearOptions(state: OptionsState): void {
   saveOptionsState(state);
 }
 
-export function saveOptionsState(state: OptionsState): void {
+export default function saveOptionsState(state: OptionsState): void {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 }
 
@@ -95,5 +109,5 @@ export function getOptionInputs(optionElement: HTMLElement): OptionInputs {
     return { title: titleInput, weight: weightInput };
   }
 
-  throw new Error('Expected input elements for title and weight');
+  return { title: undefined, weight: undefined };
 }

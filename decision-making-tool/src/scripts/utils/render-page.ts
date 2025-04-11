@@ -1,11 +1,10 @@
-import { createElement } from './create-element';
+import createElement from './create-element';
 
-export function renderPage(
+export default function renderPage(
   title: string,
   contentElements: HTMLElement[],
 ): void {
   const root = document.body;
-  root.replaceChildren();
 
   const container = createElement('div', { classNames: ['page'] });
   const header = createElement('h1', {
@@ -13,7 +12,8 @@ export function renderPage(
     textContent: title,
   });
 
-  root.appendChild(container);
   container.appendChild(header);
   contentElements.forEach((element) => container.appendChild(element));
+
+  root.replaceChildren(container);
 }

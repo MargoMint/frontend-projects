@@ -1,4 +1,4 @@
-import { createElement } from './create-element';
+import createElement from './create-element';
 
 type ButtonOptions = {
   text: string;
@@ -6,7 +6,7 @@ type ButtonOptions = {
   onClick: () => void;
 };
 
-export function createButton({
+export default function createButton({
   text,
   classNames = [],
   onClick,

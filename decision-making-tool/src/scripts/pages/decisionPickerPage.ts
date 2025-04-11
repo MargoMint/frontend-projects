@@ -1,7 +1,7 @@
-import { renderPage } from '../utils/render-page';
-import { createElement } from '../utils/create-element';
-import { createButton } from '../utils/button-manager';
-import { createWheel } from '../utils/wheel';
+import renderPage from '../utils/render-page';
+import createElement from '../utils/create-element';
+import createButton from '../utils/button-manager';
+import createWheel from '../utils/wheel';
 import { loadOptionsState } from '../utils/option-manager';
 import {
   getSoundState,
@@ -10,8 +10,9 @@ import {
 } from '../utils/sound-manager';
 import { disableButtons, enableButtons } from '../utils/button-manager';
 
-export function renderDecisionPicker(): void {
+export default function renderDecisionPicker(): void {
   const state = loadOptionsState();
+  if (!state) return;
   const options = state.options.filter((opt) => opt.title && opt.weight > 0);
 
   if (options.length < 2) window.location.hash = '#/';

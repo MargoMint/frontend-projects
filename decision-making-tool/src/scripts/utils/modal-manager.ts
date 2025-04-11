@@ -1,8 +1,11 @@
-import { createElement } from './create-element';
-import { createButton } from './button-manager';
+import createElement from './create-element';
+import createButton from './button-manager';
 import { EVENT_KEY } from './paste-list-modal-manager';
 
-export function createModal(message: string, onClose: () => void): HTMLElement {
+export default function createModal(
+  message: string,
+  onClose: () => void,
+): HTMLElement {
   const modal = createElement('div', { classNames: ['modal'] });
 
   const modalContent = createElement('div', {

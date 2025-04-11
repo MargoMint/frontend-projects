@@ -1,4 +1,4 @@
-export function parseOptions(
+export default function parseOptions(
   input: string,
 ): { title: string; weight: number }[] {
   return input

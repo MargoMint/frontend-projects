@@ -1,5 +1,5 @@
-import { createElement } from './create-element';
-import { createButton } from './button-manager';
+import createElement from './create-element';
+import createButton from './button-manager';
 
 export type OptionData = {
   id: string;
@@ -7,7 +7,7 @@ export type OptionData = {
   weight: number;
 };
 
-export function createOption(
+export default function createOption(
   { id, title, weight }: OptionData,
   onDelete: (id: string) => void,
 ): HTMLLIElement {
