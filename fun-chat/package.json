@@ -21,9 +21,9 @@
     ]
   },
   "keywords": [],
-  "author": "",
+  "author": "Marharyta Shyshkavets",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "devDependencies": {
     "@typescript-eslint/eslint-plugin": "^8.29.1",
     "@typescript-eslint/parser": "^8.29.1",
