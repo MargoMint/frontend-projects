@@ -1,0 +1,17 @@
+.page__btn {
+  @include button-base;
+
+  &-authentication {
+    width: 200px;
+  }
+
+  &-about {
+    color: var(--color-accent);
+    background-color: transparent;
+    margin-top: 20px;
+    &:hover {
+      color: var(--color-primary);
+      background-color: transparent;
+    }
+  }
+}

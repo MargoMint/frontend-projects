@@ -1,0 +1,11 @@
+@media (max-width: 735px) {
+  .page {
+    &__form {
+      &::before {
+        top: -45px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+    }
+  }
+}

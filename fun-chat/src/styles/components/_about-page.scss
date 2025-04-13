@@ -1,0 +1,27 @@
+.page {
+  &__about {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 25px;
+    width: 100%;
+    max-width: 500px;
+    margin-bottom: 20px;
+    background-color: var(--color-light);
+    padding: 20px 15px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
+
+    &-title {
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--color-accent);
+    }
+
+    &-link {
+      color: var(--color-primary);
+    }
+  }
+}

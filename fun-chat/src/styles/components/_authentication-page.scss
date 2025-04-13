@@ -1,0 +1,42 @@
+.page {
+  &__form {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    width: 100%;
+    max-width: 500px;
+    background-color: var(--color-primary);
+    padding: 36px 20px 15px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: -45px;
+      left: -45px;
+      width: 60px;
+      height: 60px;
+      background-image: url(../img/favicon.png);
+      background-repeat: no-repeat;
+      background-size: contain;
+    }
+
+    &-container {
+      width: 100%;
+      max-width: 400px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--mid-gap);
+    }
+
+    &-input {
+      padding: 14px;
+      font-size: 14px;
+      border: 2px solid var(--color-accent);
+      border-radius: 6px;
+    }
+  }
+}

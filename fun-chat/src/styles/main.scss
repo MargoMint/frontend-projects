@@ -1,3 +1,8 @@
+@import './utils/variables';
+@import './utils/mixins';
+@import './components/buttons';
+@import './components/about-page';
+@import './components/authentication-page';
 @import 'media';
 
 * {
@@ -27,4 +32,13 @@ input,
 button {
   outline: none;
   border: none;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
 }

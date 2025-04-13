@@ -1,0 +1,45 @@
+import renderAuthenticationPage from './pages/authentication-page';
+import renderChatPage from './pages/chat-page';
+import renderAboutPage from './pages/about-page';
+
+let previousRoute = '';
+
+export function setPreviousRoute(route: string): void {
+  previousRoute = route;
+}
+
+export function getPreviousRoute(): string {
+  return previousRoute;
+}
+
+const routes: Record<string, () => void> = {
+  '#/': renderAuthenticationPage,
+  '#chat': renderChatPage,
+  '#about': renderAboutPage,
+};
+
+let currentRoute = window.location.hash || '#/';
+
+export function handleRouteChange(): void {
+  const newRoute = window.location.hash || '#/';
+
+  if (newRoute === '#about') {
+    setPreviousRoute(currentRoute);
+  }
+
+  currentRoute = newRoute;
+
+  const renderPage = routes[newRoute];
+  if (renderPage) {
+    renderPage();
+  }
+}
+
+window.addEventListener('hashchange', handleRouteChange);
+
+window.addEventListener('DOMContentLoaded', () => {
+  if (!window.location.hash) {
+    window.location.hash = '#/';
+  }
+  handleRouteChange();
+});
