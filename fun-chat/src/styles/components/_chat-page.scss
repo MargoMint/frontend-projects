@@ -1,0 +1,152 @@
+.page {
+  &__chat {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 85%;
+    height: 90vh;
+    background-color: var(--color-primary);
+    border-radius: 10px;
+    outline: 2px solid var(--color-primary);
+    outline-offset: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    padding: 15px;
+    overflow: hidden;
+    z-index: 1;
+
+    &-title {
+      font-size: 24px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--color-accent);
+    }
+
+    &-user-name {
+      font-size: 18px;
+    }
+
+    &-buttons {
+      display: flex;
+      justify-content: center;
+    }
+
+    &-header {
+      padding: 8px;
+    }
+
+    &-header,
+    &-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    &-header,
+    &-content {
+      border-radius: 10px;
+      background-color: var(--color-light);
+    }
+
+    &-footer {
+      font-size: 14px;
+      gap: 20px;
+      padding-top: 10px;
+      border-top: 2px solid var(--color-light);
+
+      &-school {
+        width: 60px;
+        height: auto;
+        transition: 0.5s opacity ease-out;
+        &:hover {
+          opacity: 0.5;
+        }
+
+        img {
+          width: 100%;
+          height: auto;
+        }
+      }
+
+      &-author {
+        font-weight: 700;
+        color: var(--color-accent);
+        transition: 0.5s color ease-out;
+        &:hover {
+          color: var(--color-light);
+        }
+      }
+    }
+
+    &-content {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 15px;
+      margin: 10px 0;
+      padding: 15px;
+      align-items: stretch;
+      flex-grow: 1;
+      flex-shrink: 1;
+    }
+
+    &-sidebar,
+    &-area {
+      border-radius: 10px;
+      border: 2px solid var(--color-primary);
+    }
+
+    &-sidebar {
+      display: flex;
+      flex-direction: column;
+      flex-basis: 30%;
+      padding: 10px;
+      background-color: var(--color-light);
+      gap: 10px;
+      overflow-y: auto;
+    }
+
+    &-search-input {
+      width: 100%;
+      padding: 8px 30px 8px 10px;
+      border: 1px solid var(--color-accent);
+      border-radius: 8px;
+      background-color: transparent;
+      font-size: 14px;
+    }
+
+    &-area {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+
+      &-header {
+        padding: 0 10px;
+        align-self: flex-end;
+      }
+
+      &-send {
+        width: 100%;
+        border-top: 2px solid var(--color-primary);
+      }
+
+      &-form {
+        display: flex;
+        justify-content: space-around;
+        padding: 6px 0;
+      }
+
+      &-input {
+        width: 100%;
+        max-width: 80%;
+        padding: 6px;
+        background-color: transparent;
+      }
+
+      &-main {
+        &_empty {
+          color: #646464;
+        }
+      }
+    }
+  }
+}
