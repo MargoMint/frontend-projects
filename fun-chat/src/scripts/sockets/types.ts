@@ -1,0 +1,60 @@
+export type UserCredentials = {
+  login: string;
+  password: string;
+};
+
+export type UserStatus = {
+  login: string;
+  isLogined: boolean;
+};
+
+export type MessageType =
+  | 'USER_LOGIN'
+  | 'USER_LOGOUT'
+  | 'USER_EXTERNAL_LOGIN'
+  | 'USER_EXTERNAL_LOGOUT'
+  | 'USER_ACTIVE'
+  | 'USER_INACTIVE'
+  | 'ERROR';
+
+export type RequestMessage<TPayload> = {
+  id: string;
+  type: MessageType;
+  payload: TPayload;
+};
+
+export type ResponseMessage<TPayload> = {
+  id: string | null;
+  type: MessageType;
+  payload: TPayload;
+};
+
+export type UserLoginPayload = {
+  user: UserCredentials;
+};
+
+export type UserLogoutPayload = {
+  user: UserCredentials;
+};
+
+export type LoginResponsePayload = {
+  user: UserStatus;
+};
+
+export type ActiveUsersPayload = {
+  users: UserStatus[];
+};
+
+export type InactiveUsersPayload = {
+  users: UserStatus[];
+};
+
+export type ExternalUserPayload = {
+  user: UserStatus;
+};
+
+export type ErrorPayload = {
+  error: string;
+};
+
+export type NullPayload = null;
