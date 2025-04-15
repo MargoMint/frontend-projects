@@ -3,12 +3,15 @@
 @import './components/buttons';
 @import './components/about-page';
 @import './components/authentication-page';
+@import './components/chat-page';
+@import './components/modal';
 @import 'media';
 
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  font-family: 'Zen Maru Gothic', serif;
 }
 
 a {
