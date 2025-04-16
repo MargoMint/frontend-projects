@@ -12,6 +12,12 @@ import type {
 import showFormError from '../elements/modal';
 
 export default function renderAuthenticationPage(): void {
+  const isAuthorized = sessionStorage.getItem('login') && sessionStorage.getItem('password');
+  if (isAuthorized) {
+    window.location.hash = '#chat';
+    return;
+  }
+
   const pageForm = createElement('form', {
     classNames: ['page__form'],
   });
@@ -44,65 +50,20 @@ export default function renderAuthenticationPage(): void {
     text: 'Войти в приложение',
     classNames: ['page__btn-authentication'],
     id: 'authentication',
-    onClick: async () => {
-      const user: UserCredentials = {
-        login: usernameInput.value.trim(),
-        password: passwordInput.value.trim(),
-      };
-
-      const passwordRegex = /^[A-Za-z0-9]{6,}$/;
-
-      const existingError = document.querySelector('.page__form-error');
-      if (existingError) {
-        existingError.remove();
-      }
-
-      if (!user.login || !user.password) {
-        showFormError('Пожалуйста, заполните все поля');
-        return;
-      }
-
-      if (!passwordRegex.test(user.password)) {
-        showFormError(
-          'Пароль должен содержать минимум 6 символов и включать только латинские буквы и цифры.'
-        );
-        return;
-      }
-
-      try {
-        connectWebSocket();
-        await waitForSocketOpen();
-
-        const response: ResponseMessage<unknown> = await sendMessage<UserLoginPayload>(
-          'USER_LOGIN',
-          { user }
-        );
-
-        if (isLoginResponsePayload(response)) {
-          if (response.payload.user.isLogined) {
-            sessionStorage.setItem('login', user.login);
-            sessionStorage.setItem('password', user.password);
-            window.location.hash = '#chat';
-          } else {
-            showFormError('Неверный логин или пароль');
-          }
-        } else {
-          showFormError('Ошибка входа. Проверьте данные.');
-        }
-      } catch (error) {
-        if (error instanceof Error) {
-          showFormError(`Ошибка подключения: ${error.message}`);
-        } else {
-          showFormError('Неизвестная ошибка подключения');
-        }
-      }
-    },
+    onClick: async () => await handleLogin(usernameInput, passwordInput),
   });
 
   inputsContainer.append(usernameInput, passwordInput);
-  pageForm.append(inputsContainer, toChatButton);
+
+  pageForm.addEventListener('keydown', async (event) => {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      await handleLogin(usernameInput, passwordInput);
+    }
+  });
 
   const aboutButton = createAboutButton();
+  pageForm.append(inputsContainer, toChatButton);
 
   renderPage([pageForm, aboutButton]);
 }
@@ -135,4 +96,71 @@ function isLoginResponsePayload(
     'isLogined' in response.payload.user &&
     typeof response.payload?.user?.isLogined === 'boolean'
   );
+}
+
+async function handleLogin(
+  usernameInput: HTMLInputElement,
+  passwordInput: HTMLInputElement
+): Promise<void> {
+  const user: UserCredentials = {
+    login: usernameInput.value.trim(),
+    password: passwordInput.value.trim(),
+  };
+
+  const loginRegex = /^[A-Za-z0-9_]{3,}$/;
+  const isValidPassword =
+    /^[A-Za-z0-9]{6,}$/.test(user.password) &&
+    /[A-Za-z]/.test(user.password) &&
+    /\d/.test(user.password);
+
+  const existingError = document.querySelector('.page__form-error');
+  if (existingError) {
+    existingError.remove();
+  }
+
+  if (!user.login || !user.password) {
+    showFormError('Пожалуйста, заполните все поля');
+    return;
+  }
+
+  if (!loginRegex.test(user.login)) {
+    showFormError(
+      'Логин должен быть не короче 3 символов и состоять только из латинских букв, цифр или _'
+    );
+    return;
+  }
+
+  if (!isValidPassword) {
+    showFormError(
+      'Пароль должен содержать минимум 6 символов, включать только латинские буквы и цифры, и содержать хотя бы одну букву и одну цифру.'
+    );
+    return;
+  }
+
+  try {
+    connectWebSocket();
+    await waitForSocketOpen();
+
+    const response: ResponseMessage<unknown> = await sendMessage<UserLoginPayload>('USER_LOGIN', {
+      user,
+    });
+
+    if (isLoginResponsePayload(response)) {
+      if (response.payload.user.isLogined) {
+        sessionStorage.setItem('login', user.login);
+        sessionStorage.setItem('password', user.password);
+        window.location.hash = '#chat';
+      } else {
+        showFormError('Неверный логин или пароль');
+      }
+    } else {
+      showFormError('Ошибка входа. Проверьте данные.');
+    }
+  } catch (error) {
+    if (error instanceof Error) {
+      showFormError(`Ошибка подключения: ${error.message}`);
+    } else {
+      showFormError('Неизвестная ошибка подключения');
+    }
+  }
 }
