@@ -123,7 +123,7 @@ async function handleLogin(
   }
 
   try {
-    connectWebSocket();
+    await connectWebSocket();
     await waitForSocketOpen();
 
     const response: ResponseMessage<unknown> = await sendMessage<UserLoginPayload>('USER_LOGIN', {

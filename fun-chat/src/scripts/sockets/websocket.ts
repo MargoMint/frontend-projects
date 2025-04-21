@@ -5,13 +5,14 @@ import type {
   MessageType,
   UserLogoutPayload,
 } from './types';
+import updateUserStatus from '../utils/message-manager';
 
 const SERVER_URL = 'ws://localhost:4000';
 let socket: WebSocket | null = null;
 
 const pendingRequests: Record<string, (response: ResponseMessage<unknown>) => void> = {};
 
-export function connectWebSocket(): void {
+export async function connectWebSocket(): Promise<void> {
   if (
     socket &&
     (socket.readyState === WebSocket.OPEN || socket.readyState === WebSocket.CONNECTING)
@@ -25,11 +26,18 @@ export function connectWebSocket(): void {
     console.log('WebSocket connected');
   });
 
-  socket.addEventListener('message', (event) => {
+  socket.addEventListener('message', async (event) => {
     const response: ResponseMessage<unknown> = JSON.parse(event.data);
     if (response.id && pendingRequests[response.id]) {
       pendingRequests[response.id](response);
       delete pendingRequests[response.id];
+    }
+
+    if (response.type === 'USER_EXTERNAL_LOGIN' || response.type === 'USER_EXTERNAL_LOGOUT') {
+      const allUsers = await getAllUsers();
+      const userLogin = localStorage.getItem('login');
+      if (!userLogin) return;
+      updateUserStatus(allUsers, userLogin, '');
     }
   });
 
@@ -94,46 +102,19 @@ export async function logoutUser(login: string, password: string): Promise<void>
   await sendMessage<UserLogoutPayload>('USER_LOGOUT', payload);
 }
 
-export async function getAllActiveUsers(): Promise<UserStatus[]> {
+async function getAllUsersByType(type: string): Promise<UserStatus[]> {
   return new Promise((resolve) => {
     const requestId = crypto.randomUUID();
     const message = {
       id: requestId,
-      type: 'USER_ACTIVE',
+      type: type,
       payload: null,
     };
 
     const handleMessage = (event: MessageEvent): void => {
       const data: ResponseMessage<{ users: UserStatus[] }> = JSON.parse(event.data);
 
-      if (data.id === requestId && data.type === 'USER_ACTIVE') {
-        resolve(data.payload.users);
-        if (socket) {
-          socket.removeEventListener('message', handleMessage);
-        }
-      }
-    };
-
-    if (socket) {
-      socket.addEventListener('message', handleMessage);
-      socket.send(JSON.stringify(message));
-    }
-  });
-}
-
-export async function getAllInactiveUsers(): Promise<UserStatus[]> {
-  return new Promise((resolve) => {
-    const requestId = crypto.randomUUID();
-    const message = {
-      id: requestId,
-      type: 'USER_INACTIVE',
-      payload: null,
-    };
-
-    const handleMessage = (event: MessageEvent): void => {
-      const data: ResponseMessage<{ users: UserStatus[] }> = JSON.parse(event.data);
-
-      if (data.id === requestId && data.type === 'USER_INACTIVE') {
+      if (data.id === requestId && data.type === type) {
         resolve(data.payload.users);
         if (socket) {
           socket.removeEventListener('message', handleMessage);
@@ -150,8 +131,8 @@ export async function getAllInactiveUsers(): Promise<UserStatus[]> {
 
 export async function getAllUsers(): Promise<UserStatus[]> {
   let serverUsers: UserStatus[] = [];
-  const activeUsers: UserStatus[] = await getAllActiveUsers();
-  const inactiveUsers: UserStatus[] = await getAllInactiveUsers();
+  const activeUsers: UserStatus[] = await getAllUsersByType('USER_ACTIVE');
+  const inactiveUsers: UserStatus[] = await getAllUsersByType('USER_INACTIVE');
 
   serverUsers.push(...activeUsers, ...inactiveUsers);
 

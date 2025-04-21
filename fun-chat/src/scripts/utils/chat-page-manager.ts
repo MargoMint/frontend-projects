@@ -21,7 +21,7 @@ import renderPage from './render-page';
 import { setupExitButtonEventListener, setupSendButtonEventListener } from './chat-handlers';
 
 export async function initializeChatPage(): Promise<void> {
-  connectWebSocket();
+  await connectWebSocket();
   await waitForSocketOpen();
 
   const credentials = getUserCredentials();
