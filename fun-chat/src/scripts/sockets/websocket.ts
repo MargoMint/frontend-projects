@@ -5,7 +5,7 @@ import type {
   MessageType,
   UserLogoutPayload,
 } from './types';
-import updateUserStatus from '../utils/message-manager';
+import callUpdateUsersListElement from '../utils/message-manager';
 
 const SERVER_URL = 'ws://localhost:4000';
 let socket: WebSocket | null = null;
@@ -37,7 +37,7 @@ export async function connectWebSocket(): Promise<void> {
       const allUsers = await getAllUsers();
       const userLogin = localStorage.getItem('login');
       if (!userLogin) return;
-      updateUserStatus(allUsers, userLogin, '');
+      callUpdateUsersListElement(allUsers, userLogin, null);
     }
   });
 

@@ -18,17 +18,16 @@ import {
   createChatFooter,
 } from '../utils/render-chat-page';
 import renderPage from '../utils/render-page';
-import { setupExitButtonEventListener, setupSendButtonEventListener } from '../utils/chat-handlers';
+import { addExitButtonEventListener, addSendButtonEventListener, addSearchButtonEventListener } from '../utils/chat-handlers';
 
 export async function initializeChatPage(): Promise<void> {
   await connectWebSocket();
   await waitForSocketOpen();
+  let serverUsers: UserStatus[] = [];
 
   const credentials = getUserCredentials();
   if (credentials) {
     const { login, password } = credentials;
-    let currentSearch = '';
-    let serverUsers: UserStatus[] = [];
     try {
       serverUsers = await getAllUsers();
 
@@ -51,12 +50,12 @@ export async function initializeChatPage(): Promise<void> {
       serverUsers = [];
     }
 
-    renderChatPage(login);
-    updateUsersListElement(serverUsers, login, currentSearch);
+    renderChatPage(login, serverUsers);
+    updateUsersListElement(serverUsers, login, null);
   }
 }
 
-export default function renderChatPage(userLogin: string): void {
+export default function renderChatPage(userLogin: string, users: UserStatus[]): void {
   const chatContainer = createChatContainer();
 
   const exitButton = createExitButton();
@@ -66,10 +65,12 @@ export default function renderChatPage(userLogin: string): void {
 
   const chatSidebar = createChatSidebar();
 
-  setupExitButtonEventListener(exitButton);
-  setupSendButtonEventListener(sendMessageButton);
+  addExitButtonEventListener(exitButton);
+  addSendButtonEventListener(sendMessageButton);
 
   const chatSidebarInput = createChatSidebarInput();
+  addSearchButtonEventListener(chatSidebarInput, users, userLogin);
+
   const userListElement = getUserListElement();
   const chatArea = createChatArea(sendMessageButton);
 

@@ -17,15 +17,20 @@ let chatFooter: HTMLDivElement;
 export function updateUsersListElement(
   users: UserStatus[],
   currentUserLogin: string,
-  searchTerm: string
+  searchTerm: string | null
 ): void {
   while (usersList.firstChild) {
     usersList.removeChild(usersList.firstChild);
   }
 
-  const filteredUsers = users
-    .filter((user) => user.login !== currentUserLogin)
-    .filter((user) => user.login.toLowerCase().includes(searchTerm.toLowerCase()));
+  let filteredUsers = users
+    .filter((user) => user.login !== currentUserLogin);
+    
+    if(searchTerm !== null){
+      filteredUsers = filteredUsers.filter((user) => user.login.toLowerCase().includes(searchTerm.toLowerCase()));
+    }
+    
+    
 
   filteredUsers.forEach((user) => {
     const userItem = createElement('li', {

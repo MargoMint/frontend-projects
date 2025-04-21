@@ -1,10 +1,10 @@
 import { updateUsersListElement } from './render-chat-page';
 import { UserStatus } from '../sockets/types';
 
-export default function updateUserStatus(
+export default function callUpdateUsersListElement(
   users: UserStatus[],
   currentUserLogin: string,
-  searchTerm: string
+  searchTerm: string | null
 ): void {
   updateUsersListElement(users, currentUserLogin, searchTerm);
 }

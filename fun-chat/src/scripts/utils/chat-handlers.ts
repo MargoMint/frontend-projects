@@ -1,7 +1,9 @@
 import { logoutUser } from '../sockets/websocket';
 import { getUserCredentials } from '../pages/chat-page';
+import { UserStatus } from '../sockets/types';
+import callUpdateUsersListElement from '../utils/message-manager';
 
-export function setupExitButtonEventListener(exitButton: HTMLButtonElement): void {
+export function addExitButtonEventListener(exitButton: HTMLButtonElement): void {
   if (exitButton) {
     exitButton.addEventListener('click', async () => {
       const credentials = getUserCredentials();
@@ -17,10 +19,26 @@ export function setupExitButtonEventListener(exitButton: HTMLButtonElement): voi
   }
 }
 
-export function setupSendButtonEventListener(sendButton: HTMLButtonElement): void {
+export function addSendButtonEventListener(sendButton: HTMLButtonElement): void {
   if (sendButton) {
     sendButton.addEventListener('click', () => {
       console.log('1');
+    });
+  }
+}
+
+export function addSearchButtonEventListener(
+  searchButton: HTMLInputElement,
+  users: UserStatus[],
+  userLogin: string
+): void {
+  if (searchButton) {
+    searchButton.addEventListener('input', (event) => {
+      const target = event.target;
+      if (target instanceof HTMLInputElement) {
+        let currentSearch = target.value;
+        callUpdateUsersListElement(users, userLogin, currentSearch);
+      }
     });
   }
 }
