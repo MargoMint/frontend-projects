@@ -18,7 +18,11 @@ import {
   createChatFooter,
 } from '../utils/render-chat-page';
 import renderPage from '../utils/render-page';
-import { addExitButtonEventListener, addSendButtonEventListener, addSearchButtonEventListener } from '../utils/chat-handlers';
+import {
+  addExitButtonEventListener,
+  addSendButtonEventListener,
+  addSearchButtonEventListener,
+} from '../utils/chat-handlers';
 
 export async function initializeChatPage(): Promise<void> {
   await connectWebSocket();

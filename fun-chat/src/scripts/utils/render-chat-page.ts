@@ -23,14 +23,13 @@ export function updateUsersListElement(
     usersList.removeChild(usersList.firstChild);
   }
 
-  let filteredUsers = users
-    .filter((user) => user.login !== currentUserLogin);
-    
-    if(searchTerm !== null){
-      filteredUsers = filteredUsers.filter((user) => user.login.toLowerCase().includes(searchTerm.toLowerCase()));
-    }
-    
-    
+  let filteredUsers = users.filter((user) => user.login !== currentUserLogin);
+
+  if (searchTerm !== null) {
+    filteredUsers = filteredUsers.filter((user) =>
+      user.login.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+  }
 
   filteredUsers.forEach((user) => {
     const userItem = createElement('li', {

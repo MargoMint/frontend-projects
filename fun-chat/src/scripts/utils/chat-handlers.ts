@@ -1,6 +1,6 @@
 import { logoutUser } from '../sockets/websocket';
 import { getUserCredentials } from '../pages/chat-page';
-import { UserStatus } from '../sockets/types';
+import type { UserStatus } from '../sockets/types';
 import callUpdateUsersListElement from '../utils/message-manager';
 
 export function addExitButtonEventListener(exitButton: HTMLButtonElement): void {

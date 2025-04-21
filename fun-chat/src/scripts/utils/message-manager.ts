@@ -1,5 +1,5 @@
 import { updateUsersListElement } from './render-chat-page';
-import { UserStatus } from '../sockets/types';
+import type { UserStatus } from '../sockets/types';
 
 export default function callUpdateUsersListElement(
   users: UserStatus[],
