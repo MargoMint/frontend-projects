@@ -12,6 +12,13 @@ let socket: WebSocket | null = null;
 const pendingRequests: Record<string, (response: ResponseMessage<unknown>) => void> = {};
 
 export function connectWebSocket(): void {
+  if (
+    socket &&
+    (socket.readyState === WebSocket.OPEN || socket.readyState === WebSocket.CONNECTING)
+  ) {
+    return;
+  }
+
   socket = new WebSocket(SERVER_URL);
 
   socket.addEventListener('open', () => {

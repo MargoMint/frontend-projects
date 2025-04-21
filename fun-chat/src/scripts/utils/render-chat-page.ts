@@ -1,0 +1,247 @@
+import createUserList from '../elements/create-user-list';
+import createElement from './create-element';
+import createAboutButton from '../elements/about-button';
+import type { UserStatus } from '../sockets/types';
+import logo from '@/img/logo.png';
+
+let chatContainer: HTMLDivElement;
+let usersList: HTMLUListElement;
+let chatHeader: HTMLDivElement;
+let sidebar: HTMLDivElement;
+let searchInput: HTMLInputElement;
+let chatArea: HTMLDivElement;
+let mainContent: HTMLDivElement;
+let chatFooter: HTMLDivElement;
+
+export function updateUsersListElement(
+  users: UserStatus[],
+  currentUserLogin: string,
+  searchTerm: string
+): void {
+  while (usersList.firstChild) {
+    usersList.removeChild(usersList.firstChild);
+  }
+
+  const filteredUsers = users
+    .filter((user) => user.login !== currentUserLogin)
+    .filter((user) => user.login.toLowerCase().includes(searchTerm.toLowerCase()));
+
+  filteredUsers.forEach((user) => {
+    const userItem = createElement('li', {
+      classNames: ['page__chat-users-item'],
+    });
+
+    const statusDot = createElement('span', {
+      classNames: [
+        'page__chat-users-status',
+        user.isLogined ? 'status--online' : 'status--offline',
+      ],
+    });
+
+    const nameSpan = createElement('span', {
+      textContent: user.login,
+      classNames: ['page__chat-users-name'],
+    });
+
+    userItem.append(statusDot, nameSpan);
+
+    if (user.unreadMessages && user.unreadMessages > 0) {
+      const unreadBadge = createElement('span', {
+        textContent: user.unreadMessages.toString(),
+        classNames: ['page__chat-users-unread'],
+      });
+      userItem.appendChild(unreadBadge);
+    }
+
+    usersList.appendChild(userItem);
+  });
+}
+
+export function createChatContainer(): HTMLDivElement {
+  if (chatContainer !== undefined) return chatContainer;
+
+  chatContainer = createElement('div', {
+    classNames: ['page__chat'],
+  });
+
+  return chatContainer;
+}
+
+export function createChatHeader(userLogin: string, exitButton: HTMLButtonElement): HTMLDivElement {
+  if (chatHeader !== undefined) return chatHeader;
+
+  chatHeader = createElement('div', {
+    classNames: ['page__chat-header'],
+  });
+
+  const appName = createElement('h1', {
+    textContent: 'Fun Chat',
+    classNames: ['page__chat-title'],
+  });
+
+  let chatUserName = createElement('h2', {
+    textContent: userLogin,
+    classNames: ['page__chat-user-name'],
+  });
+
+  const chatButtonsContainer = createElement('div', {
+    classNames: ['page__chat-buttons'],
+  });
+
+  const aboutButton = createAboutButton();
+  chatButtonsContainer.append(aboutButton, exitButton);
+  chatHeader.append(appName, chatUserName, chatButtonsContainer);
+  return chatHeader;
+}
+
+export function createExitButton(): HTMLButtonElement {
+  return createElement('button', {
+    textContent: 'Выход',
+    classNames: ['page__btn', 'page__btn-exit'],
+    attributes: {
+      type: 'button',
+      id: 'exit',
+    },
+  });
+}
+
+export function createChatSidebar(): HTMLDivElement {
+  if (sidebar !== undefined) return sidebar;
+
+  sidebar = createElement('div', {
+    classNames: ['page__chat-sidebar'],
+  });
+  return sidebar;
+}
+
+export function createChatSidebarInput(): HTMLInputElement {
+  if (searchInput !== undefined) return searchInput;
+
+  searchInput = createElement('input', {
+    classNames: ['page__chat-search-input'],
+    attributes: {
+      type: 'text',
+      placeholder: 'Поиск пользователя...',
+      name: 'search-user',
+    },
+  });
+  return searchInput;
+}
+
+export function getUserListElement(): HTMLUListElement {
+  if (usersList === undefined) usersList = createUserList();
+  return usersList;
+}
+
+export function createChatArea(sendMessageButton: HTMLButtonElement): HTMLDivElement {
+  if (chatArea !== undefined) return chatArea;
+
+  chatArea = createElement('div', {
+    classNames: ['page__chat-area'],
+  });
+
+  const chatAreaHeader = createElement('div', {
+    classNames: ['page__chat-area-header'],
+  });
+
+  const chatAreaUserStatus = createElement('p', {
+    textContent: 'Онлайн',
+    classNames: ['page__chat-area-status'],
+  });
+
+  chatAreaHeader.appendChild(chatAreaUserStatus);
+
+  const chatAreaMain = createElement('div', {
+    classNames: ['page__chat-area-main'],
+  });
+
+  const chatAreaMainEmpty = createElement('p', {
+    textContent: 'Начните общение с пользователем',
+    classNames: ['page__chat-area-main_empty'],
+  });
+
+  chatAreaMain.appendChild(chatAreaMainEmpty);
+
+  const chatAreaSendMessage = createElement('div', {
+    classNames: ['page__chat-area-send'],
+  });
+
+  const chatAreaSendMessageForm = createElement('form', {
+    classNames: ['page__chat-area-form'],
+  });
+
+  const chatAreaSendMessageInput = createElement('input', {
+    classNames: ['page__chat-area-input'],
+    attributes: {
+      type: 'text',
+      placeholder: 'Введите сообщение...',
+      name: 'send-message',
+    },
+  });
+
+  chatAreaSendMessageForm.append(chatAreaSendMessageInput, sendMessageButton);
+
+  chatAreaSendMessage.appendChild(chatAreaSendMessageForm);
+  chatArea.append(chatAreaHeader, chatAreaMain, chatAreaSendMessage);
+
+  return chatArea;
+}
+
+export function createSendMessageButton(): HTMLButtonElement {
+  return createElement('button', {
+    textContent: 'Отправить',
+    classNames: ['page__btn', 'page__chat-area-button'],
+    attributes: {
+      type: 'button',
+      id: 'send-message',
+    },
+  });
+}
+
+export function createChatContent(): HTMLDivElement {
+  if (mainContent !== undefined) return mainContent;
+
+  mainContent = createElement('div', {
+    classNames: ['page__chat-content'],
+  });
+
+  return mainContent;
+}
+
+export function createChatFooter(): HTMLDivElement {
+  if (chatFooter !== undefined) return chatFooter;
+
+  chatFooter = createElement('div', {
+    classNames: ['page__chat-footer'],
+  });
+
+  const schoolLink = createElement('a', {
+    attributes: {
+      href: 'https://rs.school/',
+      target: '_blank',
+    },
+    classNames: ['page__chat-footer-school'],
+  });
+
+  const schoolLogo = createElement('img', {
+    attributes: {
+      src: logo,
+      alt: 'RS School logo',
+    },
+    classNames: ['page__chat-footer-logo'],
+  });
+
+  schoolLink.appendChild(schoolLogo);
+
+  const authorLink = createElement('a', {
+    textContent: '© MargoMint, 2025',
+    classNames: ['page__chat-footer-author'],
+    attributes: {
+      href: 'https://github.com/MargoMint',
+      target: '_blank',
+    },
+  });
+
+  chatFooter.append(schoolLink, authorLink);
+  return chatFooter;
+}

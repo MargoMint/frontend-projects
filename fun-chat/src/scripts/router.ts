@@ -1,6 +1,6 @@
 import renderAuthenticationPage from './pages/authentication-page';
-import renderChatPage from './pages/chat-page';
 import renderAboutPage from './pages/about-page';
+import { initializeChatPage } from './utils/chat-page-manager';
 
 let previousRoute = '';
 
@@ -14,7 +14,9 @@ export function getPreviousRoute(): string {
 
 const routes: Record<string, () => Promise<void>> = {
   '#/': async () => await renderAuthenticationPage(),
-  '#chat': async () => await renderChatPage(),
+  '#chat': async () => {
+    await initializeChatPage();
+  },
   '#about': async () => await renderAboutPage(),
 };
 
