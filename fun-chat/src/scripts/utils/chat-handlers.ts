@@ -1,5 +1,5 @@
 import { logoutUser } from '../sockets/websocket';
-import { getUserCredentials } from './chat-page-manager';
+import { getUserCredentials } from '../pages/chat-page';
 
 export function setupExitButtonEventListener(exitButton: HTMLButtonElement): void {
   if (exitButton) {

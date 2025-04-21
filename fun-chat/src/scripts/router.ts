@@ -1,6 +1,6 @@
 import renderAuthenticationPage from './pages/authentication-page';
 import renderAboutPage from './pages/about-page';
-import { initializeChatPage } from './utils/chat-page-manager';
+import { initializeChatPage } from './pages/chat-page';
 
 let previousRoute = '';
 
