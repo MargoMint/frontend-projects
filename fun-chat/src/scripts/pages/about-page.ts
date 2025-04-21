@@ -3,7 +3,7 @@ import createButton from '../utils/create-button';
 import renderPage from '../utils/render-page';
 import { getPreviousRoute } from '../router';
 
-export default function renderAboutPage(): void {
+export default async function renderAboutPage(): Promise<void> {
   const wrapperForAboutInformation = createElement('div', {
     classNames: ['page__about'],
   });

@@ -6,6 +6,7 @@ export type UserCredentials = {
 export type UserStatus = {
   login: string;
   isLogined: boolean;
+  unreadMessages?: number;
 };
 
 export type MessageType =

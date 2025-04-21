@@ -2,7 +2,12 @@ import createElement from '../utils/create-element';
 import createButton from '../utils/create-button';
 import createAboutButton from '../elements/about-button';
 import renderPage from '../utils/render-page';
-import { connectWebSocket, sendMessage, getSocket } from '../sockets/websocket';
+import {
+  connectWebSocket,
+  sendMessage,
+  waitForSocketOpen,
+  saveUserLocally,
+} from '../sockets/websocket';
 import type {
   UserLoginPayload,
   UserCredentials,
@@ -11,8 +16,8 @@ import type {
 } from '../sockets/types';
 import showFormError from '../elements/modal';
 
-export default function renderAuthenticationPage(): void {
-  const isAuthorized = sessionStorage.getItem('login') && sessionStorage.getItem('password');
+export default async function renderAuthenticationPage(): Promise<void> {
+  const isAuthorized = localStorage.getItem('login') && localStorage.getItem('password');
   if (isAuthorized) {
     window.location.hash = '#chat';
     return;
@@ -32,7 +37,7 @@ export default function renderAuthenticationPage(): void {
       type: 'text',
       placeholder: 'Имя пользователя',
       name: 'username',
-      required: 'true',
+      required: '',
     },
   });
 
@@ -42,7 +47,7 @@ export default function renderAuthenticationPage(): void {
       type: 'password',
       placeholder: 'Пароль',
       name: 'password',
-      required: 'true',
+      required: '',
     },
   });
 
@@ -66,21 +71,6 @@ export default function renderAuthenticationPage(): void {
   pageForm.append(inputsContainer, toChatButton);
 
   renderPage([pageForm, aboutButton]);
-}
-
-function waitForSocketOpen(): Promise<void> {
-  const socket = getSocket();
-
-  return new Promise((resolve, reject) => {
-    if (!socket) return reject(new Error('WebSocket не поддерживается'));
-
-    if (socket.readyState === WebSocket.OPEN) {
-      resolve();
-    } else {
-      socket.addEventListener('open', () => resolve());
-      socket.addEventListener('error', () => reject(new Error('Ошибка WebSocket')));
-    }
-  });
 }
 
 function isLoginResponsePayload(
@@ -147,8 +137,9 @@ async function handleLogin(
 
     if (isLoginResponsePayload(response)) {
       if (response.payload.user.isLogined) {
-        sessionStorage.setItem('login', user.login);
-        sessionStorage.setItem('password', user.password);
+        localStorage.setItem('login', user.login);
+        localStorage.setItem('password', user.password);
+        saveUserLocally(user.login);
         window.location.hash = '#chat';
       } else {
         showFormError('Неверный логин или пароль');

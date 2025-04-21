@@ -148,5 +148,35 @@
         }
       }
     }
+
+    &-users {
+      display: flex;
+      flex-direction: column;
+      gap: var(--main-gap);
+
+      &-item {
+        display: flex;
+        align-items: center;
+        gap: var(--main-gap);
+      }
+
+      &-status {
+        width: 10px;
+        height: 10px;
+      }
+    }
   }
+}
+
+.status--online,
+.status--offline {
+  border-radius: 50%;
+}
+
+.status--online {
+  background-color: var(--color-accent);
+}
+
+.status--offline {
+  background-color: #b6b6b6;
 }

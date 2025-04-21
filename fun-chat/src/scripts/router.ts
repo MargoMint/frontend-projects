@@ -12,10 +12,10 @@ export function getPreviousRoute(): string {
   return previousRoute;
 }
 
-const routes: Record<string, () => void> = {
-  '#/': renderAuthenticationPage,
-  '#chat': renderChatPage,
-  '#about': renderAboutPage,
+const routes: Record<string, () => Promise<void>> = {
+  '#/': async () => await renderAuthenticationPage(),
+  '#chat': async () => await renderChatPage(),
+  '#about': async () => await renderAboutPage(),
 };
 
 let currentRoute = window.location.hash || '#/';

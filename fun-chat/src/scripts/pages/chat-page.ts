@@ -3,16 +3,26 @@ import createElement from '../utils/create-element';
 import createButton from '../utils/create-button';
 import renderPage from '../utils/render-page';
 import logo from '@/img/logo.png';
-import { logoutUser } from '../sockets/websocket';
+import {
+  logoutUser,
+  getAllUsers,
+  getSocket,
+  waitForSocketOpen,
+  connectWebSocket,
+} from '../sockets/websocket';
+import type { UserStatus, ResponseMessage } from '../sockets/types';
 
-export default function renderChatPage(): void {
-  const userLogin = sessionStorage.getItem('login');
-  const userPassword = sessionStorage.getItem('password');
+export default async function renderChatPage(): Promise<void> {
+  const userLogin = localStorage.getItem('login');
+  const userPassword = localStorage.getItem('password');
 
   if (!userLogin || !userPassword) {
     window.location.hash = '#/';
     return;
   }
+
+  connectWebSocket();
+  await waitForSocketOpen();
 
   const chatContainer = createElement('div', {
     classNames: ['page__chat'],
@@ -32,7 +42,7 @@ export default function renderChatPage(): void {
     classNames: ['page__chat-user-name'],
   });
 
-  const charButtonsContainer = createElement('div', {
+  const chatButtonsContainer = createElement('div', {
     classNames: ['page__chat-buttons'],
   });
 
@@ -42,16 +52,16 @@ export default function renderChatPage(): void {
     id: 'exit',
     onClick: async () => {
       await logoutUser(userLogin, userPassword);
-      sessionStorage.removeItem('login');
-      sessionStorage.removeItem('password');
+      localStorage.removeItem('login');
+      localStorage.removeItem('password');
       window.location.hash = '#/';
     },
   });
 
   const aboutButton = createAboutButton();
 
-  charButtonsContainer.append(aboutButton, exitButton);
-  chatHeader.append(appName, chatUserName, charButtonsContainer);
+  chatButtonsContainer.append(aboutButton, exitButton);
+  chatHeader.append(appName, chatUserName, chatButtonsContainer);
 
   const mainContent = createElement('div', {
     classNames: ['page__chat-content'],
@@ -59,6 +69,10 @@ export default function renderChatPage(): void {
 
   const sidebar = createElement('div', {
     classNames: ['page__chat-sidebar'],
+  });
+
+  const usersList = createElement('ul', {
+    classNames: ['page__chat-users'],
   });
 
   const searchInput = createElement('input', {
@@ -70,7 +84,47 @@ export default function renderChatPage(): void {
     },
   });
 
-  sidebar.appendChild(searchInput);
+  const socket = getSocket();
+  if (socket) {
+    socket.addEventListener('message', (event: MessageEvent<string>) => {
+      const data: ResponseMessage<unknown> = JSON.parse(event.data);
+      if (isUserStatusUpdate(data)) {
+        const updatedUser = data.payload.user;
+        const existingUser = allUsers.find((user) => user.login === updatedUser.login);
+        if (existingUser) {
+          existingUser.isLogined = updatedUser.isLogined;
+          allUsers.push(existingUser);
+        } else {
+          allUsers.push(updatedUser);
+        }
+
+        renderUsersList(usersList, allUsers, userLogin, currentSearch);
+      }
+    });
+  }
+
+  let currentSearch = '';
+
+  let serverUsers: UserStatus[] = [];
+  try {
+    serverUsers = await getAllUsers();
+  } catch (error) {
+    console.error('Ошибка загрузки пользователей:', error);
+    serverUsers = [];
+  }
+  const allUsers: UserStatus[] = serverUsers;
+
+  renderUsersList(usersList, allUsers, userLogin, currentSearch);
+
+  searchInput.addEventListener('input', (event) => {
+    const target = event.target;
+    if (target instanceof HTMLInputElement) {
+      currentSearch = target.value;
+      renderUsersList(usersList, allUsers, userLogin, currentSearch);
+    }
+  });
+
+  sidebar.append(searchInput, usersList);
 
   const chatArea = createElement('div', {
     classNames: ['page__chat-area'],
@@ -163,4 +217,63 @@ export default function renderChatPage(): void {
   chatContainer.append(chatHeader, mainContent, chatFooter);
 
   renderPage([chatContainer]);
+}
+
+function renderUsersList(
+  usersList: HTMLUListElement,
+  users: UserStatus[],
+  currentUserLogin: string,
+  searchTerm: string
+): void {
+  while (usersList.firstChild) {
+    usersList.removeChild(usersList.firstChild);
+  }
+
+  const filteredUsers = users
+    .filter((user) => user.login !== currentUserLogin)
+    .filter((user) => user.login.toLowerCase().includes(searchTerm.toLowerCase()));
+
+  filteredUsers.forEach((user) => {
+    const userItem = createElement('li', {
+      classNames: ['page__chat-users-item'],
+    });
+
+    const statusDot = createElement('span', {
+      classNames: [
+        'page__chat-users-status',
+        user.isLogined ? 'status--online' : 'status--offline',
+      ],
+    });
+
+    const nameSpan = createElement('span', {
+      textContent: user.login,
+      classNames: ['page__chat-users-name'],
+    });
+
+    userItem.append(statusDot, nameSpan);
+
+    if (user.unreadMessages && user.unreadMessages > 0) {
+      const unreadBadge = createElement('span', {
+        textContent: user.unreadMessages.toString(),
+        classNames: ['page__chat-users-unread'],
+      });
+      userItem.appendChild(unreadBadge);
+    }
+
+    usersList.appendChild(userItem);
+  });
+}
+
+function isUserStatusUpdate(
+  message: ResponseMessage<unknown>
+): message is ResponseMessage<{ user: UserStatus }> {
+  return (
+    (message.type === 'USER_LOGIN' ||
+      message.type === 'USER_LOGOUT' ||
+      message.type === 'USER_EXTERNAL_LOGIN' ||
+      message.type === 'USER_EXTERNAL_LOGOUT') &&
+    typeof message.payload === 'object' &&
+    message.payload !== null &&
+    'user' in message.payload
+  );
 }
