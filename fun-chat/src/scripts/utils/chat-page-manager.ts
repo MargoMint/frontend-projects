@@ -27,7 +27,6 @@ export async function initializeChatPage(): Promise<void> {
   const credentials = getUserCredentials();
   if (credentials) {
     const { login, password } = credentials;
-
     let currentSearch = '';
     let serverUsers: UserStatus[] = [];
     try {

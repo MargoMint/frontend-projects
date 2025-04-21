@@ -157,18 +157,3 @@ export async function getAllUsers(): Promise<UserStatus[]> {
 
   return serverUsers;
 }
-
-export function saveUserLocally(user: string): void {
-  const allSavedUsers = localStorage.getItem('allUsers');
-  const users = allSavedUsers ? JSON.parse(allSavedUsers) : [];
-
-  if (!users.includes(user)) {
-    users.push(user);
-    localStorage.setItem('allUsers', JSON.stringify(users));
-  }
-}
-
-export function getLocalUsers(): string[] {
-  const allSavedUsers = localStorage.getItem('allUsers');
-  return allSavedUsers ? JSON.parse(allSavedUsers) : [];
-}

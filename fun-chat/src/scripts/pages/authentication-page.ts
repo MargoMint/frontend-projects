@@ -2,12 +2,7 @@ import createElement from '../utils/create-element';
 import createButton from '../utils/create-button';
 import createAboutButton from '../elements/about-button';
 import renderPage from '../utils/render-page';
-import {
-  connectWebSocket,
-  sendMessage,
-  waitForSocketOpen,
-  saveUserLocally,
-} from '../sockets/websocket';
+import { connectWebSocket, sendMessage, waitForSocketOpen } from '../sockets/websocket';
 import type {
   UserLoginPayload,
   UserCredentials,
@@ -139,7 +134,6 @@ async function handleLogin(
       if (response.payload.user.isLogined) {
         localStorage.setItem('login', user.login);
         localStorage.setItem('password', user.password);
-        saveUserLocally(user.login);
         window.location.hash = '#chat';
       } else {
         showFormError('Неверный логин или пароль');

@@ -10,6 +10,7 @@ let chatHeader: HTMLDivElement;
 let sidebar: HTMLDivElement;
 let searchInput: HTMLInputElement;
 let chatArea: HTMLDivElement;
+let chatUserName: HTMLDivElement;
 let mainContent: HTMLDivElement;
 let chatFooter: HTMLDivElement;
 
@@ -68,7 +69,10 @@ export function createChatContainer(): HTMLDivElement {
 }
 
 export function createChatHeader(userLogin: string, exitButton: HTMLButtonElement): HTMLDivElement {
-  if (chatHeader !== undefined) return chatHeader;
+  if (chatHeader !== undefined) {
+    createUserName(userLogin);
+    return chatHeader;
+  }
 
   chatHeader = createElement('div', {
     classNames: ['page__chat-header'],
@@ -79,10 +83,7 @@ export function createChatHeader(userLogin: string, exitButton: HTMLButtonElemen
     classNames: ['page__chat-title'],
   });
 
-  let chatUserName = createElement('h2', {
-    textContent: userLogin,
-    classNames: ['page__chat-user-name'],
-  });
+  let chatUserName = createUserName(userLogin);
 
   const chatButtonsContainer = createElement('div', {
     classNames: ['page__chat-buttons'],
@@ -92,6 +93,20 @@ export function createChatHeader(userLogin: string, exitButton: HTMLButtonElemen
   chatButtonsContainer.append(aboutButton, exitButton);
   chatHeader.append(appName, chatUserName, chatButtonsContainer);
   return chatHeader;
+}
+
+export function createUserName(userLogin: string): HTMLDivElement {
+  if (chatUserName !== undefined) {
+    chatUserName.textContent = userLogin;
+    return chatUserName;
+  }
+
+  chatUserName = createElement('h2', {
+    textContent: userLogin,
+    classNames: ['page__chat-user-name'],
+  });
+
+  return chatUserName;
 }
 
 export function createExitButton(): HTMLButtonElement {
