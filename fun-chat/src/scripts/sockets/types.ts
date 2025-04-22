@@ -59,3 +59,33 @@ export type ErrorPayload = {
 };
 
 export type NullPayload = null;
+
+export type RequestMessageSend = {
+  id: string;
+  type: MessageType;
+  payload: {
+    message: {
+      to: string,
+      text: string,
+    }
+  }
+};
+
+export type ResponseMessageSend = {
+  id: string;
+  type: MessageType;
+  payload: {
+    message: {
+      id: string,
+      from: string,
+      to: string,
+      text: string,
+      datetime: number,
+      status: {
+        isDelivered: boolean,
+        isReaded: boolean,
+        isEdited: boolean,
+      }
+    }
+  }
+};

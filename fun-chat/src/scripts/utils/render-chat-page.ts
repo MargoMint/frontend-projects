@@ -3,6 +3,7 @@ import createElement from './create-element';
 import createAboutButton from '../elements/about-button';
 import type { UserStatus } from '../sockets/types';
 import logo from '@/img/logo.png';
+import { addUserListItemEventListener } from './chat-handlers';
 
 let chatContainer: HTMLDivElement;
 let usersList: HTMLUListElement;
@@ -13,6 +14,18 @@ let chatArea: HTMLDivElement;
 let chatUserName: HTMLDivElement;
 let mainContent: HTMLDivElement;
 let chatFooter: HTMLDivElement;
+
+let chatAreaHeader: HTMLDivElement;
+let chatAreaUserStatus: HTMLParagraphElement;
+let chatAreaUserName: HTMLParagraphElement;
+
+let chatAreaMain: HTMLDivElement;
+let chatAreaMainEmpty: HTMLParagraphElement;
+let chatAreaSendMessageForm: HTMLFormElement;
+let chatAreaSendMessageInput: HTMLInputElement;
+
+let chatAreaSendMessage: HTMLDivElement;
+let sendMessageButton: HTMLButtonElement;
 
 export function updateUsersListElement(
   users: UserStatus[],
@@ -32,34 +45,37 @@ export function updateUsersListElement(
   }
 
   filteredUsers.forEach((user) => {
-    const userItem = createElement('li', {
-      classNames: ['page__chat-users-item'],
-    });
-
-    const statusDot = createElement('span', {
-      classNames: [
-        'page__chat-users-status',
-        user.isLogined ? 'status--online' : 'status--offline',
-      ],
-    });
-
-    const nameSpan = createElement('span', {
-      textContent: user.login,
-      classNames: ['page__chat-users-name'],
-    });
-
-    userItem.append(statusDot, nameSpan);
-
-    if (user.unreadMessages && user.unreadMessages > 0) {
-      const unreadBadge = createElement('span', {
-        textContent: user.unreadMessages.toString(),
-        classNames: ['page__chat-users-unread'],
-      });
-      userItem.appendChild(unreadBadge);
-    }
-
+    const userItem = createAsideUserListItem(user);
     usersList.appendChild(userItem);
+    addUserListItemEventListener(userItem);
   });
+}
+
+export function createAsideUserListItem(user: UserStatus): HTMLLIElement {
+  const userItem = createElement('li', {
+    classNames: ['page__chat-users-item', user.login],
+  });
+
+  const statusDot = createElement('span', {
+    classNames: ['page__chat-users-status', user.isLogined ? 'status--online' : 'status--offline'],
+  });
+
+  const nameSpan = createElement('span', {
+    textContent: user.login,
+    classNames: ['page__chat-users-name'],
+  });
+
+  userItem.append(statusDot, nameSpan);
+
+  if (user.unreadMessages && user.unreadMessages > 0) {
+    const unreadBadge = createElement('span', {
+      textContent: user.unreadMessages.toString(),
+      classNames: ['page__chat-users-unread'],
+    });
+    userItem.appendChild(unreadBadge);
+  }
+
+  return userItem;
 }
 
 export function createChatContainer(): HTMLDivElement {
@@ -152,44 +168,93 @@ export function getUserListElement(): HTMLUListElement {
   return usersList;
 }
 
-export function createChatArea(sendMessageButton: HTMLButtonElement): HTMLDivElement {
+export function createChatArea(): HTMLDivElement {
   if (chatArea !== undefined) return chatArea;
 
   chatArea = createElement('div', {
     classNames: ['page__chat-area'],
   });
 
-  const chatAreaHeader = createElement('div', {
+  return chatArea;
+}
+
+export function getChatAreaHeader(): HTMLDivElement {
+  if (chatAreaHeader !== undefined) return chatAreaHeader;
+
+  chatAreaHeader = createElement('div', {
     classNames: ['page__chat-area-header'],
   });
 
-  const chatAreaUserStatus = createElement('p', {
-    textContent: 'Онлайн',
+  return chatAreaHeader;
+}
+
+export function getChatAreaUserStatus(): HTMLParagraphElement {
+  if (chatAreaUserStatus !== undefined) return chatAreaUserStatus;
+
+  chatAreaUserStatus = createElement('p', {
+    textContent: '',
     classNames: ['page__chat-area-status'],
   });
 
-  chatAreaHeader.appendChild(chatAreaUserStatus);
+  return chatAreaUserStatus;
+}
 
-  const chatAreaMain = createElement('div', {
+export function getChatAreaUserName(): HTMLParagraphElement {
+  if (chatAreaUserName !== undefined) return chatAreaUserName;
+
+  chatAreaUserName = createElement('p', {
+    textContent: '',
+    classNames: ['page__chat-area-name'],
+  });
+
+  return chatAreaUserName;
+}
+
+export function getChatAreaMain(): HTMLDivElement {
+  if (chatAreaMain !== undefined) return chatAreaMain;
+
+  chatAreaMain = createElement('div', {
     classNames: ['page__chat-area-main'],
   });
 
-  const chatAreaMainEmpty = createElement('p', {
-    textContent: 'Начните общение с пользователем',
+  return chatAreaMain;
+}
+
+export function getChatAreaMainEmpty(): HTMLParagraphElement {
+  if (chatAreaMainEmpty !== undefined) return chatAreaMainEmpty;
+
+  chatAreaMainEmpty = createElement('p', {
+    textContent: 'Выберите пользователя для отправки сообщения',
     classNames: ['page__chat-area-main_empty'],
   });
 
-  chatAreaMain.appendChild(chatAreaMainEmpty);
+  return chatAreaMainEmpty;
+}
 
-  const chatAreaSendMessage = createElement('div', {
+export function getChatAreaSendMessage(): HTMLDivElement {
+  if (chatAreaSendMessage !== undefined) return chatAreaSendMessage;
+
+  chatAreaSendMessage = createElement('div', {
     classNames: ['page__chat-area-send'],
   });
 
-  const chatAreaSendMessageForm = createElement('form', {
+  return chatAreaSendMessage;
+}
+
+export function getChatAreaSendMessageForm(): HTMLFormElement {
+  if (chatAreaSendMessageForm !== undefined) return chatAreaSendMessageForm;
+
+  chatAreaSendMessageForm = createElement('form', {
     classNames: ['page__chat-area-form'],
   });
 
-  const chatAreaSendMessageInput = createElement('input', {
+  return chatAreaSendMessageForm;
+}
+
+export function getChatAreaSendMessageInput(): HTMLInputElement {
+  if (chatAreaSendMessageInput !== undefined) return chatAreaSendMessageInput;
+
+  chatAreaSendMessageInput = createElement('input', {
     classNames: ['page__chat-area-input'],
     attributes: {
       type: 'text',
@@ -198,16 +263,13 @@ export function createChatArea(sendMessageButton: HTMLButtonElement): HTMLDivEle
     },
   });
 
-  chatAreaSendMessageForm.append(chatAreaSendMessageInput, sendMessageButton);
-
-  chatAreaSendMessage.appendChild(chatAreaSendMessageForm);
-  chatArea.append(chatAreaHeader, chatAreaMain, chatAreaSendMessage);
-
-  return chatArea;
+  return chatAreaSendMessageInput;
 }
 
 export function createSendMessageButton(): HTMLButtonElement {
-  return createElement('button', {
+  if (sendMessageButton !== undefined) return sendMessageButton;
+
+  sendMessageButton = createElement('button', {
     textContent: 'Отправить',
     classNames: ['page__btn', 'page__chat-area-button'],
     attributes: {
@@ -215,6 +277,7 @@ export function createSendMessageButton(): HTMLButtonElement {
       id: 'send-message',
     },
   });
+  return sendMessageButton;
 }
 
 export function createChatContent(): HTMLDivElement {

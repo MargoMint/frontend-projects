@@ -38,6 +38,8 @@ export async function connectWebSocket(): Promise<void> {
       const userLogin = localStorage.getItem('login');
       if (!userLogin) return;
       callUpdateUsersListElement(allUsers, userLogin, null);
+
+      setUserStatus();
     }
   });
 
@@ -137,4 +139,22 @@ export async function getAllUsers(): Promise<UserStatus[]> {
   serverUsers.push(...activeUsers, ...inactiveUsers);
 
   return serverUsers;
+}
+
+export function setUserStatus(): void {
+  const selectedName = document.querySelector(`.page__chat-area-name`);
+
+  if (selectedName?.textContent) {
+    const statusElementParent = document.querySelector(`.${selectedName.textContent}`);
+
+    const userListStatusElement = statusElementParent?.firstElementChild;
+
+    if (userListStatusElement && userListStatusElement instanceof HTMLElement) {
+      const isOnline = userListStatusElement.classList.contains('status--online');
+
+      const statusElement = document.querySelector(`.page__chat-area-status`);
+
+      if (statusElement) statusElement.textContent = isOnline ? 'Онлайн' : 'Офлайн';
+    }
+  }
 }

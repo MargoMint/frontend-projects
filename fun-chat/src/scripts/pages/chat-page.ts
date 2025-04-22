@@ -14,6 +14,14 @@ import {
   createExitButton,
   createSendMessageButton,
   createChatArea,
+  getChatAreaHeader,
+  getChatAreaUserStatus,
+  getChatAreaUserName,
+  getChatAreaMain,
+  getChatAreaMainEmpty,
+  getChatAreaSendMessage,
+  getChatAreaSendMessageForm,
+  getChatAreaSendMessageInput,
   createChatContent,
   createChatFooter,
 } from '../utils/render-chat-page';
@@ -76,12 +84,30 @@ export default function renderChatPage(userLogin: string, users: UserStatus[]): 
   addSearchButtonEventListener(chatSidebarInput, users, userLogin);
 
   const userListElement = getUserListElement();
-  const chatArea = createChatArea(sendMessageButton);
+
+  const chatArea = createChatArea();
 
   chatSidebar.append(chatSidebarInput, userListElement);
 
   const mainContent = createChatContent();
   mainContent.append(chatSidebar, chatArea);
+
+  const chatAreaHeader = getChatAreaHeader();
+  const chatAreaUserStatus = getChatAreaUserStatus();
+  const chatAreaUserName = getChatAreaUserName();
+  chatAreaHeader.append(chatAreaUserName, chatAreaUserStatus);
+
+  const chatAreaMain = getChatAreaMain();
+  const chatAreaMainEmpty = getChatAreaMainEmpty();
+  chatAreaMain.append(chatAreaMainEmpty);
+
+  const chatAreaSendMessage = getChatAreaSendMessage();
+  const chatAreaSendMessageForm = getChatAreaSendMessageForm();
+  const chatAreaSendMessageInput = getChatAreaSendMessageInput();
+  chatAreaSendMessageForm.append(chatAreaSendMessageInput, sendMessageButton);
+  chatAreaSendMessage.appendChild(chatAreaSendMessageForm);
+
+  chatArea.append(chatAreaHeader, chatAreaMain, chatAreaSendMessage);
 
   const chatFooter = createChatFooter();
 
