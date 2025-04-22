@@ -27,6 +27,15 @@ let chatAreaSendMessageInput: HTMLInputElement;
 let chatAreaSendMessage: HTMLDivElement;
 let sendMessageButton: HTMLButtonElement;
 
+let messageContainer: HTMLDivElement;
+let messageHeader: HTMLDivElement;
+let messageSendler: HTMLParagraphElement;
+let messageTime: HTMLDivElement;
+let messageContent: HTMLDivElement;
+let messageFooter: HTMLDivElement;
+let statusOfSendingMessage: HTMLParagraphElement;
+let messageChanges: HTMLParagraphElement;
+
 export function updateUsersListElement(
   users: UserStatus[],
   currentUserLogin: string,
@@ -263,6 +272,7 @@ export function getChatAreaSendMessageInput(): HTMLInputElement {
     },
   });
 
+  chatAreaSendMessageInput.setAttribute('disabled', 'true');
   return chatAreaSendMessageInput;
 }
 
@@ -277,6 +287,8 @@ export function createSendMessageButton(): HTMLButtonElement {
       id: 'send-message',
     },
   });
+  sendMessageButton.setAttribute('disabled', 'true');
+  sendMessageButton.classList.add('disabled');
   return sendMessageButton;
 }
 
@@ -326,4 +338,68 @@ export function createChatFooter(): HTMLDivElement {
 
   chatFooter.append(schoolLink, authorLink);
   return chatFooter;
+}
+
+export function getMessageContainer(): HTMLDivElement {
+  messageContainer = createElement('div', {
+    classNames: ['page__message-container'],
+  });
+
+  return messageContainer;
+}
+
+export function getMessageHeader(): HTMLDivElement {
+  messageHeader = createElement('div', {
+    classNames: ['page__message-header'],
+  });
+
+  return messageHeader;
+}
+
+export function getMessageSendler(): HTMLParagraphElement {
+  messageSendler = createElement('p', {
+    classNames: ['page__message-sendler'],
+  });
+
+  return messageSendler;
+}
+
+export function getMessageTime(): HTMLDivElement {
+  messageTime = createElement('div', {
+    classNames: ['page__message-time'],
+  });
+
+  return messageTime;
+}
+
+export function getMessageContent(): HTMLDivElement {
+  messageContent = createElement('div', {
+    classNames: ['page__message-content'],
+  });
+
+  return messageContent;
+}
+
+export function getMessageFooter(): HTMLDivElement {
+  messageFooter = createElement('div', {
+    classNames: ['page__message-footer'],
+  });
+
+  return messageFooter;
+}
+
+export function getStatusOfSendingMessage(): HTMLParagraphElement {
+  statusOfSendingMessage = createElement('p', {
+    classNames: ['page__message-status'],
+  });
+
+  return statusOfSendingMessage;
+}
+
+export function getMessageChanges(): HTMLParagraphElement {
+  messageChanges = createElement('p', {
+    classNames: ['page__message-chandes'],
+  });
+
+  return messageChanges;
 }

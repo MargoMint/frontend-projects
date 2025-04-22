@@ -24,12 +24,21 @@ import {
   getChatAreaSendMessageInput,
   createChatContent,
   createChatFooter,
+  getMessageContainer,
+  getMessageHeader,
+  getMessageSendler,
+  getMessageTime,
+  getMessageContent,
+  getMessageFooter,
+  getStatusOfSendingMessage,
+  getMessageChanges,
 } from '../utils/render-chat-page';
 import renderPage from '../utils/render-page';
 import {
   addExitButtonEventListener,
   addSendButtonEventListener,
   addSearchButtonEventListener,
+  addInputEventListenerByEnter,
 } from '../utils/chat-handlers';
 
 export async function initializeChatPage(): Promise<void> {
@@ -97,6 +106,20 @@ export default function renderChatPage(userLogin: string, users: UserStatus[]): 
   const chatAreaUserName = getChatAreaUserName();
   chatAreaHeader.append(chatAreaUserName, chatAreaUserStatus);
 
+  const messageContainer = getMessageContainer();
+  const messageHeader = getMessageHeader();
+  const messageSendler = getMessageSendler();
+  const messageTime = getMessageTime();
+  messageHeader.append(messageSendler, messageTime);
+
+  const messageContent = getMessageContent();
+  const messageFooter = getMessageFooter();
+  const statusOfSendingMessage = getStatusOfSendingMessage();
+  const messageChanges = getMessageChanges();
+
+  messageFooter.append(messageChanges, statusOfSendingMessage);
+  messageContainer.append(messageHeader, messageContent, messageFooter);
+
   const chatAreaMain = getChatAreaMain();
   const chatAreaMainEmpty = getChatAreaMainEmpty();
   chatAreaMain.append(chatAreaMainEmpty);
@@ -104,6 +127,7 @@ export default function renderChatPage(userLogin: string, users: UserStatus[]): 
   const chatAreaSendMessage = getChatAreaSendMessage();
   const chatAreaSendMessageForm = getChatAreaSendMessageForm();
   const chatAreaSendMessageInput = getChatAreaSendMessageInput();
+  addInputEventListenerByEnter(chatAreaSendMessageInput);
   chatAreaSendMessageForm.append(chatAreaSendMessageInput, sendMessageButton);
   chatAreaSendMessage.appendChild(chatAreaSendMessageForm);
 

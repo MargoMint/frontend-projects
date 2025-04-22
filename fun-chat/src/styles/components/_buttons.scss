@@ -14,3 +14,12 @@
     }
   }
 }
+
+.disabled {
+  cursor: auto;
+  background-color: #666;
+  &:hover {
+    color: var(--color-light);
+    background-color: #666;
+  }
+}

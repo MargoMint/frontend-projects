@@ -16,7 +16,8 @@ export type MessageType =
   | 'USER_EXTERNAL_LOGOUT'
   | 'USER_ACTIVE'
   | 'USER_INACTIVE'
-  | 'ERROR';
+  | 'ERROR'
+  | 'MSG_SEND';
 
 export type RequestMessage<TPayload> = {
   id: string;
@@ -65,10 +66,10 @@ export type RequestMessageSend = {
   type: MessageType;
   payload: {
     message: {
-      to: string,
-      text: string,
-    }
-  }
+      to: string;
+      text: string;
+    };
+  };
 };
 
 export type ResponseMessageSend = {
@@ -76,16 +77,16 @@ export type ResponseMessageSend = {
   type: MessageType;
   payload: {
     message: {
-      id: string,
-      from: string,
-      to: string,
-      text: string,
-      datetime: number,
+      id: string;
+      from: string;
+      to: string;
+      text: string;
+      datetime: number;
       status: {
-        isDelivered: boolean,
-        isReaded: boolean,
-        isEdited: boolean,
-      }
-    }
-  }
+        isDelivered: boolean;
+        isReaded: boolean;
+        isEdited: boolean;
+      };
+    };
+  };
 };

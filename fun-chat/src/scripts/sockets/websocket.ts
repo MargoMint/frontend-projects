@@ -2,10 +2,12 @@ import type {
   UserStatus,
   RequestMessage,
   ResponseMessage,
+  ResponseMessageSend,
   MessageType,
   UserLogoutPayload,
 } from './types';
 import callUpdateUsersListElement from '../utils/message-manager';
+import { handleMessageSendSuccess, handleIncomingMessage } from '../utils/message-manager';
 
 const SERVER_URL = 'ws://localhost:4000';
 let socket: WebSocket | null = null;
@@ -40,6 +42,16 @@ export async function connectWebSocket(): Promise<void> {
       callUpdateUsersListElement(allUsers, userLogin, null);
 
       setUserStatus();
+    }
+
+    const parsedData: ResponseMessageSend = JSON.parse(event.data);
+    if (parsedData.type === 'MSG_SEND') {
+      if (parsedData.id !== null) {
+        handleMessageSendSuccess(parsedData);
+      } else {
+        handleIncomingMessage(parsedData);
+      }
+      return;
     }
   });
 
@@ -142,7 +154,7 @@ export async function getAllUsers(): Promise<UserStatus[]> {
 }
 
 export function setUserStatus(): void {
-  const selectedName = document.querySelector(`.page__chat-area-name`);
+  const selectedName = document.querySelector('.page__chat-area-name');
 
   if (selectedName?.textContent) {
     const statusElementParent = document.querySelector(`.${selectedName.textContent}`);
@@ -152,7 +164,7 @@ export function setUserStatus(): void {
     if (userListStatusElement && userListStatusElement instanceof HTMLElement) {
       const isOnline = userListStatusElement.classList.contains('status--online');
 
-      const statusElement = document.querySelector(`.page__chat-area-status`);
+      const statusElement = document.querySelector('.page__chat-area-status');
 
       if (statusElement) statusElement.textContent = isOnline ? 'Онлайн' : 'Офлайн';
     }

@@ -1,0 +1,40 @@
+.page__message {
+  &-container {
+    width: 70%;
+    margin: 6px;
+    padding: 8px 12px;
+    background-color: var(--color-primary);
+    display: flex;
+    flex-direction: column;
+
+    &--from-me {
+      border-radius: 13px 13px 0 13px;
+      margin-left: auto;
+    }
+    &--from-other {
+      border-radius: 13px 13px 13px 0;
+      margin-right: auto;
+    }
+  }
+
+  &-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    color: #666;
+  }
+
+  &-content {
+    font-size: 16px;
+    word-break: break-word;
+  }
+
+  &-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    color: #666;
+  }
+}
