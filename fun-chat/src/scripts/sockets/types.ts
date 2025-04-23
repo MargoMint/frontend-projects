@@ -18,7 +18,8 @@ export type MessageType =
   | 'USER_INACTIVE'
   | 'ERROR'
   | 'MSG_SEND'
-  | 'MSG_EDIT';
+  | 'MSG_EDIT'
+  | 'MSG_DELETE';
 
 export type RequestMessage<TPayload> = {
   id: string;
@@ -104,6 +105,25 @@ export type ResponseMessageEdit = {
       text: string;
       status: {
         isEdited: boolean;
+      };
+    };
+  };
+};
+
+export type RequestMessageDeletePayload = {
+  message: {
+    id: string;
+  };
+};
+
+export type ResponseMessageDelete = {
+  id: string;
+  type: 'MSG_DELETE';
+  payload: {
+    message: {
+      id: string;
+      status: {
+        isDeleted: boolean;
       };
     };
   };

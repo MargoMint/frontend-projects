@@ -5,6 +5,7 @@ import type {
   RequestMessagePayload,
   ResponseMessageSend,
   RequestMessageEditPayload,
+  RequestMessageDeletePayload,
 } from '../sockets/types';
 import { callUpdateUsersListElement } from '../utils/message-manager';
 import {
@@ -23,6 +24,7 @@ import {
   createSendMessageButton,
   getContextMenu,
   getOptionContextMenu,
+  getDeleteOption,
   getEditInput,
 } from './render-chat-page';
 
@@ -194,12 +196,14 @@ async function sendMessageHelper(): Promise<void> {
     contextMenu.style.left = `${event.clientX}px`;
 
     const optionContextMenu = getOptionContextMenu();
+    const deleteOption = getDeleteOption();
 
-    contextMenu.appendChild(optionContextMenu);
+    contextMenu.append(optionContextMenu, deleteOption);
     document.body.appendChild(contextMenu);
 
     const parsedData: ResponseMessageSend = JSON.parse(JSON.stringify(resp, null, 2));
     handleOptionClick(optionContextMenu, messageContent, messageChanges, parsedData, contextMenu);
+    handleDeleteOptionClick(deleteOption, messageContainer, parsedData.payload.message.id);
   });
 
   chatAreaMain.append(messageContainer);
@@ -207,6 +211,25 @@ async function sendMessageHelper(): Promise<void> {
   inputElement.value = '';
 
   chatAreaMain.scrollTo({ top: chatAreaMain.scrollHeight, behavior: 'smooth' });
+}
+
+function handleDeleteOptionClick(
+  deleteOption: HTMLDivElement,
+  messageContainer: HTMLDivElement,
+  id: string
+): void {
+  if (deleteOption) {
+    deleteOption.addEventListener('click', async () => {
+      messageContainer.remove();
+
+      const editBody = {
+        message: {
+          id: id,
+        },
+      };
+      await sendMessage<RequestMessageDeletePayload>('MSG_DELETE', editBody);
+    });
+  }
 }
 
 function handleOptionClick(

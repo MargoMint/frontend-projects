@@ -11,7 +11,11 @@ import {
   getMessageChanges,
   getChatAreaMainEmpty,
 } from './render-chat-page';
-import type { UserStatus, ResponseMessageSend, ResponseMessageEdit } from '../sockets/types';
+import type {
+  UserStatus,
+  ResponseMessageSend,
+  ResponseMessageEdit,
+} from '../sockets/types';
 
 export function callUpdateUsersListElement(
   users: UserStatus[],

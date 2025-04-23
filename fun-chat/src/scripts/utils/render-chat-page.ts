@@ -38,6 +38,7 @@ let messageChanges: HTMLParagraphElement;
 
 let contextMenu: HTMLDivElement;
 let optionContextMenu: HTMLDivElement;
+let deleteOption: HTMLDivElement;
 
 let editInput: HTMLInputElement;
 
@@ -429,6 +430,15 @@ export function getOptionContextMenu(): HTMLDivElement {
   });
 
   return optionContextMenu;
+}
+
+export function getDeleteOption(): HTMLDivElement {
+  deleteOption = createElement('div', {
+    textContent: 'Удалить',
+    classNames: ['page__context-delete'],
+  });
+
+  return deleteOption;
 }
 
 export function getEditInput(): HTMLInputElement {

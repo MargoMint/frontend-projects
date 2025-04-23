@@ -6,6 +6,7 @@ import type {
   ResponseMessageEdit,
   MessageType,
   UserLogoutPayload,
+  ResponseMessageDelete,
 } from './types';
 import {
   handleIncomingMessage,
@@ -57,6 +58,11 @@ export async function connectWebSocket(): Promise<void> {
     const parsedDataMessageEdit: ResponseMessageEdit = JSON.parse(event.data);
     if (parsedDataMessageEdit.type === 'MSG_EDIT') {
       handleEditMessage(parsedDataMessageEdit);
+      return;
+    }
+
+    const parsedDataMessageDelete: ResponseMessageDelete = JSON.parse(event.data);
+    if (parsedDataMessageDelete.type === 'MSG_DELETE') {
       return;
     }
   });
