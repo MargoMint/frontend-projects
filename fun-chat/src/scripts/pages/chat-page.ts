@@ -106,7 +106,7 @@ export default function renderChatPage(userLogin: string, users: UserStatus[]): 
   const chatAreaUserName = getChatAreaUserName();
   chatAreaHeader.append(chatAreaUserName, chatAreaUserStatus);
 
-  const messageContainer = getMessageContainer();
+  const messageContainer = getMessageContainer('');
   const messageHeader = getMessageHeader();
   const messageSendler = getMessageSendler();
   const messageTime = getMessageTime();

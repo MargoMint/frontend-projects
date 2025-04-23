@@ -9,10 +9,11 @@ import {
   getMessageContent,
   getMessageFooter,
   getMessageChanges,
+  getChatAreaMainEmpty,
 } from './render-chat-page';
-import type { UserStatus, ResponseMessageSend } from '../sockets/types';
+import type { UserStatus, ResponseMessageSend, ResponseMessageEdit } from '../sockets/types';
 
-export default function callUpdateUsersListElement(
+export function callUpdateUsersListElement(
   users: UserStatus[],
   currentUserLogin: string,
   searchTerm: string | null
@@ -28,7 +29,7 @@ export function handleIncomingMessage(response: ResponseMessageSend): void {
     hideEmptyMessagePlaceholder();
     const chatAreaMain = getChatAreaMain();
 
-    const messageContainer = getMessageContainer();
+    const messageContainer = getMessageContainer('');
     messageContainer.classList.add('page__message-container--from-other', 'message--received');
 
     const deliveredTime = new Date(responseMessage.datetime);
@@ -45,8 +46,7 @@ export function handleIncomingMessage(response: ResponseMessageSend): void {
     messageSendler.textContent = response.payload.message.from;
     messageTime.textContent = `${hours}:${minutes}`;
     messageContent.textContent = responseMessage.text;
-    messageChanges.textContent =
-      responseMessage.status.isEdited === true ? 'Изменено' : 'Не изменено';
+    messageChanges.textContent = responseMessage.status.isEdited === true ? 'Изменено' : '';
 
     while (messageContainer.firstChild) {
       messageContainer.removeChild(messageContainer.firstChild);
@@ -68,7 +68,10 @@ export function handleIncomingMessage(response: ResponseMessageSend): void {
   }
 }
 
-import { getChatAreaMainEmpty } from './render-chat-page';
+export function handleEditMessage(response: ResponseMessageEdit): void {
+  const responseMessageId = response.payload.message.id;
+  getMessageContainer(responseMessageId);
+}
 
 function hideEmptyMessagePlaceholder(): void {
   const emptyPlaceholder = getChatAreaMainEmpty();

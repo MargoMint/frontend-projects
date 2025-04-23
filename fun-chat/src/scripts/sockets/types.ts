@@ -17,7 +17,8 @@ export type MessageType =
   | 'USER_ACTIVE'
   | 'USER_INACTIVE'
   | 'ERROR'
-  | 'MSG_SEND';
+  | 'MSG_SEND'
+  | 'MSG_EDIT';
 
 export type RequestMessage<TPayload> = {
   id: string;
@@ -61,17 +62,6 @@ export type ErrorPayload = {
 
 export type NullPayload = null;
 
-export type RequestMessageSend = {
-  id: string;
-  type: MessageType;
-  payload: {
-    message: {
-      to: string;
-      text: string;
-    };
-  };
-};
-
 export type RequestMessagePayload = {
   message: {
     to: string;
@@ -92,6 +82,27 @@ export type ResponseMessageSend = {
       status: {
         isDelivered: boolean;
         isReaded: boolean;
+        isEdited: boolean;
+      };
+    };
+  };
+};
+
+export type RequestMessageEditPayload = {
+  message: {
+    id: string;
+    text: string;
+  };
+};
+
+export type ResponseMessageEdit = {
+  id: string;
+  type: MessageType;
+  payload: {
+    message: {
+      id: string;
+      text: string;
+      status: {
         isEdited: boolean;
       };
     };

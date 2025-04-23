@@ -1,7 +1,12 @@
 import { logoutUser, sendMessage } from '../sockets/websocket';
 import { getUserCredentials } from '../pages/chat-page';
-import type { UserStatus, RequestMessagePayload } from '../sockets/types';
-import callUpdateUsersListElement from '../utils/message-manager';
+import type {
+  UserStatus,
+  RequestMessagePayload,
+  ResponseMessageSend,
+  RequestMessageEditPayload,
+} from '../sockets/types';
+import { callUpdateUsersListElement } from '../utils/message-manager';
 import {
   getChatAreaUserName,
   getChatAreaMainEmpty,
@@ -16,7 +21,12 @@ import {
   getMessageChanges,
   getChatAreaSendMessageInput,
   createSendMessageButton,
+  getContextMenu,
+  getOptionContextMenu,
+  getEditInput,
 } from './render-chat-page';
+
+let savedEditTextContent: string = '';
 
 export function addExitButtonEventListener(exitButton: HTMLButtonElement): void {
   if (exitButton) {
@@ -83,9 +93,6 @@ export function addUserListItemEventListener(userListItem: HTMLLIElement): void 
       const sendMessageButton = createSendMessageButton();
       sendMessageButton.removeAttribute('disabled');
       sendMessageButton.classList.remove('disabled');
-
-      //sebndmessage чтобы взять историю
-      //await sendMessage<historyPaylod>('history', body);
     });
   }
 }
@@ -123,13 +130,20 @@ async function sendMessageHelper(): Promise<void> {
   if (!userCredentials) return;
 
   const { login } = userCredentials;
-  const currentTime = new Date();
-  const formattedTime = currentTime.toLocaleTimeString([], {
-    hour: '2-digit',
-    minute: '2-digit',
-  });
 
-  const messageContainer = getMessageContainer();
+  const chatAreaUserName = getChatAreaUserName();
+
+  const body: RequestMessagePayload = {
+    message: {
+      to: chatAreaUserName.textContent ?? '',
+      text: messageText,
+    },
+  };
+
+  let resp = await sendMessage<RequestMessagePayload>('MSG_SEND', body);
+  const parsedData: ResponseMessageSend = JSON.parse(JSON.stringify(resp, null, 2));
+
+  const messageContainer = getMessageContainer(parsedData.payload.message.id);
   messageContainer.classList.add('page__message-container--from-me');
 
   const messageHeader = getMessageHeader();
@@ -139,13 +153,19 @@ async function sendMessageHelper(): Promise<void> {
   const messageFooter = getMessageFooter();
   const statusOfSendingMessage = getStatusOfSendingMessage();
   const messageChanges = getMessageChanges();
-  const chatAreaUserName = getChatAreaUserName();
+
+  const deliveredTime = new Date(parsedData.payload.message.datetime);
+  const hours = deliveredTime.getHours().toString().padStart(2, '0');
+  const minutes = deliveredTime.getMinutes().toString().padStart(2, '0');
 
   messageSendler.textContent = login;
-  messageTime.textContent = formattedTime;
+  messageTime.textContent = `${hours}:${minutes}`;
   messageContent.textContent = messageText;
-  statusOfSendingMessage.textContent = 'Отправлено';
-  messageChanges.textContent = 'Не изменено';
+  statusOfSendingMessage.textContent = parsedData.payload.message.status.isDelivered
+    ? 'Доставлено'
+    : 'Отправлено';
+  messageChanges.textContent =
+    parsedData.payload.message.status.isEdited === true ? 'Изменено' : '';
 
   while (messageContainer.firstChild) {
     messageContainer.removeChild(messageContainer.firstChild);
@@ -161,17 +181,110 @@ async function sendMessageHelper(): Promise<void> {
   messageFooter.append(messageChanges, statusOfSendingMessage);
   messageContainer.append(messageHeader, messageContent, messageFooter);
 
+  messageContainer.addEventListener('contextmenu', (event: MouseEvent) => {
+    event.preventDefault();
+
+    const existingMenu = document.querySelector('.page__context-menu');
+    if (existingMenu) {
+      existingMenu.remove();
+    }
+
+    const contextMenu = getContextMenu();
+    contextMenu.style.top = `${event.clientY}px`;
+    contextMenu.style.left = `${event.clientX}px`;
+
+    const optionContextMenu = getOptionContextMenu();
+
+    contextMenu.appendChild(optionContextMenu);
+    document.body.appendChild(contextMenu);
+
+    const parsedData: ResponseMessageSend = JSON.parse(JSON.stringify(resp, null, 2));
+    handleOptionClick(optionContextMenu, messageContent, messageChanges, parsedData, contextMenu);
+  });
+
   chatAreaMain.append(messageContainer);
 
-  const body: RequestMessagePayload = {
-    message: {
-      to: chatAreaUserName.textContent ?? '',
-      text: messageText,
-    },
-  };
-
-  await sendMessage<RequestMessagePayload>('MSG_SEND', body);
   inputElement.value = '';
 
   chatAreaMain.scrollTo({ top: chatAreaMain.scrollHeight, behavior: 'smooth' });
+}
+
+function handleOptionClick(
+  optionContextMenu: HTMLDivElement,
+  messageContent: HTMLDivElement,
+  messageChanges: HTMLParagraphElement,
+  parsedData: ResponseMessageSend,
+  contextMenu: HTMLDivElement
+): void {
+  if (optionContextMenu) {
+    optionContextMenu.addEventListener('click', async () => {
+      contextMenu.remove();
+
+      savedEditTextContent = messageContent.textContent ?? '';
+      messageContent.textContent = '';
+      let editInput = getEditInput();
+      editInput.value = savedEditTextContent ?? '';
+      messageContent.append(editInput);
+      editInput.focus();
+
+      setTimeout(() => {
+        messageContent.classList.add('edit-in-progress');
+      }, 100);
+
+      editInput.addEventListener('keydown', async (event) => {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          const newTextContent = editInput.value;
+
+          if (
+            savedEditTextContent !== null &&
+            savedEditTextContent.trim() !== '' &&
+            savedEditTextContent !== newTextContent
+          ) {
+            const editBody = {
+              message: {
+                id: parsedData.payload.message.id,
+                text: newTextContent,
+              },
+            };
+            await sendMessage<RequestMessageEditPayload>('MSG_EDIT', editBody);
+
+            messageChanges.textContent = 'Изменено';
+            messageContent.classList.remove('edit-in-progress');
+          }
+
+          messageContent.removeChild(editInput);
+          messageContent.textContent = newTextContent;
+        }
+      });
+    });
+  }
+}
+
+document.addEventListener('click', () => {
+  const contextMenu = document.querySelector('.page__context-menu');
+  if (contextMenu) {
+    contextMenu.remove();
+  }
+  closeContextHandler();
+});
+
+document.addEventListener('contextmenu', () => {
+  if (savedEditTextContent.length === 0) {
+    return;
+  }
+  closeContextHandler();
+});
+
+function closeContextHandler(): void {
+  const messageContentEdited = document.querySelector('.edit-in-progress');
+
+  if (messageContentEdited) {
+    const editInput = messageContentEdited.querySelector('.page__edit-input');
+    if (editInput) {
+      messageContentEdited.removeChild(editInput);
+      messageContentEdited.classList.remove('edit-in-progress');
+      messageContentEdited.textContent = savedEditTextContent;
+    }
+  }
 }

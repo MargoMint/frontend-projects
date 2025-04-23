@@ -36,7 +36,10 @@ let messageFooter: HTMLDivElement;
 let statusOfSendingMessage: HTMLParagraphElement;
 let messageChanges: HTMLParagraphElement;
 
-let messageContextMenu: HTMLDivElement;
+let contextMenu: HTMLDivElement;
+let optionContextMenu: HTMLDivElement;
+
+let editInput: HTMLInputElement;
 
 export function updateUsersListElement(
   users: UserStatus[],
@@ -344,9 +347,12 @@ export function createChatFooter(): HTMLDivElement {
   return chatFooter;
 }
 
-export function getMessageContainer(): HTMLDivElement {
+export function getMessageContainer(messageId: string): HTMLDivElement {
   messageContainer = createElement('div', {
     classNames: ['page__message-container'],
+    attributes: {
+      id: messageId,
+    },
   });
 
   return messageContainer;
@@ -406,4 +412,29 @@ export function getMessageChanges(): HTMLParagraphElement {
   });
 
   return messageChanges;
+}
+
+export function getContextMenu(): HTMLDivElement {
+  contextMenu = createElement('div', {
+    classNames: ['page__context-menu'],
+  });
+
+  return contextMenu;
+}
+
+export function getOptionContextMenu(): HTMLDivElement {
+  optionContextMenu = createElement('div', {
+    textContent: 'Изменить',
+    classNames: ['page__context-option'],
+  });
+
+  return optionContextMenu;
+}
+
+export function getEditInput(): HTMLInputElement {
+  editInput = createElement('input', {
+    classNames: ['page__edit-input'],
+  });
+
+  return editInput;
 }

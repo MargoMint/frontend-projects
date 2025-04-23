@@ -3,11 +3,15 @@ import type {
   RequestMessage,
   ResponseMessage,
   ResponseMessageSend,
+  ResponseMessageEdit,
   MessageType,
   UserLogoutPayload,
 } from './types';
-import callUpdateUsersListElement from '../utils/message-manager';
-import { handleIncomingMessage } from '../utils/message-manager';
+import {
+  handleIncomingMessage,
+  callUpdateUsersListElement,
+  handleEditMessage,
+} from '../utils/message-manager';
 
 const SERVER_URL = 'ws://localhost:4000';
 let socket: WebSocket | null = null;
@@ -47,6 +51,12 @@ export async function connectWebSocket(): Promise<void> {
     const parsedData: ResponseMessageSend = JSON.parse(event.data);
     if (parsedData.type === 'MSG_SEND') {
       handleIncomingMessage(parsedData);
+      return;
+    }
+
+    const parsedDataMessageEdit: ResponseMessageEdit = JSON.parse(event.data);
+    if (parsedDataMessageEdit.type === 'MSG_EDIT') {
+      handleEditMessage(parsedDataMessageEdit);
       return;
     }
   });
