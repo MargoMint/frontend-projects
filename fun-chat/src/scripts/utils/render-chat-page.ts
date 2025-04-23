@@ -36,6 +36,8 @@ let messageFooter: HTMLDivElement;
 let statusOfSendingMessage: HTMLParagraphElement;
 let messageChanges: HTMLParagraphElement;
 
+let messageContextMenu: HTMLDivElement;
+
 export function updateUsersListElement(
   users: UserStatus[],
   currentUserLogin: string,
@@ -124,16 +126,18 @@ export function createChatHeader(userLogin: string, exitButton: HTMLButtonElemen
   return chatHeader;
 }
 
-export function createUserName(userLogin: string): HTMLDivElement {
-  if (chatUserName !== undefined) {
+export function createUserName(userLogin: string | null): HTMLDivElement {
+  if (chatUserName !== undefined && userLogin) {
     chatUserName.textContent = userLogin;
     return chatUserName;
   }
 
-  chatUserName = createElement('h2', {
-    textContent: userLogin,
-    classNames: ['page__chat-user-name'],
-  });
+  if (userLogin) {
+    chatUserName = createElement('h2', {
+      textContent: userLogin,
+      classNames: ['page__chat-user-name'],
+    });
+  }
 
   return chatUserName;
 }

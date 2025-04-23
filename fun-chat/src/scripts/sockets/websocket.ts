@@ -7,7 +7,7 @@ import type {
   UserLogoutPayload,
 } from './types';
 import callUpdateUsersListElement from '../utils/message-manager';
-import { handleMessageSendSuccess, handleIncomingMessage } from '../utils/message-manager';
+import { handleIncomingMessage } from '../utils/message-manager';
 
 const SERVER_URL = 'ws://localhost:4000';
 let socket: WebSocket | null = null;
@@ -46,11 +46,7 @@ export async function connectWebSocket(): Promise<void> {
 
     const parsedData: ResponseMessageSend = JSON.parse(event.data);
     if (parsedData.type === 'MSG_SEND') {
-      if (parsedData.id !== null) {
-        handleMessageSendSuccess(parsedData);
-      } else {
-        handleIncomingMessage(parsedData);
-      }
+      handleIncomingMessage(parsedData);
       return;
     }
   });

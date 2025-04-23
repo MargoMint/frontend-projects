@@ -72,6 +72,13 @@ export type RequestMessageSend = {
   };
 };
 
+export type RequestMessagePayload = {
+  message: {
+    to: string;
+    text: string;
+  };
+};
+
 export type ResponseMessageSend = {
   id: string;
   type: MessageType;

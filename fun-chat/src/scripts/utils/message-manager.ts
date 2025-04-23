@@ -1,10 +1,16 @@
-import createElement from './create-element';
 import {
   updateUsersListElement,
   getChatAreaMain,
-  getChatAreaSendMessageInput,
+  createUserName,
+  getMessageContainer,
+  getMessageHeader,
+  getMessageSendler,
+  getMessageTime,
+  getMessageContent,
+  getMessageFooter,
+  getMessageChanges,
 } from './render-chat-page';
-import type { UserStatus, RequestMessageSend, ResponseMessageSend } from '../sockets/types';
+import type { UserStatus, ResponseMessageSend } from '../sockets/types';
 
 export default function callUpdateUsersListElement(
   users: UserStatus[],
@@ -14,39 +20,52 @@ export default function callUpdateUsersListElement(
   updateUsersListElement(users, currentUserLogin, searchTerm);
 }
 
-export function handleMessageSendSuccess(response: RequestMessageSend): void {
-  hideEmptyMessagePlaceholder();
-
-  const chatMain = getChatAreaMain();
-  const input = getChatAreaSendMessageInput();
-
-  if (input) {
-    input.value = '';
-  }
-
-  const messageElement = createElement('div', {
-    textContent: response.payload.message.text,
-    classNames: ['page__chat-message', 'message--sent'],
-  });
-
-  chatMain.appendChild(messageElement);
-
-  chatMain.scrollTop = chatMain.scrollHeight;
-}
-
 export function handleIncomingMessage(response: ResponseMessageSend): void {
-  hideEmptyMessagePlaceholder();
+  const userName = createUserName(null).textContent;
+  const responseMessage = response.payload.message;
 
-  const chatMain = getChatAreaMain();
+  if (userName === responseMessage.to) {
+    hideEmptyMessagePlaceholder();
+    const chatAreaMain = getChatAreaMain();
 
-  const messageElement = createElement('div', {
-    textContent: response.payload.message.text,
-    classNames: ['page__chat-message', 'message--received'],
-  });
+    const messageContainer = getMessageContainer();
+    messageContainer.classList.add('page__message-container--from-other', 'message--received');
 
-  chatMain.appendChild(messageElement);
+    const deliveredTime = new Date(responseMessage.datetime);
+    const hours = deliveredTime.getHours().toString().padStart(2, '0');
+    const minutes = deliveredTime.getMinutes().toString().padStart(2, '0');
 
-  chatMain.scrollTop = chatMain.scrollHeight;
+    const messageHeader = getMessageHeader();
+    const messageSendler = getMessageSendler();
+    const messageTime = getMessageTime();
+    const messageContent = getMessageContent();
+    const messageFooter = getMessageFooter();
+    const messageChanges = getMessageChanges();
+
+    messageSendler.textContent = response.payload.message.from;
+    messageTime.textContent = `${hours}:${minutes}`;
+    messageContent.textContent = responseMessage.text;
+    messageChanges.textContent =
+      responseMessage.status.isEdited === true ? 'Изменено' : 'Не изменено';
+
+    while (messageContainer.firstChild) {
+      messageContainer.removeChild(messageContainer.firstChild);
+    }
+    while (messageHeader.firstChild) {
+      messageHeader.removeChild(messageHeader.firstChild);
+    }
+    while (messageFooter.firstChild) {
+      messageFooter.removeChild(messageFooter.firstChild);
+    }
+
+    messageHeader.append(messageSendler, messageTime);
+    messageFooter.append(messageChanges);
+    messageContainer.append(messageHeader, messageContent, messageFooter);
+
+    chatAreaMain.appendChild(messageContainer);
+
+    chatAreaMain.scrollTo({ top: chatAreaMain.scrollHeight, behavior: 'smooth' });
+  }
 }
 
 import { getChatAreaMainEmpty } from './render-chat-page';

@@ -1,6 +1,6 @@
 import { logoutUser, sendMessage } from '../sockets/websocket';
 import { getUserCredentials } from '../pages/chat-page';
-import type { UserStatus, RequestMessageSend } from '../sockets/types';
+import type { UserStatus, RequestMessagePayload } from '../sockets/types';
 import callUpdateUsersListElement from '../utils/message-manager';
 import {
   getChatAreaUserName,
@@ -83,6 +83,9 @@ export function addUserListItemEventListener(userListItem: HTMLLIElement): void 
       const sendMessageButton = createSendMessageButton();
       sendMessageButton.removeAttribute('disabled');
       sendMessageButton.classList.remove('disabled');
+
+      //sebndmessage чтобы взять историю
+      //await sendMessage<historyPaylod>('history', body);
     });
   }
 }
@@ -127,6 +130,8 @@ async function sendMessageHelper(): Promise<void> {
   });
 
   const messageContainer = getMessageContainer();
+  messageContainer.classList.add('page__message-container--from-me');
+
   const messageHeader = getMessageHeader();
   const messageSendler = getMessageSendler();
   const messageTime = getMessageTime();
@@ -140,12 +145,17 @@ async function sendMessageHelper(): Promise<void> {
   messageTime.textContent = formattedTime;
   messageContent.textContent = messageText;
   statusOfSendingMessage.textContent = 'Отправлено';
-  messageChanges.textContent = '';
+  messageChanges.textContent = 'Не изменено';
 
-  messageContainer.classList.add('page__message-container--from-me');
-  messageContainer.innerHTML = '';
-  messageHeader.innerHTML = '';
-  messageFooter.innerHTML = '';
+  while (messageContainer.firstChild) {
+    messageContainer.removeChild(messageContainer.firstChild);
+  }
+  while (messageHeader.firstChild) {
+    messageHeader.removeChild(messageHeader.firstChild);
+  }
+  while (messageFooter.firstChild) {
+    messageFooter.removeChild(messageFooter.firstChild);
+  }
 
   messageHeader.append(messageSendler, messageTime);
   messageFooter.append(messageChanges, statusOfSendingMessage);
@@ -153,17 +163,15 @@ async function sendMessageHelper(): Promise<void> {
 
   chatAreaMain.append(messageContainer);
 
-  const body: RequestMessageSend = {
-    id: '',
-    type: 'MSG_SEND',
-    payload: {
-      message: {
-        text: messageText,
-        to: chatAreaUserName.textContent ?? '',
-      },
+  const body: RequestMessagePayload = {
+    message: {
+      to: chatAreaUserName.textContent ?? '',
+      text: messageText,
     },
   };
 
-  await sendMessage<RequestMessageSend>('MSG_SEND', body);
+  await sendMessage<RequestMessagePayload>('MSG_SEND', body);
   inputElement.value = '';
+
+  chatAreaMain.scrollTo({ top: chatAreaMain.scrollHeight, behavior: 'smooth' });
 }
