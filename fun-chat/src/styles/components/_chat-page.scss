@@ -126,6 +126,9 @@
       border-radius: 8px;
       background-color: transparent;
       font-size: 14px;
+      &:hover {
+        cursor: pointer;
+      }
     }
 
     &-area {
@@ -154,6 +157,9 @@
         max-width: 80%;
         padding: 6px;
         background-color: transparent;
+        &:hover {
+          cursor: pointer;
+        }
       }
 
       &-main {
@@ -175,10 +181,23 @@
         display: flex;
         align-items: center;
         gap: var(--main-gap);
-        transition: 0.5s border-bottom ease-out;
+        position: relative;
+        overflow: hidden;
+        padding-bottom: 2px;
 
-        &:hover {
-          border-bottom: 1px solid var(--color-accent);
+        &::after {
+          content: '';
+          position: absolute;
+          left: 0;
+          bottom: 0;
+          width: 0;
+          height: 2px;
+          background-color: var(--color-primary);
+          transition: width 0.5s ease;
+        }
+
+        &:hover::after {
+          width: 50%;
         }
       }
 
