@@ -7,11 +7,14 @@ import type {
   MessageType,
   UserLogoutPayload,
   ResponseMessageDelete,
+  ResponseMessageReaded,
 } from './types';
 import {
   handleIncomingMessage,
   callUpdateUsersListElement,
   handleEditMessage,
+  handleDeleteMessage,
+  handleReadMessage,
 } from '../utils/message-manager';
 
 const SERVER_URL = 'ws://localhost:4000';
@@ -61,8 +64,15 @@ export async function connectWebSocket(): Promise<void> {
       return;
     }
 
+    const parsedDataMessageReded: ResponseMessageReaded = JSON.parse(event.data);
+    if (parsedDataMessageReded.type === 'MSG_READ') {
+      handleReadMessage(parsedDataMessageReded);
+      return;
+    }
+
     const parsedDataMessageDelete: ResponseMessageDelete = JSON.parse(event.data);
     if (parsedDataMessageDelete.type === 'MSG_DELETE') {
+      handleDeleteMessage(parsedDataMessageDelete);
       return;
     }
   });

@@ -20,7 +20,8 @@ export type MessageType =
   | 'MSG_SEND'
   | 'MSG_EDIT'
   | 'MSG_DELETE'
-  | 'MSG_FROM_USER';
+  | 'MSG_FROM_USER'
+  | 'MSG_READ';
 
 export type RequestMessage<TPayload> = {
   id: string;
@@ -100,7 +101,27 @@ export type ResponseMessageEdit = {
   };
 };
 
+export type ResponseMessageReaded = {
+  id: string;
+  type: MessageType;
+  payload: {
+    message: {
+      id: string;
+      text: string;
+      status: {
+        isReaded: boolean;
+      };
+    };
+  };
+};
+
 export type RequestMessageDeletePayload = {
+  message: {
+    id: string;
+  };
+};
+
+export type RequestMessageReadPayload = {
   message: {
     id: string;
   };

@@ -8,8 +8,13 @@ import type {
   RequestMessageDeletePayload,
   RequestMessageFromUserPayload,
   ResponseMessageFromUser,
+  message,
 } from '../sockets/types';
-import { callUpdateUsersListElement, handleIncomingMessage } from '../utils/message-manager';
+import {
+  callUpdateUsersListElement,
+  handleIncomingMessage,
+  handleFromMeMessage,
+} from '../utils/message-manager';
 import {
   getChatAreaUserName,
   getChatAreaMainEmpty,
@@ -31,6 +36,7 @@ import {
   getChatAreaMain,
   getAbortController,
   ClearReferences,
+  createUserName,
 } from './render-chat-page';
 
 let savedEditTextContent: string = '';
@@ -126,12 +132,16 @@ export function addUserListItemEventListener(userListItem: HTMLLIElement): void 
           const chatAreaMainEmpty = getChatAreaMainEmpty();
           chatAreaMain.appendChild(chatAreaMainEmpty);
         } else {
-          messages.forEach((message) => handleIncomingMessage(message));
+          const userName = createUserName(null).textContent;
+
+          messages.forEach(async (message) => {
+            if (userName === message.to) {
+              handleIncomingMessage(message);
+            } else if (userName === message.from) {
+              handleFromMeMessage(message);
+            }
+          });
         }
-        /* 
-      if (Array.isArray(messages)) {
-        
-      } */
 
         let chatAreaMainEmpty = getChatAreaMainEmpty();
         chatAreaMainEmpty.textContent = 'Начните общение с пользователем';
@@ -231,9 +241,17 @@ async function sendMessageHelper(): Promise<void> {
   messageSendler.textContent = login;
   messageTime.textContent = `${hours}:${minutes}`;
   messageContent.textContent = messageText;
-  statusOfSendingMessage.textContent = parsedData.payload.message.status.isDelivered
-    ? 'Доставлено'
-    : 'Отправлено';
+
+  const status = parsedData.payload.message.status;
+
+  let textContent = status.isReaded
+    ? 'Прочитанно'
+    : status.isDelivered
+      ? 'Доставлено'
+      : 'Отправлено';
+
+  statusOfSendingMessage.textContent = textContent;
+
   messageChanges.textContent =
     parsedData.payload.message.status.isEdited === true ? 'Изменено' : '';
 
@@ -256,26 +274,15 @@ async function sendMessageHelper(): Promise<void> {
   messageContainer.addEventListener(
     'contextmenu',
     (event: MouseEvent) => {
-      event.preventDefault();
-
-      const existingMenu = document.querySelector('.page__context-menu');
-      if (existingMenu) {
-        existingMenu.remove();
-      }
-
-      const contextMenu = getContextMenu();
-      contextMenu.style.top = `${event.clientY}px`;
-      contextMenu.style.left = `${event.clientX}px`;
-
-      const optionContextMenu = getOptionContextMenu();
-      const deleteOption = getDeleteOption();
-
-      contextMenu.append(optionContextMenu, deleteOption);
-      document.body.appendChild(contextMenu);
-
       const parsedData: ResponseMessageSend = JSON.parse(JSON.stringify(resp, null, 2));
-      handleOptionClick(optionContextMenu, messageContent, messageChanges, parsedData, contextMenu);
-      handleDeleteOptionClick(deleteOption, messageContainer, parsedData.payload.message.id);
+
+      contextMenuHandler(
+        event,
+        parsedData.payload.message,
+        messageContainer,
+        messageContent,
+        messageChanges
+      );
     },
     {
       signal: abortController.signal,
@@ -287,6 +294,34 @@ async function sendMessageHelper(): Promise<void> {
   inputElement.value = '';
 
   chatAreaMain.scrollTo({ top: chatAreaMain.scrollHeight, behavior: 'smooth' });
+}
+
+export function contextMenuHandler(
+  event: MouseEvent,
+  message: message,
+  messageContainer: HTMLDivElement,
+  messageContent: HTMLDivElement,
+  messageChanges: HTMLParagraphElement
+): void {
+  event.preventDefault();
+
+  const existingMenu = document.querySelector('.page__context-menu');
+  if (existingMenu) {
+    existingMenu.remove();
+  }
+
+  const contextMenu = getContextMenu();
+  contextMenu.style.top = `${event.clientY}px`;
+  contextMenu.style.left = `${event.clientX}px`;
+
+  const optionContextMenu = getOptionContextMenu();
+  const deleteOption = getDeleteOption();
+
+  contextMenu.append(optionContextMenu, deleteOption);
+  document.body.appendChild(contextMenu);
+
+  handleOptionClick(optionContextMenu, messageContent, messageChanges, message, contextMenu);
+  handleDeleteOptionClick(deleteOption, messageContainer, message.id);
 }
 
 function handleDeleteOptionClick(
@@ -320,7 +355,7 @@ function handleOptionClick(
   optionContextMenu: HTMLDivElement,
   messageContent: HTMLDivElement,
   messageChanges: HTMLParagraphElement,
-  parsedData: ResponseMessageSend,
+  message: message,
   contextMenu: HTMLDivElement
 ): void {
   if (optionContextMenu) {
@@ -354,7 +389,7 @@ function handleOptionClick(
             ) {
               const editBody = {
                 message: {
-                  id: parsedData.payload.message.id,
+                  id: message.id,
                   text: newTextContent,
                 },
               };
