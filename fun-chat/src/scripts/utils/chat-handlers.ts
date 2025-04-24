@@ -161,6 +161,8 @@ export function addUserListItemEventListener(userListItem: HTMLLIElement): void 
         const sendMessageButton = createSendMessageButton();
         sendMessageButton.removeAttribute('disabled');
         sendMessageButton.classList.remove('disabled');
+
+        setupSendButtonAvailability();
       },
       {
         signal: abortController.signal,
@@ -203,7 +205,7 @@ async function sendMessageHelper(): Promise<void> {
   }
 
   const inputElement: HTMLInputElement | null = document.querySelector('.page__chat-area-input');
-  if (!inputElement || inputElement.value.trim() === '') return;
+  if (!inputElement || inputElement.value === '') return;
 
   const messageText = inputElement.value.trim();
   const userCredentials = getUserCredentials();
@@ -222,7 +224,6 @@ async function sendMessageHelper(): Promise<void> {
 
   let resp = await sendMessage<RequestMessagePayload>('MSG_SEND', body);
   const parsedData: ResponseMessageSend = JSON.parse(JSON.stringify(resp, null, 2));
-
   const messageContainer = getMessageContainer(parsedData.payload.message.id);
   messageContainer.classList.add('page__message-container--from-me');
 
@@ -294,6 +295,8 @@ async function sendMessageHelper(): Promise<void> {
   inputElement.value = '';
 
   chatAreaMain.scrollTo({ top: chatAreaMain.scrollHeight, behavior: 'smooth' });
+
+  setupSendButtonAvailability();
 }
 
 export function contextMenuHandler(
@@ -384,7 +387,7 @@ function handleOptionClick(
 
             if (
               savedEditTextContent !== null &&
-              savedEditTextContent.trim() !== '' &&
+              savedEditTextContent !== '' &&
               savedEditTextContent !== newTextContent
             ) {
               const editBody = {
@@ -437,4 +440,23 @@ function closeContextHandler(): void {
       messageContentEdited.textContent = savedEditTextContent;
     }
   }
+}
+
+function setupSendButtonAvailability(): void {
+  const input = document.querySelector<HTMLInputElement>('.page__chat-area-input');
+  const sendButton = document.querySelector<HTMLButtonElement>('.page__chat-area-button');
+  if (!input || !sendButton) return;
+
+  sendButton.setAttribute('disabled', 'true');
+  sendButton.classList.add('disabled');
+
+  input.addEventListener('input', () => {
+    if (input.value.length > 0) {
+      sendButton.removeAttribute('disabled');
+      sendButton.classList.remove('disabled');
+    } else {
+      sendButton.setAttribute('disabled', 'true');
+      sendButton.classList.add('disabled');
+    }
+  });
 }
