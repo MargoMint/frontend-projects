@@ -8,6 +8,7 @@ import type {
   UserLogoutPayload,
   ResponseMessageDelete,
   ResponseMessageReaded,
+  ServerErrorPesponse,
 } from './types';
 import {
   handleIncomingMessage,
@@ -16,9 +17,12 @@ import {
   handleDeleteMessage,
   handleReadMessage,
 } from '../utils/message-manager';
+import { reconnectModal } from '../elements/modal';
 
 const SERVER_URL = 'ws://localhost:4000';
 let socket: WebSocket | null = null;
+
+let reconnectInterval: NodeJS.Timeout | null = null;
 
 const pendingRequests: Record<string, (response: ResponseMessage<unknown>) => void> = {};
 
@@ -32,8 +36,26 @@ export async function connectWebSocket(): Promise<void> {
 
   socket = new WebSocket(SERVER_URL);
 
-  socket.addEventListener('open', () => {
+  socket.addEventListener('open', async () => {
     console.log('WebSocket connected');
+
+    const overlay = document.querySelector('.page__reconnect-overlay');
+    if (overlay) {
+      overlay.remove();
+    }
+
+    if (reconnectInterval !== null) {
+      clearInterval(reconnectInterval);
+      reconnectInterval = null;
+
+      const login = localStorage.getItem('login');
+      const password = localStorage.getItem('password');
+      if (login && password) {
+        await sendMessage('USER_LOGIN', {
+          user: { login, password },
+        });
+      }
+    }
   });
 
   socket.addEventListener('message', async (event) => {
@@ -75,14 +97,24 @@ export async function connectWebSocket(): Promise<void> {
       handleDeleteMessage(parsedDataMessageDelete);
       return;
     }
+
+    const serverErrorPesponse: ServerErrorPesponse = JSON.parse(event.data);
+    if (serverErrorPesponse.type === 'ERROR') {
+      return;
+    }
   });
 
   socket.addEventListener('close', () => {
+    if (reconnectInterval === null) {
+      reconnectInterval = setInterval(async () => {
+        reconnectModal();
+        try {
+          await connectWebSocket();
+          await waitForSocketOpen();
+        } catch {}
+      }, 2000);
+    }
     console.log('WebSocket disconnected');
-  });
-
-  socket.addEventListener('error', (error) => {
-    console.error('WebSocket error:', error);
   });
 }
 
@@ -122,7 +154,7 @@ export function sendMessage<TPayload>(
       pendingRequests[id] = resolve;
       socket.send(JSON.stringify(message));
     } else {
-      reject(new Error('WebSocket не подключён'));
+      reject();
     }
   });
 }

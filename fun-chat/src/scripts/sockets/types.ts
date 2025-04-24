@@ -23,6 +23,14 @@ export type MessageType =
   | 'MSG_FROM_USER'
   | 'MSG_READ';
 
+export type ServerErrorPesponse = {
+  id: string;
+  type: MessageType;
+  payload: {
+    error: string;
+  };
+};
+
 export type RequestMessage<TPayload> = {
   id: string;
   type: MessageType;
