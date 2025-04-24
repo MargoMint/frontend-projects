@@ -19,7 +19,8 @@ export type MessageType =
   | 'ERROR'
   | 'MSG_SEND'
   | 'MSG_EDIT'
-  | 'MSG_DELETE';
+  | 'MSG_DELETE'
+  | 'MSG_FROM_USER';
 
 export type RequestMessage<TPayload> = {
   id: string;
@@ -74,18 +75,7 @@ export type ResponseMessageSend = {
   id: string;
   type: MessageType;
   payload: {
-    message: {
-      id: string;
-      from: string;
-      to: string;
-      text: string;
-      datetime: number;
-      status: {
-        isDelivered: boolean;
-        isReaded: boolean;
-        isEdited: boolean;
-      };
-    };
+    message: message;
   };
 };
 
@@ -118,7 +108,7 @@ export type RequestMessageDeletePayload = {
 
 export type ResponseMessageDelete = {
   id: string;
-  type: 'MSG_DELETE';
+  type: MessageType;
   payload: {
     message: {
       id: string;
@@ -126,5 +116,32 @@ export type ResponseMessageDelete = {
         isDeleted: boolean;
       };
     };
+  };
+};
+
+export type RequestMessageFromUserPayload = {
+  user: {
+    login: string;
+  };
+};
+
+export type ResponseMessageFromUser = {
+  id: string;
+  type: MessageType;
+  payload: {
+    messages: message[];
+  };
+};
+
+export type message = {
+  id: string;
+  from: string;
+  to: string;
+  text: string;
+  datetime: number;
+  status: {
+    isDelivered: boolean;
+    isReaded: boolean;
+    isEdited: boolean;
   };
 };

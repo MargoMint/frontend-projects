@@ -11,11 +11,7 @@ import {
   getMessageChanges,
   getChatAreaMainEmpty,
 } from './render-chat-page';
-import type {
-  UserStatus,
-  ResponseMessageSend,
-  ResponseMessageEdit,
-} from '../sockets/types';
+import type { UserStatus, ResponseMessageEdit, message } from '../sockets/types';
 
 export function callUpdateUsersListElement(
   users: UserStatus[],
@@ -25,9 +21,9 @@ export function callUpdateUsersListElement(
   updateUsersListElement(users, currentUserLogin, searchTerm);
 }
 
-export function handleIncomingMessage(response: ResponseMessageSend): void {
+export function handleIncomingMessage(message: message): void {
   const userName = createUserName(null).textContent;
-  const responseMessage = response.payload.message;
+  const responseMessage = message;
 
   if (userName === responseMessage.to) {
     hideEmptyMessagePlaceholder();
@@ -47,7 +43,7 @@ export function handleIncomingMessage(response: ResponseMessageSend): void {
     const messageFooter = getMessageFooter();
     const messageChanges = getMessageChanges();
 
-    messageSendler.textContent = response.payload.message.from;
+    messageSendler.textContent = message.from;
     messageTime.textContent = `${hours}:${minutes}`;
     messageContent.textContent = responseMessage.text;
     messageChanges.textContent = responseMessage.status.isEdited === true ? 'Изменено' : '';

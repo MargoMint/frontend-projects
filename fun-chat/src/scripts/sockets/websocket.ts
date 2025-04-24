@@ -51,7 +51,7 @@ export async function connectWebSocket(): Promise<void> {
 
     const parsedData: ResponseMessageSend = JSON.parse(event.data);
     if (parsedData.type === 'MSG_SEND') {
-      handleIncomingMessage(parsedData);
+      handleIncomingMessage(parsedData.payload.message);
       return;
     }
 

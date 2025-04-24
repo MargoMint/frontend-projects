@@ -79,6 +79,11 @@ export async function initializeChatPage(): Promise<void> {
 export default function renderChatPage(userLogin: string, users: UserStatus[]): void {
   const chatContainer = createChatContainer();
 
+  while (chatContainer.firstChild) {
+    chatContainer.removeChild(chatContainer.firstChild);
+  }
+  chatContainer.remove();
+
   const exitButton = createExitButton();
   const sendMessageButton = createSendMessageButton();
 

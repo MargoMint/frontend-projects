@@ -9,23 +9,23 @@ let chatContainer: HTMLDivElement;
 let usersList: HTMLUListElement;
 let chatHeader: HTMLDivElement;
 let sidebar: HTMLDivElement;
-let searchInput: HTMLInputElement;
-let chatArea: HTMLDivElement;
+let searchInput: HTMLInputElement | undefined;
+let chatArea: HTMLDivElement | undefined;
 let chatUserName: HTMLDivElement;
-let mainContent: HTMLDivElement;
+let mainContent: HTMLDivElement | undefined;
 let chatFooter: HTMLDivElement;
 
-let chatAreaHeader: HTMLDivElement;
-let chatAreaUserStatus: HTMLParagraphElement;
-let chatAreaUserName: HTMLParagraphElement;
+let chatAreaHeader: HTMLDivElement | undefined;
+let chatAreaUserStatus: HTMLParagraphElement | undefined;
+let chatAreaUserName: HTMLParagraphElement | undefined;
 
-let chatAreaMain: HTMLDivElement;
-let chatAreaMainEmpty: HTMLParagraphElement;
-let chatAreaSendMessageForm: HTMLFormElement;
-let chatAreaSendMessageInput: HTMLInputElement;
+let chatAreaMain: HTMLDivElement | undefined;
+let chatAreaMainEmpty: HTMLParagraphElement | undefined;
+let chatAreaSendMessageForm: HTMLFormElement | undefined;
+let chatAreaSendMessageInput: HTMLInputElement | undefined;
 
-let chatAreaSendMessage: HTMLDivElement;
-let sendMessageButton: HTMLButtonElement;
+let chatAreaSendMessage: HTMLDivElement | undefined;
+let sendMessageButton: HTMLButtonElement | undefined;
 
 let messageContainer: HTMLDivElement;
 let messageHeader: HTMLDivElement;
@@ -41,6 +41,8 @@ let optionContextMenu: HTMLDivElement;
 let deleteOption: HTMLDivElement;
 
 let editInput: HTMLInputElement;
+
+let abortController: AbortController;
 
 export function updateUsersListElement(
   users: UserStatus[],
@@ -447,4 +449,27 @@ export function getEditInput(): HTMLInputElement {
   });
 
   return editInput;
+}
+
+export function getAbortController(): AbortController {
+  if (abortController !== undefined && !abortController.signal.aborted) return abortController;
+
+  abortController = new AbortController();
+
+  return abortController;
+}
+
+export function ClearReferences(): void {
+  chatAreaHeader = undefined;
+  chatAreaUserStatus = undefined;
+  chatAreaUserName = undefined;
+
+  chatAreaMain = undefined;
+  chatArea = undefined;
+  chatAreaSendMessageInput = undefined;
+  chatAreaSendMessageForm = undefined;
+  chatAreaSendMessage = undefined;
+  mainContent = undefined;
+  chatAreaMainEmpty = undefined;
+  sendMessageButton = undefined;
 }

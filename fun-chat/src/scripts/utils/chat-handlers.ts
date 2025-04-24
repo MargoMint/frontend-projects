@@ -6,8 +6,10 @@ import type {
   ResponseMessageSend,
   RequestMessageEditPayload,
   RequestMessageDeletePayload,
+  RequestMessageFromUserPayload,
+  ResponseMessageFromUser,
 } from '../sockets/types';
-import { callUpdateUsersListElement } from '../utils/message-manager';
+import { callUpdateUsersListElement, handleIncomingMessage } from '../utils/message-manager';
 import {
   getChatAreaUserName,
   getChatAreaMainEmpty,
@@ -26,6 +28,9 @@ import {
   getOptionContextMenu,
   getDeleteOption,
   getEditInput,
+  getChatAreaMain,
+  getAbortController,
+  ClearReferences,
 } from './render-chat-page';
 
 let savedEditTextContent: string = '';
@@ -40,6 +45,10 @@ export function addExitButtonEventListener(exitButton: HTMLButtonElement): void 
         localStorage.removeItem('password');
         await logoutUser(login, password);
 
+        const abortController = getAbortController();
+        ClearReferences();
+        abortController.abort();
+
         window.location.hash = '#/';
       }
     });
@@ -48,54 +57,105 @@ export function addExitButtonEventListener(exitButton: HTMLButtonElement): void 
 
 export function addSendButtonEventListener(sendButton: HTMLButtonElement): void {
   if (sendButton) {
-    sendButton.addEventListener('click', async () => {
-      await sendMessageHelper();
-    });
+    const abortController = getAbortController();
+
+    sendButton.addEventListener(
+      'click',
+      async () => {
+        await sendMessageHelper();
+      },
+      {
+        signal: abortController.signal,
+      }
+    );
   }
 }
 
 export function addInputEventListenerByEnter(input: HTMLInputElement): void {
   if (input) {
-    input.addEventListener('keydown', async (event) => {
-      if (event.key === 'Enter') {
-        event.preventDefault();
-        await sendMessageHelper();
+    const abortController = getAbortController();
+
+    input.addEventListener(
+      'keydown',
+      async (event) => {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          await sendMessageHelper();
+        }
+      },
+      {
+        signal: abortController.signal,
       }
-    });
+    );
   }
 }
 
 export function addUserListItemEventListener(userListItem: HTMLLIElement): void {
   if (userListItem) {
-    userListItem.addEventListener('click', () => {
-      const chatAreaUserName = getChatAreaUserName();
-      const userNameElement = userListItem.querySelector('.page__chat-users-name');
+    const abortController = getAbortController();
 
-      if (userNameElement && userNameElement instanceof HTMLElement) {
-        chatAreaUserName.textContent = userNameElement.textContent;
-      } else {
-        return;
+    userListItem.addEventListener(
+      'click',
+      async () => {
+        const chatAreaUserName = getChatAreaUserName();
+        const userNameElement = userListItem.querySelector('.page__chat-users-name');
+
+        if (userNameElement && userNameElement instanceof HTMLElement) {
+          chatAreaUserName.textContent = userNameElement.textContent;
+        } else {
+          return;
+        }
+
+        const body: RequestMessageFromUserPayload = {
+          user: {
+            login: chatAreaUserName.textContent ?? '',
+          },
+        };
+
+        const chatAreaMain = getChatAreaMain();
+
+        while (chatAreaMain.firstChild) {
+          chatAreaMain.removeChild(chatAreaMain.firstChild);
+        }
+
+        let resp = await sendMessage<RequestMessageFromUserPayload>('MSG_FROM_USER', body);
+        const response: ResponseMessageFromUser = JSON.parse(JSON.stringify(resp, null, 2));
+        const messages = response.payload.messages;
+
+        if (messages.length === 0) {
+          const chatAreaMainEmpty = getChatAreaMainEmpty();
+          chatAreaMain.appendChild(chatAreaMainEmpty);
+        } else {
+          messages.forEach((message) => handleIncomingMessage(message));
+        }
+        /* 
+      if (Array.isArray(messages)) {
+        
+      } */
+
+        let chatAreaMainEmpty = getChatAreaMainEmpty();
+        chatAreaMainEmpty.textContent = 'Начните общение с пользователем';
+
+        const chatAreaUserStatus = getChatAreaUserStatus();
+
+        const statusElement = userListItem.firstElementChild;
+
+        if (statusElement && statusElement instanceof HTMLElement) {
+          const isOnline = statusElement.classList.contains('status--online');
+          chatAreaUserStatus.textContent = isOnline ? 'Онлайн' : 'Офлайн';
+        }
+
+        const input = getChatAreaSendMessageInput();
+        input.removeAttribute('disabled');
+
+        const sendMessageButton = createSendMessageButton();
+        sendMessageButton.removeAttribute('disabled');
+        sendMessageButton.classList.remove('disabled');
+      },
+      {
+        signal: abortController.signal,
       }
-
-      let chatAreaMainEmpty = getChatAreaMainEmpty();
-      chatAreaMainEmpty.textContent = 'Начните общение с пользователем';
-
-      const chatAreaUserStatus = getChatAreaUserStatus();
-
-      const statusElement = userListItem.firstElementChild;
-
-      if (statusElement && statusElement instanceof HTMLElement) {
-        const isOnline = statusElement.classList.contains('status--online');
-        chatAreaUserStatus.textContent = isOnline ? 'Онлайн' : 'Офлайн';
-      }
-
-      const input = getChatAreaSendMessageInput();
-      input.removeAttribute('disabled');
-
-      const sendMessageButton = createSendMessageButton();
-      sendMessageButton.removeAttribute('disabled');
-      sendMessageButton.classList.remove('disabled');
-    });
+    );
   }
 }
 
@@ -105,13 +165,21 @@ export function addSearchButtonEventListener(
   userLogin: string
 ): void {
   if (searchButton) {
-    searchButton.addEventListener('input', (event) => {
-      const target = event.target;
-      if (target instanceof HTMLInputElement) {
-        let currentSearch = target.value;
-        callUpdateUsersListElement(users, userLogin, currentSearch);
+    const abortController = getAbortController();
+
+    searchButton.addEventListener(
+      'input',
+      (event) => {
+        const target = event.target;
+        if (target instanceof HTMLInputElement) {
+          let currentSearch = target.value;
+          callUpdateUsersListElement(users, userLogin, currentSearch);
+        }
+      },
+      {
+        signal: abortController.signal,
       }
-    });
+    );
   }
 }
 
@@ -183,28 +251,36 @@ async function sendMessageHelper(): Promise<void> {
   messageFooter.append(messageChanges, statusOfSendingMessage);
   messageContainer.append(messageHeader, messageContent, messageFooter);
 
-  messageContainer.addEventListener('contextmenu', (event: MouseEvent) => {
-    event.preventDefault();
+  const abortController = getAbortController();
 
-    const existingMenu = document.querySelector('.page__context-menu');
-    if (existingMenu) {
-      existingMenu.remove();
+  messageContainer.addEventListener(
+    'contextmenu',
+    (event: MouseEvent) => {
+      event.preventDefault();
+
+      const existingMenu = document.querySelector('.page__context-menu');
+      if (existingMenu) {
+        existingMenu.remove();
+      }
+
+      const contextMenu = getContextMenu();
+      contextMenu.style.top = `${event.clientY}px`;
+      contextMenu.style.left = `${event.clientX}px`;
+
+      const optionContextMenu = getOptionContextMenu();
+      const deleteOption = getDeleteOption();
+
+      contextMenu.append(optionContextMenu, deleteOption);
+      document.body.appendChild(contextMenu);
+
+      const parsedData: ResponseMessageSend = JSON.parse(JSON.stringify(resp, null, 2));
+      handleOptionClick(optionContextMenu, messageContent, messageChanges, parsedData, contextMenu);
+      handleDeleteOptionClick(deleteOption, messageContainer, parsedData.payload.message.id);
+    },
+    {
+      signal: abortController.signal,
     }
-
-    const contextMenu = getContextMenu();
-    contextMenu.style.top = `${event.clientY}px`;
-    contextMenu.style.left = `${event.clientX}px`;
-
-    const optionContextMenu = getOptionContextMenu();
-    const deleteOption = getDeleteOption();
-
-    contextMenu.append(optionContextMenu, deleteOption);
-    document.body.appendChild(contextMenu);
-
-    const parsedData: ResponseMessageSend = JSON.parse(JSON.stringify(resp, null, 2));
-    handleOptionClick(optionContextMenu, messageContent, messageChanges, parsedData, contextMenu);
-    handleDeleteOptionClick(deleteOption, messageContainer, parsedData.payload.message.id);
-  });
+  );
 
   chatAreaMain.append(messageContainer);
 
@@ -219,16 +295,24 @@ function handleDeleteOptionClick(
   id: string
 ): void {
   if (deleteOption) {
-    deleteOption.addEventListener('click', async () => {
-      messageContainer.remove();
+    const abortController = getAbortController();
 
-      const editBody = {
-        message: {
-          id: id,
-        },
-      };
-      await sendMessage<RequestMessageDeletePayload>('MSG_DELETE', editBody);
-    });
+    deleteOption.addEventListener(
+      'click',
+      async () => {
+        messageContainer.remove();
+
+        const editBody = {
+          message: {
+            id: id,
+          },
+        };
+        await sendMessage<RequestMessageDeletePayload>('MSG_DELETE', editBody);
+      },
+      {
+        signal: abortController.signal,
+      }
+    );
   }
 }
 
@@ -254,32 +338,40 @@ function handleOptionClick(
         messageContent.classList.add('edit-in-progress');
       }, 100);
 
-      editInput.addEventListener('keydown', async (event) => {
-        if (event.key === 'Enter') {
-          event.preventDefault();
-          const newTextContent = editInput.value;
+      const abortController = getAbortController();
 
-          if (
-            savedEditTextContent !== null &&
-            savedEditTextContent.trim() !== '' &&
-            savedEditTextContent !== newTextContent
-          ) {
-            const editBody = {
-              message: {
-                id: parsedData.payload.message.id,
-                text: newTextContent,
-              },
-            };
-            await sendMessage<RequestMessageEditPayload>('MSG_EDIT', editBody);
+      editInput.addEventListener(
+        'keydown',
+        async (event) => {
+          if (event.key === 'Enter') {
+            event.preventDefault();
+            const newTextContent = editInput.value;
 
-            messageChanges.textContent = 'Изменено';
-            messageContent.classList.remove('edit-in-progress');
+            if (
+              savedEditTextContent !== null &&
+              savedEditTextContent.trim() !== '' &&
+              savedEditTextContent !== newTextContent
+            ) {
+              const editBody = {
+                message: {
+                  id: parsedData.payload.message.id,
+                  text: newTextContent,
+                },
+              };
+              await sendMessage<RequestMessageEditPayload>('MSG_EDIT', editBody);
+
+              messageChanges.textContent = 'Изменено';
+              messageContent.classList.remove('edit-in-progress');
+            }
+
+            messageContent.removeChild(editInput);
+            messageContent.textContent = newTextContent;
           }
-
-          messageContent.removeChild(editInput);
-          messageContent.textContent = newTextContent;
+        },
+        {
+          signal: abortController.signal,
         }
-      });
+      );
     });
   }
 }
