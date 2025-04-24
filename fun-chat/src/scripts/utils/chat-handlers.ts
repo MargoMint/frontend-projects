@@ -47,8 +47,8 @@ export function addExitButtonEventListener(exitButton: HTMLButtonElement): void 
       const credentials = getUserCredentials();
       if (credentials) {
         const { login, password } = credentials;
-        localStorage.removeItem('login');
-        localStorage.removeItem('password');
+        sessionStorage.removeItem('login');
+        sessionStorage.removeItem('password');
         await logoutUser(login, password);
 
         const abortController = getAbortController();

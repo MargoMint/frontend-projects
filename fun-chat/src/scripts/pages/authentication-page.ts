@@ -12,7 +12,7 @@ import type {
 import showFormError from '../elements/modal';
 
 export default async function renderAuthenticationPage(): Promise<void> {
-  const isAuthorized = localStorage.getItem('login') && localStorage.getItem('password');
+  const isAuthorized = sessionStorage.getItem('login') && sessionStorage.getItem('password');
   if (isAuthorized) {
     window.location.hash = '#chat';
     return;
@@ -132,8 +132,8 @@ async function handleLogin(
 
     if (isLoginResponsePayload(response)) {
       if (response.payload.user.isLogined) {
-        localStorage.setItem('login', user.login);
-        localStorage.setItem('password', user.password);
+        sessionStorage.setItem('login', user.login);
+        sessionStorage.setItem('password', user.password);
         window.location.hash = '#chat';
       } else {
         showFormError('Неверный логин или пароль');

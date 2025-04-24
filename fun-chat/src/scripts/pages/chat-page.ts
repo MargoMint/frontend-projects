@@ -145,8 +145,8 @@ export default function renderChatPage(userLogin: string, users: UserStatus[]): 
 }
 
 export function getUserCredentials(): { login: string; password: string } | undefined {
-  const userLogin = localStorage.getItem('login');
-  const userPassword = localStorage.getItem('password');
+  const userLogin = sessionStorage.getItem('login');
+  const userPassword = sessionStorage.getItem('password');
 
   if (!userLogin || !userPassword) {
     window.location.hash = '#/';

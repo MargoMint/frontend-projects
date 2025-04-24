@@ -48,8 +48,8 @@ export async function connectWebSocket(): Promise<void> {
       clearInterval(reconnectInterval);
       reconnectInterval = null;
 
-      const login = localStorage.getItem('login');
-      const password = localStorage.getItem('password');
+      const login = sessionStorage.getItem('login');
+      const password = sessionStorage.getItem('password');
       if (login && password) {
         await sendMessage('USER_LOGIN', {
           user: { login, password },
@@ -67,7 +67,7 @@ export async function connectWebSocket(): Promise<void> {
 
     if (response.type === 'USER_EXTERNAL_LOGIN' || response.type === 'USER_EXTERNAL_LOGOUT') {
       const allUsers = await getAllUsers();
-      const userLogin = localStorage.getItem('login');
+      const userLogin = sessionStorage.getItem('login');
       if (!userLogin) return;
       callUpdateUsersListElement(allUsers, userLogin, null);
 
